@@ -14,7 +14,9 @@
         <h1 class="text-2xl font-bold text-slate-900">Verifikasi Email Anda</h1>
         <p class="text-xs sm:text-sm text-slate-500 mt-2 leading-relaxed">
             Link verifikasi telah dikirim untuk akun <span class="font-semibold text-slate-800">{{ auth()->user()->email }}</span>.<br>
-            <span class="text-rose-600 font-medium">(Mode Dev: Link ada di file storage/logs/laravel.log)</span>
+            @if(app()->environment('local'))
+                <span class="text-rose-600 font-medium">(Mode Dev: Link ada di file storage/logs/laravel.log)</span>
+            @endif    
         </p>
 
         @if (session('message'))
