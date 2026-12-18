@@ -5,61 +5,66 @@
     $imgSrc      = $firstImg ? (str_starts_with($firstImg, 'http') ? $firstImg : Storage::url($firstImg)) : null;
 @endphp
 
-<article class="flex flex-col justify-between h-full p-5 bg-white border border-[#3b2230]/10 rounded-lg hover:border-[#3b2230]/40 transition-colors">
-    <div class="space-y-3">
+<article class="flex h-full flex-col justify-between rounded-xl border border-ink/10 bg-white p-5 transition-colors duration-200 hover:border-ink/30">
+    <div class="space-y-3.5">
         <!-- Avatar & verifikasi -->
         <div class="flex items-start justify-between gap-3">
             @if($imgSrc)
-                <img src="{{ $imgSrc }}" alt="{{ $mua->name }}" loading="lazy" class="shrink-0 w-12 h-12 rounded-md object-cover bg-[#3b2230]/[0.07]">
+                <img src="{{ $imgSrc }}" alt="{{ $mua->name }}" loading="lazy"
+                     class="size-12 shrink-0 rounded-lg bg-blush object-cover"
+                     onerror="this.classList.add('hidden'); this.nextElementSibling.classList.replace('hidden', 'flex');">
+                <div class="hidden size-12 shrink-0 items-center justify-center rounded-lg bg-blush font-display text-base text-ink" aria-hidden="true">
+                    {{ strtoupper(substr($mua->name, 0, 2)) }}
+                </div>
             @else
-                <div class="shrink-0 w-12 h-12 rounded-md bg-[#3b2230]/[0.07] text-[#3b2230] text-sm font-semibold flex items-center justify-center" aria-hidden="true">
+                <div class="flex size-12 shrink-0 items-center justify-center rounded-lg bg-blush font-display text-base text-ink" aria-hidden="true">
                     {{ strtoupper(substr($mua->name, 0, 2)) }}
                 </div>
             @endif
 
-            <span class="shrink-0 inline-flex items-center gap-1 px-2 py-1 text-xs font-medium text-emerald-800 bg-emerald-50 rounded-sm">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            <span class="inline-flex shrink-0 items-center gap-1 rounded-md bg-sage px-2 py-1 text-xs font-medium text-leaf">
+                <svg class="size-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                 Terverifikasi
             </span>
         </div>
 
         <!-- Nama, kota, bio -->
         <div>
-            <h3 class="text-lg [font-family:'Fraunces',serif] font-normal leading-snug truncate">
+            <h3 class="truncate font-display text-xl font-normal leading-snug tracking-tight text-ink">
                 {{ $mua->muaProfile->studio_name ?? $mua->name }}
             </h3>
-            <p class="mt-0.5 text-sm font-medium text-[#3b2230]/80">{{ $mua->muaProfile->city ?? 'Padang' }}</p>
-            <p class="mt-0.5 text-sm text-[#3b2230]/60 line-clamp-1">{{ $mua->muaProfile->bio ?? 'Spesialisasi makeup' }}</p>
+            <p class="mt-0.5 text-sm font-medium text-ink/75">{{ $mua->muaProfile->city ?? 'Padang' }}</p>
+            <p class="mt-0.5 line-clamp-1 text-sm text-ink/55">{{ $mua->muaProfile->bio ?? 'Spesialisasi makeup' }}</p>
         </div>
 
         <!-- Rating -->
         <div class="text-sm">
             @if($avgRating)
-                <span class="font-semibold"><span aria-hidden="true">★</span> {{ $avgRating }}</span>
-                <span class="text-xs text-[#3b2230]/55">({{ $reviewCount }} ulasan)</span>
+                <span class="font-medium text-ink"><span class="text-berry" aria-hidden="true">★</span> {{ $avgRating }}</span>
+                <span class="text-xs text-ink/50">({{ $reviewCount }} ulasan)</span>
             @else
-                <span class="text-xs text-[#3b2230]/55">Baru bergabung</span>
+                <span class="text-xs text-ink/50">Baru bergabung</span>
             @endif
         </div>
 
         <!-- Layanan -->
         <div class="flex flex-wrap items-center gap-1.5">
             @forelse($mua->services->take(2) as $service)
-                <span class="px-2 py-0.5 text-xs rounded-sm bg-[#3b2230]/[0.07] text-[#3b2230]/75">{{ $service->title }}</span>
+                <span class="rounded-md border border-ink/10 bg-paper px-2 py-0.5 text-xs text-ink/70">{{ $service->title }}</span>
             @empty
-                <span class="text-xs text-[#3b2230]/55">Konsultasi custom</span>
+                <span class="text-xs text-ink/50">Konsultasi custom</span>
             @endforelse
             @if($mua->services->count() > 2)
-                <span class="text-xs text-[#3b2230]/55">+{{ $mua->services->count() - 2 }}</span>
+                <span class="text-xs text-ink/50">+{{ $mua->services->count() - 2 }}</span>
             @endif
         </div>
     </div>
 
     <!-- Harga & aksi -->
-    <div class="mt-5 pt-4 flex items-end justify-between gap-3 border-t border-[#3b2230]/10">
+    <div class="mt-5 flex items-end justify-between gap-3 border-t border-ink/10 pt-4">
         <div>
-            <span class="block text-xs text-[#3b2230]/55">Mulai dari</span>
-            <span class="block mt-0.5 text-base font-semibold">
+            <span class="block text-xs text-ink/50">Mulai dari</span>
+            <span class="mt-0.5 block font-display text-lg font-medium leading-tight text-ink">
                 @if($mua->services->isNotEmpty())
                     Rp {{ number_format($mua->services->min('price'), 0, ',', '.') }}
                 @else
@@ -69,7 +74,7 @@
         </div>
 
         <a href="{{ route('mua.detail', $mua->id) }}"
-           class="shrink-0 px-4 py-2 text-sm font-semibold text-white bg-[#3b2230] hover:bg-[#3b2230]/90 rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#3b2230]/60">
+           class="shrink-0 rounded-lg bg-ink px-4 py-2 text-sm font-medium text-paper transition-colors hover:bg-berry focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50 focus-visible:ring-offset-2">
             Lihat portofolio
         </a>
     </div>

@@ -11,7 +11,9 @@ return new class extends Migration
     {
         // 1. Modifikasi enum role di tabel users agar mendukung 'admin'
         // Jika menggunakan MySQL:
-        DB::statement("ALTER TABLE users MODIFY COLUMN role ENUM('client', 'mua', 'admin') DEFAULT 'client'");
+        if (DB::getDriverName() === 'mysql') {
+            DB::statement("ALTER TABLE users MODIFY COLUMN role ENUM('client', 'mua', 'admin') DEFAULT 'client'");
+        }
 
         // 2. Modifikasi tabel bookings: tambah completion_code & payment_status, serta sesuaikan enum status
         Schema::table('bookings', function (Blueprint $table) {
@@ -26,7 +28,9 @@ return new class extends Migration
         });
 
         // Modifikasi enum status bookings untuk alur baru
-        DB::statement("ALTER TABLE bookings MODIFY COLUMN status ENUM('pending', 'waiting_payment', 'confirmed', 'completed', 'cancelled') DEFAULT 'pending'");
+        if (DB::getDriverName() === 'mysql') {
+            DB::statement("ALTER TABLE bookings MODIFY COLUMN status ENUM('pending', 'waiting_payment', 'confirmed', 'completed', 'cancelled') DEFAULT 'pending'");
+        }
 
         // 3. Buat tabel payments
         Schema::create('payments', function (Blueprint $table) {
@@ -52,7 +56,9 @@ return new class extends Migration
             $table->dropColumn(['completion_code', 'payment_status']);
         });
 
-        DB::statement("ALTER TABLE bookings MODIFY COLUMN status ENUM('pending', 'confirmed', 'completed', 'cancelled') DEFAULT 'pending'");
-        DB::statement("ALTER TABLE users MODIFY COLUMN role ENUM('client', 'mua') DEFAULT 'client'");
+        if (DB::getDriverName() === 'mysql') {
+            DB::statement("ALTER TABLE bookings MODIFY COLUMN status ENUM('pending', 'confirmed', 'completed', 'cancelled') DEFAULT 'pending'");
+            DB::statement("ALTER TABLE users MODIFY COLUMN role ENUM('client', 'mua') DEFAULT 'client'");
+        }
     }
 };

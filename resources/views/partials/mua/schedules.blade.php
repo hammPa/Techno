@@ -1,14 +1,14 @@
-<section class="p-6 sm:p-7 bg-white border border-[#3b2230]/10 rounded-lg">
+<section class="panel p-6 sm:p-7">
     <div class="mb-5">
-        <h2 class="text-2xl [font-family:'Fraunces',serif] font-normal">Jadwal &amp; jam operasional</h2>
-        <p class="mt-1 text-sm text-[#3b2230]/60">Tentukan hari aktif dan jam kerja agar pesanan klien tidak bertabrakan atau masuk di luar jam buka.</p>
+        <h2 class="font-display text-2xl font-normal tracking-tight">Jadwal &amp; jam operasional</h2>
+        <p class="mt-1 text-sm leading-relaxed text-ink/60">Tentukan hari aktif dan jam kerja agar pesanan klien tidak bertabrakan atau masuk di luar jam buka.</p>
     </div>
 
     <form action="{{ route('mua.schedules.update') }}" method="POST" class="space-y-5">
         @csrf
         @method('PUT')
 
-        <div class="border border-[#3b2230]/10 rounded-md divide-y divide-[#3b2230]/10">
+        <div class="divide-y divide-ink/10 overflow-hidden rounded-xl border border-ink/10">
             @foreach($days as $dayIndex => $dayName)
                 @php
                     $schedule  = $schedules->get($dayIndex);
@@ -17,7 +17,7 @@
                     $endTime   = old("schedules.{$dayIndex}.end_time", $schedule ? \Carbon\Carbon::parse($schedule->end_time)->format('H:i') : '17:00');
                 @endphp
 
-                <div class="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4" id="row-day-{{ $dayIndex }}">
+                <div class="flex flex-col justify-between gap-4 p-4 sm:flex-row sm:items-center sm:px-5" id="row-day-{{ $dayIndex }}">
                     <input type="hidden" name="schedules[{{ $dayIndex }}][day_of_week]" value="{{ $dayIndex }}">
 
                     <!-- Status hari aktif -->
@@ -26,33 +26,33 @@
                                name="schedules[{{ $dayIndex }}][is_active]"
                                value="1"
                                id="active-{{ $dayIndex }}"
-                               class="schedule-toggle w-4 h-4 rounded-sm border-[#3b2230]/30 text-[#3b2230] focus:ring-2 focus:ring-[#3b2230]/40 cursor-pointer"
+                               class="schedule-toggle size-4 cursor-pointer rounded border-ink/30 accent-ink focus:ring-2 focus:ring-ink/30"
                                data-target="{{ $dayIndex }}"
                                @checked($isActive)>
-                        <label for="active-{{ $dayIndex }}" class="text-sm font-semibold cursor-pointer select-none">
+                        <label for="active-{{ $dayIndex }}" class="cursor-pointer select-none text-sm font-medium">
                             {{ $dayName }}
                         </label>
                     </div>
 
                     <!-- Jam operasional -->
-                    <div class="flex items-center gap-3 sm:justify-end transition-opacity" id="time-inputs-{{ $dayIndex }}">
+                    <div class="flex items-center gap-3 transition-opacity sm:justify-end" id="time-inputs-{{ $dayIndex }}">
                         <label class="flex items-center gap-2">
-                            <span class="text-xs text-[#3b2230]/55">Buka</span>
+                            <span class="text-xs text-ink/50">Buka</span>
                             <input type="time"
                                    name="schedules[{{ $dayIndex }}][start_time]"
                                    value="{{ $startTime }}"
-                                   class="px-2.5 py-1.5 bg-white border border-[#3b2230]/15 rounded-md text-sm focus:outline-none focus:border-[#3b2230]/50 focus-visible:ring-2 focus-visible:ring-[#3b2230]/40"
+                                   class="rounded-lg border border-ink/15 bg-white px-2.5 py-1.5 text-sm text-ink transition-colors focus:border-ink/45 focus:outline-none focus:ring-4 focus:ring-ink/[0.05]"
                                    required>
                         </label>
 
-                        <span class="text-[#3b2230]/30" aria-hidden="true">&ndash;</span>
+                        <span class="text-ink/30" aria-hidden="true">&ndash;</span>
 
                         <label class="flex items-center gap-2">
-                            <span class="text-xs text-[#3b2230]/55">Tutup</span>
+                            <span class="text-xs text-ink/50">Tutup</span>
                             <input type="time"
                                    name="schedules[{{ $dayIndex }}][end_time]"
                                    value="{{ $endTime }}"
-                                   class="px-2.5 py-1.5 bg-white border border-[#3b2230]/15 rounded-md text-sm focus:outline-none focus:border-[#3b2230]/50 focus-visible:ring-2 focus-visible:ring-[#3b2230]/40"
+                                   class="rounded-lg border border-ink/15 bg-white px-2.5 py-1.5 text-sm text-ink transition-colors focus:border-ink/45 focus:outline-none focus:ring-4 focus:ring-ink/[0.05]"
                                    required>
                         </label>
                     </div>
@@ -61,8 +61,7 @@
         </div>
 
         <div class="flex justify-end">
-            <button type="submit"
-                class="px-5 py-2.5 text-sm font-semibold text-white bg-[#3b2230] hover:bg-[#3b2230]/90 rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#3b2230]/60">
+            <button type="submit" class="btn-ink">
                 Simpan jadwal
             </button>
         </div>

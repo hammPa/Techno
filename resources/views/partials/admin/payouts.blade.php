@@ -1,59 +1,59 @@
 @php
     $statusMap = [
-        'completed' => ['Selesai',  'bg-emerald-50 text-emerald-800'],
-        'pending'   => ['Menunggu', 'bg-amber-50 text-amber-800'],
-        'rejected'  => ['Ditolak',  'bg-red-50 text-red-800'],
+        'completed' => ['Selesai',  'bg-sage text-leaf'],
+        'pending'   => ['Menunggu', 'bg-wheat text-wheat-ink'],
+        'rejected'  => ['Ditolak',  'bg-blush text-berry'],
     ];
 @endphp
 
-<section class="bg-white border border-[#3b2230]/10 rounded-lg overflow-hidden">
-    <div class="p-6 flex items-baseline justify-between gap-4 border-b border-[#3b2230]/10">
+<section class="panel overflow-hidden">
+    <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-ink/10 p-5 sm:p-6">
         <div>
-            <h2 class="text-2xl [font-family:'Fraunces',serif] font-normal">Penarikan saldo mitra</h2>
-            <p class="mt-1 text-sm text-[#3b2230]/60">Transfer dana ke rekening MUA, lalu unggah bukti transfer untuk menyelesaikan pencairan.</p>
+            <h2 class="font-display text-xl font-normal tracking-tight sm:text-2xl">Penarikan saldo mitra</h2>
+            <p class="mt-1 text-sm leading-relaxed text-ink/60">Transfer dana ke rekening MUA, lalu unggah bukti transfer untuk menyelesaikan pencairan.</p>
         </div>
-        <span class="shrink-0 text-sm text-[#3b2230]/60">{{ $payouts->where('status', 'pending')->count() }} menunggu transfer</span>
+        <span class="shrink-0 rounded-full border border-ink/10 bg-paper px-3 py-1 text-xs font-medium text-ink/55">{{ $payouts->where('status', 'pending')->count() }} menunggu transfer</span>
     </div>
 
     <div class="overflow-x-auto">
         <table class="w-full text-left text-sm">
-            <thead class="text-xs text-[#3b2230]/60 bg-[#3b2230]/[0.04] border-b border-[#3b2230]/10">
+            <thead class="border-b border-ink/10 bg-paper text-xs text-ink/55">
                 <tr>
                     <th scope="col" class="px-4 py-3 font-medium">Tanggal</th>
                     <th scope="col" class="px-4 py-3 font-medium">Mitra MUA</th>
                     <th scope="col" class="px-4 py-3 font-medium">Nominal tarik</th>
                     <th scope="col" class="px-4 py-3 font-medium">Rekening tujuan</th>
                     <th scope="col" class="px-4 py-3 font-medium">Status</th>
-                    <th scope="col" class="px-4 py-3 font-medium text-right">Aksi admin</th>
+                    <th scope="col" class="px-4 py-3 text-right font-medium">Aksi admin</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-[#3b2230]/10">
+            <tbody class="divide-y divide-ink/10">
                 @forelse($payouts as $po)
-                    @php [$stText, $stClass] = $statusMap[$po->status] ?? [$po->status, 'bg-[#3b2230]/[0.07] text-[#3b2230]/70']; @endphp
-                    <tr>
-                        <td class="px-4 py-3 whitespace-nowrap text-[#3b2230]/60">{{ $po->created_at->format('d M Y H:i') }} WIB</td>
-                        <td class="px-4 py-3">
-                            <span class="block font-semibold">{{ $po->user->name }}</span>
-                            <span class="block text-xs text-[#3b2230]/55">{{ $po->user->email }} ({{ $po->user->phone }})</span>
+                    @php [$stText, $stClass] = $statusMap[$po->status] ?? [$po->status, 'bg-ink/[0.06] text-ink/60']; @endphp
+                    <tr class="align-top transition-colors hover:bg-paper/50">
+                        <td class="whitespace-nowrap px-4 py-3.5 text-ink/55">{{ $po->created_at->format('d M Y H:i') }} WIB</td>
+                        <td class="px-4 py-3.5">
+                            <span class="block font-medium">{{ $po->user->name }}</span>
+                            <span class="mt-0.5 block text-xs text-ink/55">{{ $po->user->email }} ({{ $po->user->phone }})</span>
                         </td>
-                        <td class="px-4 py-3 font-semibold whitespace-nowrap">Rp {{ number_format($po->amount, 0, ',', '.') }}</td>
-                        <td class="px-4 py-3">
-                            <span class="block font-medium">{{ $po->bank_name }} &ndash; {{ $po->account_number }}</span>
-                            <span class="block text-xs text-[#3b2230]/55">a/n {{ $po->account_holder }}</span>
+                        <td class="whitespace-nowrap px-4 py-3.5 font-medium">Rp {{ number_format($po->amount, 0, ',', '.') }}</td>
+                        <td class="px-4 py-3.5">
+                            <span class="block">{{ $po->bank_name }} &ndash; {{ $po->account_number }}</span>
+                            <span class="mt-0.5 block text-xs text-ink/55">a/n {{ $po->account_holder }}</span>
                         </td>
-                        <td class="px-4 py-3">
-                            <span class="inline-block px-2 py-0.5 text-xs font-medium rounded-sm {{ $stClass }}">{{ $stText }}</span>
+                        <td class="px-4 py-3.5">
+                            <span class="inline-block rounded-md px-2 py-1 text-xs font-medium {{ $stClass }}">{{ $stText }}</span>
                         </td>
-                        <td class="px-4 py-3 text-right">
+                        <td class="px-4 py-3.5 text-right">
                             @if($po->status === 'pending')
-                                <div class="flex items-center justify-end gap-2">
+                                <div class="flex flex-wrap items-center justify-end gap-2">
                                     <form action="{{ route('admin.payouts.approve', $po->id) }}" method="POST" enctype="multipart/form-data" class="flex items-center gap-2"
                                           onsubmit="return confirm('Konfirmasi bahwa dana sudah ditransfer ke rekening MUA?')">
                                         @csrf
                                         @method('PATCH')
                                         <input type="file" name="proof_image" accept="image/*" required aria-label="Bukti transfer"
-                                            class="w-44 text-xs text-[#3b2230]/60 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-[#3b2230]/[0.08] file:text-[#3b2230] hover:file:bg-[#3b2230]/[0.14] file:cursor-pointer">
-                                        <button type="submit" class="px-3 py-1.5 text-sm font-semibold text-white bg-[#3b2230] hover:bg-[#3b2230]/90 rounded-md whitespace-nowrap transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#3b2230]/60">Konfirmasi kirim</button>
+                                            class="w-40 cursor-pointer text-xs text-ink/60 file:mr-2 file:rounded-md file:border-0 file:bg-ink file:px-2.5 file:py-1.5 file:text-xs file:font-medium file:text-paper hover:file:bg-berry">
+                                        <button type="submit" class="btn-ink whitespace-nowrap px-3 py-1.5 text-xs">Konfirmasi kirim</button>
                                     </form>
 
                                     <form action="{{ route('admin.payouts.reject', $po->id) }}" method="POST"
@@ -61,24 +61,24 @@
                                         @csrf
                                         @method('PATCH')
                                         <input type="hidden" name="admin_notes" value="">
-                                        <button type="submit" class="px-3 py-1.5 text-sm font-semibold text-red-700 border border-red-200 hover:bg-red-50 rounded-md whitespace-nowrap transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-700/40">Tolak</button>
+                                        <button type="submit" class="whitespace-nowrap rounded-lg border border-berry/25 px-3 py-1.5 text-xs font-medium text-berry transition-colors hover:bg-blush focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/40">Tolak</button>
                                     </form>
                                 </div>
                             @elseif($po->status === 'completed' && $po->proof_image)
                                 <a href="{{ Storage::url($po->proof_image) }}" target="_blank" rel="noopener"
-                                   class="text-sm text-[#3b2230]/70 hover:text-[#3b2230] underline underline-offset-4 decoration-[#3b2230]/30 hover:decoration-[#3b2230] rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b2230]/40">
+                                   class="rounded-sm text-ink/65 underline decoration-ink/25 underline-offset-4 hover:text-ink hover:decoration-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40">
                                     Lihat bukti transfer
                                 </a>
                             @elseif($po->status === 'rejected')
-                                <span class="text-xs text-[#3b2230]/60">Alasan: {{ $po->admin_notes }}</span>
+                                <span class="text-xs text-ink/55">Alasan: {{ $po->admin_notes }}</span>
                             @else
-                                <span class="text-[#3b2230]/40">&ndash;</span>
+                                <span class="text-ink/35">&ndash;</span>
                             @endif
                         </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6" class="py-12 text-center text-[#3b2230]/60">Belum ada pengajuan pencairan saldo dari mitra MUA.</td>
+                        <td colspan="6" class="py-14 text-center text-ink/55">Belum ada pengajuan pencairan saldo dari mitra MUA.</td>
                     </tr>
                 @endforelse
             </tbody>

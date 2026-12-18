@@ -3,53 +3,59 @@
 @endphp
 
 @if($verifStatus === 'verified')
-    <div class="mb-6 p-4 bg-emerald-50/90 border border-emerald-200 rounded-2xl flex items-center gap-3 shadow-xs">
-        <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-sm font-bold shrink-0">✓</span>
+    <div class="mb-6 flex items-start gap-3 rounded-2xl border border-leaf/15 bg-sage px-4 py-3.5 text-leaf">
+        <svg class="mt-0.5 size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
         <div>
-            <h4 class="text-xs font-bold text-emerald-900">Akun Terverifikasi</h4>
-            <p class="text-[11px] text-emerald-700 mt-0.5">Identitas KTP kamu telah disetujui. Layanan dan tokomu sekarang aktif dan tampil di halaman utama.</p>
+            <h4 class="text-sm font-medium">Akun terverifikasi</h4>
+            <p class="mt-0.5 text-xs leading-relaxed text-leaf/80">Identitas KTP kamu telah disetujui. Layanan dan tokomu sekarang aktif dan tampil di halaman utama.</p>
         </div>
     </div>
 @elseif($verifStatus === 'pending')
-    <div class="mb-6 p-4 bg-amber-50 border border-amber-200 rounded-2xl flex items-start sm:items-center gap-3 shadow-xs">
-        <span class="w-8 h-8 rounded-xl bg-amber-500 text-white flex items-center justify-center text-sm font-bold shrink-0">⏳</span>
+    <div class="mb-6 flex items-start gap-3 rounded-2xl border border-wheat-ink/15 bg-wheat px-4 py-3.5 text-wheat-ink">
+        <svg class="mt-0.5 size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
         <div class="flex-1">
-            <h4 class="text-xs font-bold text-amber-900">KTP Sedang Diverifikasi Admin</h4>
-            <p class="text-[11px] text-amber-700 mt-0.5">Dokumen identitasmu sedang dalam antrean pemeriksaan. Selama proses ini, profil tokomu belum muncul di landing page.</p>
+            <h4 class="text-sm font-medium">KTP sedang diverifikasi admin</h4>
+            <p class="mt-0.5 text-xs leading-relaxed text-wheat-ink/80">Dokumen identitasmu sedang dalam antrean pemeriksaan. Selama proses ini, profil tokomu belum muncul di landing page.</p>
         </div>
     </div>
 @else
-    <div class="mb-6 p-5 bg-white border {{ $verifStatus === 'rejected' ? 'border-rose-300 ring-2 ring-rose-100' : 'border-slate-200' }} rounded-2xl shadow-xs">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
-            <div class="flex items-center gap-2.5">
-                <span class="w-8 h-8 rounded-xl {{ $verifStatus === 'rejected' ? 'bg-rose-100 text-rose-600' : 'bg-slate-900 text-white' }} flex items-center justify-center text-sm font-bold shrink-0">🪪</span>
+    <div class="panel mb-6 {{ $verifStatus === 'rejected' ? 'border-berry/30' : '' }} p-5">
+        <div class="flex flex-col justify-between gap-3 border-b border-ink/10 pb-4 sm:flex-row sm:items-center">
+            <div class="flex items-start gap-3">
+                <svg class="mt-0.5 size-5 shrink-0 {{ $verifStatus === 'rejected' ? 'text-berry' : 'text-ink/60' }}" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 9h3.75M15 12h3.75M15 15h3.75M4.5 19.5h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5zm6-10.125a1.875 1.875 0 11-3.75 0 1.875 1.875 0 013.75 0zM7.5 15.375a3.75 3.75 0 017.5 0" />
+                </svg>
                 <div>
-                    <h4 class="text-xs font-bold text-slate-900">
-                        {{ $verifStatus === 'rejected' ? 'Verifikasi Ditolak - Silakan Unggah Ulang' : 'Wajib Verifikasi KTP / Identitas' }}
+                    <h4 class="text-sm font-medium">
+                        {{ $verifStatus === 'rejected' ? 'Verifikasi ditolak, silakan unggah ulang' : 'Wajib verifikasi KTP / identitas' }}
                     </h4>
-                    <p class="text-[11px] text-slate-500">Klien hanya dapat melihat dan memesan MUA yang telah lolos verifikasi identitas resmi.</p>
+                    <p class="mt-0.5 text-xs leading-relaxed text-ink/55">Klien hanya dapat melihat dan memesan MUA yang telah lolos verifikasi identitas resmi.</p>
                 </div>
             </div>
-            <span class="self-start sm:self-auto px-2 py-0.5 text-[10px] font-bold rounded-md uppercase tracking-wider {{ $verifStatus === 'rejected' ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-600' }}">
+            <span class="self-start rounded-md px-2.5 py-1 text-xs font-medium sm:self-auto {{ $verifStatus === 'rejected' ? 'bg-blush text-berry' : 'bg-ink/[0.06] text-ink/60' }}">
                 {{ $verifStatus }}
             </span>
         </div>
 
         @if($verifStatus === 'rejected' && $profile->rejection_reason)
-            <div class="mt-3 p-3 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-800 flex items-start gap-2">
-                <span class="font-bold shrink-0">Alasan Penolakan:</span>
+            <div class="mt-4 flex items-start gap-2 rounded-xl border border-berry/20 bg-blush px-4 py-3 text-xs text-berry">
+                <span class="shrink-0 font-medium">Alasan penolakan:</span>
                 <span>{{ $profile->rejection_reason }}</span>
             </div>
         @endif
 
-        <form action="{{ route('mua.identity.upload') }}" method="POST" enctype="multipart/form-data" class="mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <form action="{{ route('mua.identity.upload') }}" method="POST" enctype="multipart/form-data" class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
             @csrf
             <div class="flex-1">
                 <input type="file" name="id_card" accept="image/jpeg,image/png,image/webp" required
-                    class="block w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-rose-50 file:text-rose-700 hover:file:bg-rose-100 cursor-pointer border border-slate-200 rounded-xl bg-slate-50/50">
-                <span class="text-[10px] text-slate-400 mt-1 block">Format gambar: JPG, PNG, atau WEBP. Maks 3MB. Pastikan foto dan NIK terbaca jelas.</span>
+                    class="block w-full cursor-pointer rounded-lg border border-ink/15 bg-paper/60 px-3 py-2 text-xs text-ink/60 file:mr-3 file:rounded-md file:border-0 file:bg-ink file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-paper hover:file:bg-berry">
+                <span class="mt-1.5 block text-[11px] leading-relaxed text-ink/45">Format gambar: JPG, PNG, atau WEBP. Maks 3MB. Pastikan foto dan NIK terbaca jelas.</span>
             </div>
-            <button type="submit" class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-xl transition shadow-xs whitespace-nowrap self-end sm:self-auto">
+            <button type="submit" class="btn-ink shrink-0 self-end whitespace-nowrap px-4 py-2.5 text-xs sm:self-auto">
                 Kirim KTP
             </button>
         </form>

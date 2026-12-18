@@ -1,15 +1,15 @@
 <div id="cancelModal" role="dialog" aria-modal="true" aria-labelledby="cancelModalTitle"
-    class="fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto p-4 bg-[#3b2230]/50">
-    <div class="w-full max-w-md p-6 sm:p-7 bg-white border border-[#3b2230]/10 rounded-lg">
+    class="fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto bg-ink/50 p-4">
+    <div class="w-full max-w-md rounded-2xl border border-ink/10 bg-white p-6 sm:p-7">
 
-        <div class="flex items-start justify-between gap-4 mb-5">
+        <div class="mb-5 flex items-start justify-between gap-4">
             <div>
-                <h3 id="cancelModalTitle" class="text-2xl [font-family:'Fraunces',serif] font-normal">Batalkan reservasi</h3>
-                <p class="mt-1 text-sm text-[#3b2230]/60">Alasan ini dicatat di riwayat reservasi.</p>
+                <h3 id="cancelModalTitle" class="font-display text-2xl font-normal tracking-tight">Batalkan reservasi</h3>
+                <p class="mt-1 text-sm leading-relaxed text-ink/60">Alasan ini dicatat di riwayat reservasi.</p>
             </div>
             <button type="button" onclick="closeCancelModal()" aria-label="Tutup"
-                class="shrink-0 p-1 text-[#3b2230]/50 hover:text-[#3b2230] rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b2230]/40">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                class="shrink-0 rounded-lg p-1 text-ink/45 transition-colors hover:bg-ink/[0.05] hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40">
+                <svg class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                 </svg>
             </button>
@@ -20,21 +20,20 @@
             @method('PATCH')
 
             <div>
-                <label for="cancellation_reason" class="block mb-1.5 text-sm font-medium text-[#3b2230]/80">
+                <label for="cancellation_reason" class="field-label">
                     Alasan pembatalan
                 </label>
                 <textarea name="cancellation_reason" id="cancellation_reason" rows="3" required
                     placeholder="Tulis alasan pembatalan pesanan"
-                    class="w-full px-3.5 py-2.5 bg-white rounded-md border border-[#3b2230]/15 text-sm placeholder:text-[#3b2230]/35 resize-none focus:outline-none focus:border-[#3b2230]/50 focus-visible:ring-2 focus-visible:ring-[#3b2230]/30 transition-colors"></textarea>
+                    class="field resize-none"></textarea>
             </div>
 
-            <div class="flex items-center justify-end gap-3 pt-5 border-t border-[#3b2230]/10">
-                <button type="button" onclick="closeCancelModal()"
-                    class="px-4 py-2.5 text-sm font-semibold text-[#3b2230]/70 hover:text-[#3b2230] hover:bg-[#3b2230]/[0.05] rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b2230]/40">
+            <div class="flex items-center justify-end gap-2 border-t border-ink/10 pt-5">
+                <button type="button" onclick="closeCancelModal()" class="btn-quiet">
                     Kembali
                 </button>
                 <button type="submit"
-                    class="px-5 py-2.5 text-sm font-semibold text-white bg-red-700 hover:bg-red-800 rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-red-700/60">
+                    class="inline-flex items-center justify-center rounded-lg bg-berry px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50 focus-visible:ring-offset-2 focus-visible:ring-offset-white">
                     Batalkan reservasi
                 </button>
             </div>

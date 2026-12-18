@@ -6,10 +6,10 @@
     <title>TemuMUA - Direktori &amp; Reservasi Makeup Artist</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-[#3b2230]/[0.04] text-[#3b2230] antialiased min-h-screen flex flex-col">
+<body class="flex min-h-screen flex-col bg-paper font-sans text-ink antialiased">
 
     {{-- Header / Navbar --}}
     @include('welcome.navbar')

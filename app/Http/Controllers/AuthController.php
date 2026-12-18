@@ -25,6 +25,10 @@ class AuthController extends Controller
             'phone' => ['required', 'string', 'max:20'],
             'role' => ['required', 'in:client,mua'],
             'password' => ['required', 'min:8', 'confirmed'],
+            'terms' => ['required', 'accepted'],
+        ], [
+            'terms.required' => 'Anda harus menyetujui Syarat & Ketentuan serta Kebijakan Privasi.',
+            'terms.accepted' => 'Anda harus menyetujui Syarat & Ketentuan serta Kebijakan Privasi.',
         ]);
 
         $user = User::create([
@@ -33,6 +37,7 @@ class AuthController extends Controller
             'phone' => $validated['phone'],
             'role' => $validated['role'],
             'password' => Hash::make($validated['password']),
+            'terms_accepted_at' => now(),
         ]);
 
         // Event ini yang memicu Laravel menulis email verifikasi ke laravel.log

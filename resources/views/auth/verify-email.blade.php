@@ -3,40 +3,44 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Verifikasi Email - GlowMUA</title>
+    <title>Verifikasi Email - TemuMUA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-rose-50/40 text-slate-800 min-h-screen flex items-center justify-center p-4 antialiased">
-    <div class="w-full max-w-md bg-white rounded-3xl shadow-xl shadow-rose-950/5 border border-rose-100 p-8 text-center">
-        <div class="w-16 h-16 bg-rose-100 text-rose-600 rounded-2xl mx-auto flex items-center justify-center text-3xl mb-4">
-            📩
+<body class="flex min-h-screen items-center justify-center bg-paper p-4 font-sans text-ink antialiased sm:p-6">
+    <div class="js-auth-card w-full max-w-md rounded-2xl border border-ink/10 bg-white p-8 sm:p-10">
+        <a href="{{ route('home') }}" class="font-display text-2xl font-medium tracking-tight">TemuMUA</a>
+
+        <div class="mt-8">
+            <h1 class="font-display text-3xl font-normal tracking-tight">Verifikasi email Anda</h1>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink/60">
+                Link verifikasi telah dikirim untuk akun <span class="font-medium text-ink">{{ auth()->user()->email }}</span>.<br>
+                @if(app()->environment('local'))
+                    <span class="font-medium text-berry">(Mode Dev: Link ada di file storage/logs/laravel.log)</span>
+                @endif
+            </p>
         </div>
-        <h1 class="text-2xl font-bold text-slate-900">Verifikasi Email Anda</h1>
-        <p class="text-xs sm:text-sm text-slate-500 mt-2 leading-relaxed">
-            Link verifikasi telah dikirim untuk akun <span class="font-semibold text-slate-800">{{ auth()->user()->email }}</span>.<br>
-            @if(app()->environment('local'))
-                <span class="text-rose-600 font-medium">(Mode Dev: Link ada di file storage/logs/laravel.log)</span>
-            @endif    
-        </p>
 
         @if (session('message'))
-            <div class="mt-4 p-3 bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs rounded-xl">
+            <div role="status" class="mt-4 rounded-lg border border-leaf/25 bg-sage p-3 text-sm text-leaf">
                 {{ session('message') }}
             </div>
         @endif
 
-        <div class="mt-6 space-y-3">
+        <div class="mt-7 space-y-3">
             <form method="POST" action="{{ route('verification.send') }}">
                 @csrf
-                <button type="submit" class="w-full py-2.5 px-4 bg-rose-600 hover:bg-rose-700 text-white font-semibold rounded-xl text-xs sm:text-sm transition shadow-sm shadow-rose-200">
-                    Kirim Ulang Link Verifikasi
+                <button type="submit" class="w-full rounded-lg bg-ink px-4 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-berry focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50 focus-visible:ring-offset-2">
+                    Kirim ulang link verifikasi
                 </button>
             </form>
 
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
-                <button type="submit" class="w-full py-2 text-xs font-semibold text-slate-500 hover:text-rose-600 transition">
-                    Keluar / Ganti Akun
+                <button type="submit" class="w-full rounded-lg py-2 text-sm font-medium text-ink/55 transition-colors hover:text-berry">
+                    Keluar / Ganti akun
                 </button>
             </form>
         </div>

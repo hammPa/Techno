@@ -1,42 +1,49 @@
 {{--
     partials/mua/profile.blade.php
-    Desain disamakan dengan overview.blade.php. Variabel: $profile, $portfolios (dipakai partial portofolio).
+    Variabel: $profile, $portfolios (dipakai partial portofolio).
 --}}
-@php
-    $inputClass = 'w-full px-3 py-2 bg-white rounded-md border border-[#3b2230]/15 text-sm placeholder:text-[#3b2230]/35 focus:outline-none focus:border-[#3b2230]/50 focus-visible:ring-2 focus-visible:ring-[#3b2230]/40';
-    $labelClass = 'block mb-1 text-xs font-medium text-[#3b2230]/70';
-@endphp
 
 <div class="space-y-6">
 
     <!-- Profil studio -->
-    <section class="p-6 sm:p-7 bg-white border border-[#3b2230]/10 rounded-lg">
+    <section class="panel p-6 sm:p-7">
         <div class="mb-5">
-            <h2 class="text-2xl [font-family:'Fraunces',serif] font-normal">Profil studio</h2>
-            <p class="mt-1 text-sm text-[#3b2230]/60">Informasi ini tampil di halaman Anda untuk calon klien.</p>
+            <h2 class="font-display text-2xl font-normal tracking-tight">Profil studio</h2>
+            <p class="mt-1 text-sm leading-relaxed text-ink/60">Informasi ini tampil di halaman Anda untuk calon klien.</p>
         </div>
 
-        <form action="{{ route('mua.profile.update') }}" method="POST" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <form action="{{ route('mua.profile.update') }}" method="POST" class="grid grid-cols-1 gap-4 sm:grid-cols-3">
             @csrf
             <div>
-                <label for="pr-studio" class="{{ $labelClass }}">Nama studio / brand</label>
-                <input id="pr-studio" type="text" name="studio_name" value="{{ old('studio_name', $profile->studio_name) }}" required class="{{ $inputClass }}">
+                <label for="pr-studio" class="field-label">Nama studio / brand</label>
+                <input id="pr-studio" type="text" name="studio_name" value="{{ old('studio_name', $profile->studio_name) }}" required class="field">
             </div>
             <div>
-                <label for="pr-city" class="{{ $labelClass }}">Kota domisili</label>
-                <input id="pr-city" type="text" name="city" value="{{ old('city', $profile->city) }}" required class="{{ $inputClass }}">
+                <label for="pr-city" class="field-label">Kota domisili</label>
+                @php
+                    $cityOptions = config('cities');
+                    $selectedCity = old('city', $profile->city);
+                    if ($selectedCity && ! array_key_exists($selectedCity, $cityOptions)) {
+                        $cityOptions = [$selectedCity => $selectedCity] + $cityOptions;
+                    }
+                @endphp
+                <select id="pr-city" name="city" required class="field">
+                    <option value="" disabled {{ $selectedCity ? '' : 'selected' }}>Pilih kota</option>
+                    @foreach($cityOptions as $value => $label)
+                        <option value="{{ $value }}" @selected($selectedCity === $value)>{{ $label }}</option>
+                    @endforeach
+                </select>
             </div>
             <div>
-                <label for="pr-ig" class="{{ $labelClass }}">Username Instagram</label>
-                <input id="pr-ig" type="text" name="instagram_username" value="{{ old('instagram_username', $profile->instagram_username) }}" placeholder="Tanpa tanda @" class="{{ $inputClass }}">
+                <label for="pr-ig" class="field-label">Username Instagram</label>
+                <input id="pr-ig" type="text" name="instagram_username" value="{{ old('instagram_username', $profile->instagram_username) }}" placeholder="Tanpa tanda @" class="field">
             </div>
             <div class="sm:col-span-3">
-                <label for="pr-bio" class="{{ $labelClass }}">Bio / keahlian</label>
-                <input id="pr-bio" type="text" name="bio" value="{{ old('bio', $profile->bio) }}" placeholder="Spesialisasi riasan wisuda glowing, adat Minang, bridal modern, dll." class="{{ $inputClass }}">
+                <label for="pr-bio" class="field-label">Bio / keahlian</label>
+                <input id="pr-bio" type="text" name="bio" value="{{ old('bio', $profile->bio) }}" placeholder="Spesialisasi riasan wisuda glowing, adat Minang, bridal modern, dll." class="field">
             </div>
-            <div class="sm:col-span-3 flex justify-end pt-2">
-                <button type="submit"
-                    class="px-5 py-2.5 text-sm font-semibold text-white bg-[#3b2230] hover:bg-[#3b2230]/90 rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#3b2230]/60">
+            <div class="flex justify-end pt-2 sm:col-span-3">
+                <button type="submit" class="btn-ink">
                     Simpan profil
                 </button>
             </div>
@@ -47,16 +54,15 @@
     @include('partials.mua.portfolios')
 
     <!-- Akun -->
-    <section class="p-6 sm:p-7 bg-white border border-[#3b2230]/10 rounded-lg">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <section class="panel p-6 sm:p-7">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
-                <h2 class="text-2xl [font-family:'Fraunces',serif] font-normal">Akun</h2>
-                <p class="mt-1 text-sm text-[#3b2230]/60">Keluar dari akun TemuMUA Anda. Anda bisa masuk kembali kapan saja.</p>
+                <h2 class="font-display text-2xl font-normal tracking-tight">Akun</h2>
+                <p class="mt-1 text-sm leading-relaxed text-ink/60">Keluar dari akun TemuMUA Anda. Anda bisa masuk kembali kapan saja.</p>
             </div>
             <form action="{{ route('logout') }}" method="POST" class="shrink-0">
                 @csrf
-                <button type="submit"
-                    class="px-5 py-2.5 text-sm font-semibold text-[#3b2230] border border-[#3b2230]/25 hover:border-[#3b2230]/60 hover:bg-[#3b2230]/[0.04] rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#3b2230]/60">
+                <button type="submit" class="btn-outline">
                     Keluar dari akun
                 </button>
             </form>

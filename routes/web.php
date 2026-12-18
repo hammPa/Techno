@@ -10,11 +10,16 @@ use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PayoutController;
 use App\Http\Controllers\ScheduleController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\PageController;
 use App\Models\User;
 
 
 // landing page
 Route::get('/', [HomeController::class, 'index'])->name('home');
+
+// Halaman legal publik
+Route::get('/terms', [PageController::class, 'terms'])->name('legal.terms');
+Route::get('/privacy', [PageController::class, 'privacy'])->name('legal.privacy');
 
 
 Route::get('/mua/{mua}', [DashboardController::class, 'showMua'])->name('mua.detail');
@@ -127,6 +132,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Route Verifikasi Penarikan untuk Admin
         Route::patch('/admin/payouts/{payout}/approve', [PayoutController::class, 'approve'])->name('admin.payouts.approve');
         Route::patch('/admin/payouts/{payout}/reject', [PayoutController::class, 'reject'])->name('admin.payouts.reject');
+
+        // Pengaturan platform (rekening transfer)
+        Route::patch('/admin/settings', [DashboardController::class, 'updateSettings'])->name('admin.settings.update');
     });
 
 

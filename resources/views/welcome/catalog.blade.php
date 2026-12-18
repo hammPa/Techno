@@ -1,14 +1,14 @@
-<section id="katalog" class="max-w-6xl mx-auto px-4 sm:px-6 pb-20 scroll-mt-20">
-    <div class="flex items-baseline justify-between gap-4 mb-6">
+<section id="katalog" class="mx-auto max-w-6xl scroll-mt-20 px-4 pb-20 sm:px-6">
+    <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-            <h2 class="text-2xl [font-family:'Fraunces',serif] font-normal">
+            <h2 class="font-display text-2xl font-normal tracking-tight sm:text-[1.75rem]">
                 @if(request('q') || request('category'))
                     Hasil pencarian
                 @else
                     Daftar MUA teratas
                 @endif
             </h2>
-            <p class="mt-1 text-sm text-[#3b2230]/60">
+            <p class="mt-1.5 text-sm text-ink/60">
                 @if(request('q') || request('category'))
                     {{ $muaList->total() }} MUA ditemukan.
                 @endif
@@ -18,22 +18,22 @@
 
         @if(request('q') || request('category'))
             <a href="{{ route('home') }}#katalog"
-               class="shrink-0 text-sm text-[#3b2230]/60 hover:text-[#3b2230] underline underline-offset-4 decoration-[#3b2230]/25 hover:decoration-[#3b2230] rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b2230]/40">
+               class="shrink-0 rounded-md text-sm font-medium text-ink/60 underline decoration-ink/25 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50">
                 Reset filter
             </a>
         @endif
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         @forelse($muaList as $mua)
             @include('welcome.mua-card', ['mua' => $mua])
         @empty
-            <div class="col-span-full py-16 text-center bg-white border border-dashed border-[#3b2230]/20 rounded-lg">
-                <h3 class="text-lg [font-family:'Fraunces',serif] font-normal">Tidak ada MUA yang sesuai</h3>
-                <p class="mt-1 text-sm text-[#3b2230]/60">Coba kata kunci atau kota lain, atau reset filter pencarian.</p>
+            <div class="col-span-full rounded-xl border border-dashed border-ink/20 bg-white px-6 py-16 text-center">
+                <h3 class="font-display text-xl font-normal text-ink">Tidak ada MUA yang sesuai</h3>
+                <p class="mt-1.5 text-sm text-ink/60">Coba kata kunci atau kota lain, atau reset filter pencarian.</p>
                 @if(request('q') || request('category'))
                     <a href="{{ route('home') }}#katalog"
-                       class="inline-block mt-4 px-4 py-2 text-sm font-semibold text-[#3b2230] border border-[#3b2230]/25 hover:border-[#3b2230]/60 hover:bg-[#3b2230]/[0.04] rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b2230]/40">
+                       class="mt-5 inline-block rounded-lg border border-ink/20 px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50">
                         Tampilkan semua MUA
                     </a>
                 @endif

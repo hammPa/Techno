@@ -6,57 +6,64 @@
     <title>Detail Reservasi #{{ $booking->id }} - TemuMUA</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-[#faf6f1] text-[#3b2230] [font-family:'DM_Sans',system-ui,sans-serif] antialiased min-h-screen py-6 px-4 sm:px-6 lg:px-10 lg:py-10 print:bg-white print:p-0">
-    <div class="max-w-6xl mx-auto space-y-6">
-
-        {{-- Navigasi atas --}}
-        <div class="flex items-center justify-between gap-4">
-            <a href="{{ route('dashboard') }}" class="print:hidden inline-flex items-center gap-2 text-sm text-[#3b2230]/65 hover:text-[#3b2230] transition-colors">
+<body class="min-h-screen bg-paper font-sans text-ink antialiased print:bg-white">
+    {{-- Bilah atas --}}
+    <header class="sticky top-0 z-30 border-b border-paper/10 bg-ink px-4 text-paper sm:px-6 lg:px-10 print:hidden">
+        <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <a href="{{ route('home') }}" class="rounded-sm font-display text-2xl font-medium tracking-tight text-paper focus:outline-none focus-visible:ring-2 focus-visible:ring-paper/50">TemuMUA</a>
+                <span class="rounded-md bg-paper/10 px-2 py-0.5 text-xs font-medium text-paper/65">Detail reservasi</span>
+            </div>
+            <a href="{{ route('dashboard') }}"
+                class="inline-flex items-center gap-2 rounded-sm text-sm text-paper/70 transition-colors hover:text-paper focus:outline-none focus-visible:ring-2 focus-visible:ring-paper/50">
                 <span aria-hidden="true">←</span> Kembali ke dashboard
             </a>
-            <div class="flex items-center gap-3">
-                <span class="text-sm text-[#3b2230]/55 font-mono">Invoice #GM-{{ str_pad($booking->id, 5, '0', STR_PAD_LEFT) }}</span>
-                <button type="button" onclick="window.print()"
-                    class="print:hidden px-3.5 py-2 bg-white border border-[#3b2230]/20 hover:border-[#3b2230] rounded-md text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b2230]/40">
-                    Cetak
-                </button>
-            </div>
+        </div>
+    </header>
+
+    <main class="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6 lg:px-10 lg:py-10 print:p-0">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="font-mono text-sm text-ink/55">Invoice #GM-{{ str_pad($booking->id, 5, '0', STR_PAD_LEFT) }}</span>
+            <button type="button" onclick="window.print()"
+                class="btn-outline px-3.5 py-2 text-sm print:hidden">
+                Cetak
+            </button>
         </div>
 
         {{-- Pesan --}}
         @if(session('success'))
-            <div role="status" class="px-4 py-3 border-l-2 border-[#4d7a5a] bg-[#e5eee6] text-sm text-[#2f5a3c]">
+            <div role="status" class="rounded-r-lg border-l-2 border-leaf bg-sage px-4 py-3 text-sm text-leaf">
                 {{ session('success') }}
             </div>
         @endif
         @if($errors->any())
-            <div role="alert" class="px-4 py-3 border-l-2 border-[#a23b3b] bg-[#f4e3df] text-sm text-[#7a2a2a]">
+            <div role="alert" class="rounded-r-lg border-l-2 border-berry bg-blush px-4 py-3 text-sm text-berry">
                 {{ $errors->first() }}
             </div>
         @endif
 
         {{-- Header + tracker status --}}
-        <header class="p-6 sm:p-8 bg-white border border-[#3b2230]/10 rounded-lg">
-            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-[#3b2230]/10">
-                <div>
-                    <span class="block text-sm text-[#3b2230]/55">Detail reservasi makeup</span>
-                    <h1 class="mt-1 text-3xl lg:text-4xl leading-tight [font-family:'Fraunces',serif] font-normal">{{ $booking->service->title }}</h1>
-                    <p class="mt-2 text-sm text-[#3b2230]/60">Dipesan pada {{ $booking->created_at->translatedFormat('d F Y, H:i') }} WIB</p>
+        <header class="panel p-6 sm:p-8">
+            <div class="flex flex-col justify-between gap-4 border-b border-ink/10 pb-6 sm:flex-row sm:items-start">
+                <div class="min-w-0">
+                    <span class="block text-sm text-ink/55">Detail reservasi makeup</span>
+                    <h1 class="mt-1 font-display text-3xl font-normal leading-tight tracking-tight lg:text-4xl">{{ $booking->service->title }}</h1>
+                    <p class="mt-2 text-sm text-ink/60">Dipesan pada {{ $booking->created_at->translatedFormat('d F Y, H:i') }} WIB</p>
                 </div>
                 <div class="shrink-0">
                     @if($booking->status === 'pending')
-                        <span class="inline-block px-3.5 py-1.5 rounded-full text-sm font-medium bg-[#f3e6c8] text-[#7a5a14]">Menunggu konfirmasi MUA</span>
+                        <span class="inline-block rounded-md bg-wheat px-3 py-1.5 text-sm font-medium text-wheat-ink">Menunggu konfirmasi MUA</span>
                     @elseif($booking->status === 'waiting_payment')
-                        <span class="inline-block px-3.5 py-1.5 rounded-full text-sm font-medium bg-[#3b2230]/[0.10] text-[#3b2230]">Menunggu pembayaran</span>
+                        <span class="inline-block rounded-md bg-ink/[0.07] px-3 py-1.5 text-sm font-medium text-ink">Menunggu pembayaran</span>
                     @elseif($booking->status === 'confirmed')
-                        <span class="inline-block px-3.5 py-1.5 rounded-full text-sm font-medium bg-[#e5eee6] text-[#2f5a3c]">Jadwal fix, siap melayani</span>
+                        <span class="inline-block rounded-md bg-sage px-3 py-1.5 text-sm font-medium text-leaf">Jadwal fix, siap melayani</span>
                     @elseif($booking->status === 'completed')
-                        <span class="inline-block px-3.5 py-1.5 rounded-full text-sm font-medium bg-[#3b2230] text-[#faf6f1]">Pesanan selesai</span>
+                        <span class="inline-block rounded-md bg-ink px-3 py-1.5 text-sm font-medium text-paper">Pesanan selesai</span>
                     @else
-                        <span class="inline-block px-3.5 py-1.5 rounded-full text-sm font-medium border border-[#3b2230]/25 text-[#3b2230]/60">Dibatalkan</span>
+                        <span class="inline-block rounded-md border border-ink/15 px-3 py-1.5 text-sm font-medium text-ink/60">Dibatalkan</span>
                     @endif
                 </div>
             </div>
@@ -73,80 +80,80 @@
                     };
                     $steps = ['Pemesanan', 'Pembayaran', 'Jadwal siap', 'Penyelesaian'];
                 @endphp
-                <ol class="pt-6 grid grid-cols-4" aria-label="Tahapan reservasi">
+                <ol class="grid grid-cols-4 gap-1 pt-6" aria-label="Tahapan reservasi">
                     @foreach($steps as $i => $label)
                         @php $n = $i + 1; @endphp
                         <li class="relative text-center" @if($n === $stepIndex) aria-current="step" @endif>
                             @if($n < count($steps))
-                                <span class="absolute top-4 left-1/2 w-full h-px {{ $stepIndex > $n ? 'bg-[#3b2230]' : 'bg-[#3b2230]/15' }}" aria-hidden="true"></span>
+                                <span class="absolute left-1/2 top-4 h-px w-full {{ $stepIndex > $n ? 'bg-ink' : 'bg-ink/15' }}" aria-hidden="true"></span>
                             @endif
-                            <span class="relative z-10 w-8 h-8 mx-auto rounded-full flex items-center justify-center text-sm font-medium {{ $stepIndex >= $n ? 'bg-[#3b2230] text-[#faf6f1]' : 'bg-[#e9e1d8] text-[#3b2230]/45' }}">{{ $n }}</span>
-                            <span class="block mt-2 text-xs sm:text-sm {{ $stepIndex >= $n ? 'font-medium' : 'text-[#3b2230]/45' }}">{{ $label }}</span>
+                            <span class="relative z-10 mx-auto flex size-8 items-center justify-center rounded-full text-sm font-medium {{ $stepIndex >= $n ? 'bg-ink text-paper' : 'bg-mist text-ink/45' }}">{{ $n }}</span>
+                            <span class="mt-2 block text-xs sm:text-sm {{ $stepIndex >= $n ? 'font-medium' : 'text-ink/45' }}">{{ $label }}</span>
                         </li>
                     @endforeach
                 </ol>
             @endif
         </header>
 
-        <div class="grid grid-cols-1 lg:grid-cols-[1fr_22rem] gap-6 items-start">
+        <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-[1fr_22rem]">
 
             {{-- Kolom kiri: agenda, kontak, riwayat pembayaran --}}
-            <div class="space-y-6 min-w-0">
+            <div class="min-w-0 space-y-6">
 
                 {{-- Jadwal & lokasi --}}
-                <section class="p-6 sm:p-7 bg-white border border-[#3b2230]/10 rounded-lg">
-                    <h2 class="text-2xl [font-family:'Fraunces',serif] font-normal mb-5">Jadwal &amp; lokasi acara</h2>
+                <section class="panel p-6 sm:p-7">
+                    <h2 class="mb-5 font-display text-2xl font-normal tracking-tight">Jadwal &amp; lokasi acara</h2>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div class="p-4 bg-[#faf6f1] border border-[#3b2230]/10 rounded-md">
-                            <span class="block text-xs text-[#3b2230]/55">Hari &amp; tanggal</span>
-                            <span class="block mt-1 text-base font-semibold">{{ \Carbon\Carbon::parse($booking->booking_date)->translatedFormat('l, d F Y') }}</span>
+                    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                        <div class="panel-soft p-4">
+                            <span class="block text-xs text-ink/50">Hari &amp; tanggal</span>
+                            <span class="mt-1 block text-base font-medium">{{ \Carbon\Carbon::parse($booking->booking_date)->translatedFormat('l, d F Y') }}</span>
                         </div>
-                        <div class="p-4 bg-[#faf6f1] border border-[#3b2230]/10 rounded-md">
-                            <span class="block text-xs text-[#3b2230]/55">Waktu sesi makeup</span>
-                            <span class="block mt-1 text-base font-semibold">Pukul {{ date('H:i', strtotime($booking->booking_time)) }} WIB</span>
+                        <div class="panel-soft p-4">
+                            <span class="block text-xs text-ink/50">Waktu sesi makeup</span>
+                            <span class="mt-1 block text-base font-medium">Pukul {{ date('H:i', strtotime($booking->booking_time)) }} WIB</span>
                         </div>
                     </div>
 
                     <div class="mt-5">
-                        <span class="block text-xs text-[#3b2230]/55">Alamat lengkap</span>
+                        <span class="block text-xs text-ink/50">Alamat lengkap</span>
                         <p class="mt-1 text-sm leading-relaxed">{{ $booking->location_address }}</p>
                     </div>
 
                     @if($booking->notes)
-                        <div class="mt-5 px-4 py-3 border-l-2 border-[#3b2230]/40 bg-[#3b2230]/[0.05] text-sm">
-                            <span class="font-semibold">Catatan pemesan:</span> <span class="italic">“{{ $booking->notes }}”</span>
+                        <div class="mt-5 rounded-r-lg border-l-2 border-ink/40 bg-ink/[0.05] px-4 py-3 text-sm">
+                            <span class="font-medium">Catatan pemesan:</span> <span class="italic text-ink/75">“{{ $booking->notes }}”</span>
                         </div>
                     @endif
                 </section>
 
                 {{-- Pihak terkait --}}
-                <section class="p-6 sm:p-7 bg-white border border-[#3b2230]/10 rounded-lg">
-                    <h2 class="text-2xl [font-family:'Fraunces',serif] font-normal mb-5">Kontak pihak terkait</h2>
+                <section class="panel p-6 sm:p-7">
+                    <h2 class="mb-5 font-display text-2xl font-normal tracking-tight">Kontak pihak terkait</h2>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div class="p-4 bg-[#faf6f1] border border-[#3b2230]/10 rounded-md text-sm">
-                            <span class="block text-xs text-[#3b2230]/55">Klien (pemesan)</span>
-                            <p class="mt-1 text-base font-semibold">{{ $booking->client->name }}</p>
-                            <p class="mt-1 text-[#3b2230]/70 break-all">{{ $booking->client->email }}</p>
+                    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                        <div class="panel-soft p-4 text-sm">
+                            <span class="block text-xs text-ink/50">Klien (pemesan)</span>
+                            <p class="mt-1 text-base font-medium">{{ $booking->client->name }}</p>
+                            <p class="mt-1 break-all text-ink/65">{{ $booking->client->email }}</p>
                             @if($booking->client->phone)
-                                <p class="mt-1 text-[#3b2230]/70">
+                                <p class="mt-1 text-ink/65">
                                     WhatsApp:
                                     <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $booking->client->phone) }}" target="_blank" rel="noopener"
-                                        class="font-medium text-[#3b2230] underline underline-offset-4 decoration-[#3b2230]/30 hover:decoration-[#3b2230]">{{ $booking->client->phone }}</a>
+                                        class="font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">{{ $booking->client->phone }}</a>
                                 </p>
                             @endif
                         </div>
 
-                        <div class="p-4 bg-[#faf6f1] border border-[#3b2230]/10 rounded-md text-sm">
-                            <span class="block text-xs text-[#3b2230]/55">Partner MUA</span>
-                            <p class="mt-1 text-base font-semibold">{{ $booking->mua->muaProfile->studio_name ?? $booking->mua->name }}</p>
-                            <p class="mt-1 text-[#3b2230]/70">Area: {{ $booking->mua->muaProfile->city ?? '-' }}</p>
+                        <div class="panel-soft p-4 text-sm">
+                            <span class="block text-xs text-ink/50">Partner MUA</span>
+                            <p class="mt-1 text-base font-medium">{{ $booking->mua->muaProfile->studio_name ?? $booking->mua->name }}</p>
+                            <p class="mt-1 text-ink/65">Area: {{ $booking->mua->muaProfile->city ?? '-' }}</p>
                             @if($booking->mua->phone)
-                                <p class="mt-1 text-[#3b2230]/70">
+                                <p class="mt-1 text-ink/65">
                                     WhatsApp:
                                     <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $booking->mua->phone) }}" target="_blank" rel="noopener"
-                                        class="font-medium text-[#3b2230] underline underline-offset-4 decoration-[#3b2230]/30 hover:decoration-[#3b2230]">{{ $booking->mua->phone }}</a>
+                                        class="font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">{{ $booking->mua->phone }}</a>
                                 </p>
                             @endif
                         </div>
@@ -154,29 +161,39 @@
                 </section>
 
                 {{-- Riwayat pembayaran --}}
-                <section class="p-6 sm:p-7 bg-white border border-[#3b2230]/10 rounded-lg">
-                    <h2 class="text-2xl [font-family:'Fraunces',serif] font-normal mb-2">Riwayat transfer pembayaran</h2>
+                <section class="panel p-6 sm:p-7">
+                    <h2 class="mb-2 font-display text-2xl font-normal tracking-tight">Riwayat transfer pembayaran</h2>
 
                     <div>
                         @forelse($booking->payments as $payment)
-                            <div class="py-4 border-b border-[#3b2230]/10 last:border-b-0 flex items-start justify-between gap-4">
+                            <div class="flex items-start justify-between gap-4 border-b border-ink/10 py-4 last:border-b-0">
                                 <div class="min-w-0">
                                     <div class="flex flex-wrap items-center gap-2">
-                                        <span class="text-sm font-semibold uppercase">{{ $payment->payment_type ?? 'Transfer' }} ({{ $payment->bank_name }})</span>
+                                        @php
+                                            $paymentTypeLabel = $payment->type === 'dp' ? 'DP 50%' : 'Pembayaran';
+                                        @endphp
+                                        <span class="text-sm font-medium">{{ $paymentTypeLabel }} ({{ $payment->bank_name }})</span>
                                         @if($payment->status === 'verified')
-                                            <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-[#e5eee6] text-[#2f5a3c]">Terverifikasi</span>
-                                        @elseif($payment->status === 'waiting_verification')
-                                            <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-[#f3e6c8] text-[#7a5a14]">Verifikasi admin</span>
+                                            <span class="rounded-md bg-sage px-2 py-0.5 text-xs font-medium text-leaf">Terverifikasi</span>
+                                        @elseif($payment->status === 'pending')
+                                            <span class="rounded-md bg-wheat px-2 py-0.5 text-xs font-medium text-wheat-ink">Menunggu verifikasi</span>
                                         @else
-                                            <span class="px-2 py-0.5 rounded-full text-xs font-medium border border-[#3b2230]/25 text-[#3b2230]/60">Ditolak</span>
+                                            <span class="rounded-md bg-blush px-2 py-0.5 text-xs font-medium text-berry">Ditolak</span>
                                         @endif
                                     </div>
-                                    <p class="mt-1 text-xs text-[#3b2230]/55">a.n. {{ $payment->sender_name }} · {{ $payment->created_at->format('d-m-Y H:i') }}</p>
+                                    <p class="mt-1 text-xs text-ink/50">a.n. {{ $payment->sender_name }} · {{ $payment->created_at->format('d-m-Y H:i') }}</p>
+                                    @if($payment->status === 'rejected' && $payment->admin_notes)
+                                        <p class="mt-1 text-xs italic text-berry">Alasan: “{{ $payment->admin_notes }}”</p>
+                                    @endif
+                                    @if($payment->proof_image)
+                                        <a href="{{ Storage::url($payment->proof_image) }}" target="_blank" rel="noopener"
+                                           class="mt-1 inline-block text-xs text-ink/60 underline decoration-ink/25 underline-offset-4 hover:text-ink">Lihat bukti transfer</a>
+                                    @endif
                                 </div>
-                                <span class="shrink-0 text-lg [font-family:'Fraunces',serif]">Rp {{ number_format($payment->amount, 0, ',', '.') }}</span>
+                                <span class="shrink-0 font-display text-lg leading-none">Rp {{ number_format($payment->amount, 0, ',', '.') }}</span>
                             </div>
                         @empty
-                            <p class="py-8 text-center text-sm text-[#3b2230]/60">Belum ada catatan transaksi pembayaran.</p>
+                            <p class="py-8 text-center text-sm text-ink/60">Belum ada catatan transaksi pembayaran.</p>
                         @endforelse
                     </div>
                 </section>
@@ -186,35 +203,36 @@
             <div class="space-y-6 lg:sticky lg:top-6">
 
                 {{-- Rincian tagihan --}}
-                <section class="p-6 bg-white border border-[#3b2230]/10 rounded-lg">
-                    <h2 class="text-2xl [font-family:'Fraunces',serif] font-normal mb-5">Rincian pembayaran</h2>
+                <section class="panel p-6">
+                    <h2 class="mb-5 font-display text-2xl font-normal tracking-tight">Rincian pembayaran</h2>
                     @php
                         $totalVerifiedPaid = $booking->payments->where('status', 'verified')->sum('amount');
                         $remainingBill = max(0, $booking->total_price - $totalVerifiedPaid);
                     @endphp
-                    <dl class="space-y-2.5 text-sm pb-4 border-b border-[#3b2230]/10">
+                    <dl class="space-y-2.5 border-b border-ink/10 pb-4 text-sm">
                         <div class="flex justify-between gap-3">
-                            <dt class="text-[#3b2230]/65">Harga layanan</dt>
+                            <dt class="text-ink/60">Harga layanan</dt>
                             <dd class="font-medium">Rp {{ number_format($booking->total_price, 0, ',', '.') }}</dd>
                         </div>
                         <div class="flex justify-between gap-3">
-                            <dt class="text-[#3b2230]/65">Total masuk / diverifikasi</dt>
-                            <dd class="font-medium text-[#2f5a3c]">- Rp {{ number_format($totalVerifiedPaid, 0, ',', '.') }}</dd>
+                            <dt class="text-ink/60">Total masuk / diverifikasi</dt>
+                            <dd class="font-medium text-leaf">- Rp {{ number_format($totalVerifiedPaid, 0, ',', '.') }}</dd>
                         </div>
                         <div class="flex justify-between gap-3">
-                            <dt class="text-[#3b2230]/65">Status bayar</dt>
+                            <dt class="text-ink/60">Status bayar</dt>
                             <dd class="font-medium capitalize">{{ str_replace('_', ' ', $booking->payment_status) }}</dd>
                         </div>
                     </dl>
-                    <div class="pt-4 flex items-end justify-between gap-3">
+                    <div class="flex items-end justify-between gap-3 pt-4">
                         <span class="text-sm font-medium">Sisa tagihan</span>
-                        <span class="text-3xl [font-family:'Fraunces',serif] leading-none">Rp {{ number_format($remainingBill, 0, ',', '.') }}</span>
+                        <span class="font-display text-3xl leading-none">Rp {{ number_format($remainingBill, 0, ',', '.') }}</span>
                     </div>
                 </section>
 
                 {{-- Panel tindakan (semua aksi MUA dan klien ada di sini, tanpa partial tambahan) --}}
                 @php
                     $isMua = auth()->user()->role === 'mua';
+                    $isAdmin = auth()->user()->role === 'admin';
 
                     // Aksi MUA: hanya status yang punya tindakan
                     $muaPanel = in_array($booking->status, ['pending', 'waiting_payment', 'confirmed', 'completed']) ? $booking->status : null;
@@ -238,15 +256,17 @@
                         $clientPanel = 'completed';
                     }
 
-                    $canClientCancel = !$isMua
+                    $canClientCancel = !$isMua && !$isAdmin
                         && in_array($booking->status, ['pending', 'waiting_payment'])
                         && $booking->payment_status === 'unpaid';
 
-                    $hasAction = $isMua ? $muaPanel !== null : ($showRejected || $clientPanel !== null || $canClientCancel);
+                    $hasAction = $isMua
+                        ? $muaPanel !== null
+                        : ($isAdmin ? true : ($showRejected || $clientPanel !== null || $canClientCancel));
                 @endphp
 
-                <section class="print:hidden p-6 bg-white border border-[#3b2230]/10 rounded-lg">
-                    <h2 class="text-2xl [font-family:'Fraunces',serif] font-normal mb-5">Panel tindakan</h2>
+                <section class="panel p-6 print:hidden">
+                    <h2 class="mb-5 font-display text-2xl font-normal tracking-tight">Panel tindakan</h2>
 
                     <div class="space-y-4">
                         @if($isMua)
@@ -258,16 +278,16 @@
                                         @csrf
                                         @method('PATCH')
                                         <input type="hidden" name="status" value="waiting_payment">
-                                        <button type="submit" class="px-4 py-2.5 bg-[#3b2230] hover:bg-[#2a1620] disabled:opacity-50 disabled:cursor-not-allowed text-[#faf6f1] rounded-md text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white focus-visible:ring-[#3b2230]">Terima jadwal</button>
+                                        <button type="submit" class="btn-ink">Terima jadwal</button>
                                     </form>
-                                    <button type="button" onclick="openCancelModal('{{ $booking->id }}')" class="px-4 py-2.5 bg-white border border-[#3b2230]/25 hover:border-[#3b2230] rounded-md text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b2230]/40">Tolak</button>
+                                    <button type="button" onclick="openCancelModal('{{ $booking->id }}')" class="btn-outline">Tolak</button>
                                 </div>
 
                             @elseif($muaPanel === 'waiting_payment')
-                                <p class="text-sm text-[#3b2230]/65">Menunggu pembayaran klien.</p>
+                                <p class="text-sm text-ink/65">Menunggu pembayaran klien.</p>
                                 {{-- Jika klien tak kunjung bayar, MUA bisa membatalkan pesanan unpaid --}}
                                 @if($booking->payment_status === 'unpaid')
-                                    <button type="button" onclick="openCancelModal('{{ $booking->id }}')" class="px-4 py-2.5 bg-white border border-[#3b2230]/25 hover:border-[#3b2230] rounded-md text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b2230]/40">Batalkan</button>
+                                    <button type="button" onclick="openCancelModal('{{ $booking->id }}')" class="btn-outline">Batalkan</button>
                                 @endif
 
                             @elseif($muaPanel === 'confirmed')
@@ -275,45 +295,88 @@
                                 <form action="{{ route('bookings.complete', $booking->id) }}" method="POST" class="space-y-3">
                                     @csrf
                                     <div>
-                                        <label for="completion-code" class="block text-xs font-medium text-[#3b2230]/70 mb-1.5">Kode 4 digit dari klien</label>
+                                        <label for="completion-code" class="field-label">Kode 4 digit dari klien</label>
                                         <input id="completion-code" type="text" name="completion_code" maxlength="4" inputmode="numeric" placeholder="0000" required
-                                            class="w-full px-3 py-2.5 text-center font-mono font-semibold tracking-[0.4em] text-lg bg-white border border-[#3b2230]/25 rounded-md placeholder:text-[#3b2230]/25 focus:outline-none focus:ring-0 focus:border-[#3b2230]">
+                                            class="field text-center font-mono text-lg font-semibold tracking-[0.4em] placeholder:font-sans placeholder:font-normal placeholder:tracking-normal">
                                     </div>
-                                    <button type="submit" class="w-full px-4 py-2.5 bg-[#3b2230] hover:bg-[#2a1620] disabled:opacity-50 disabled:cursor-not-allowed text-[#faf6f1] rounded-md text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white focus-visible:ring-[#3b2230]">Selesaikan job</button>
+                                    <button type="submit" class="btn-ink w-full">Selesaikan job</button>
                                 </form>
 
                             @elseif($muaPanel === 'completed')
-                                <p class="text-sm font-medium text-[#2f5a3c]">Job selesai dan terverifikasi.</p>
+                                <p class="text-sm font-medium text-leaf">Job selesai dan terverifikasi.</p>
                             @endif
+
+                        @elseif($isAdmin)
+
+                            {{-- ===================== RINGKASAN ADMIN (READ-ONLY) ===================== --}}
+                            <div class="space-y-3 text-sm">
+                                <div class="rounded-r-lg border-l-2 border-wheat-ink/50 bg-wheat/50 px-4 py-3 text-xs leading-relaxed text-wheat-ink">
+                                    Mode baca-saja admin. Verifikasi pembayaran dan pencairan dilakukan dari dashboard admin.
+                                </div>
+                                <dl class="space-y-2 border-t border-ink/10 pt-3">
+                                    <div class="flex justify-between gap-3">
+                                        <dt class="text-ink/55">Status booking</dt>
+                                        <dd class="font-medium capitalize">{{ str_replace('_', ' ', $booking->status) }}</dd>
+                                    </div>
+                                    <div class="flex justify-between gap-3">
+                                        <dt class="text-ink/55">Status pembayaran</dt>
+                                        <dd class="font-medium capitalize">{{ str_replace('_', ' ', $booking->payment_status) }}</dd>
+                                    </div>
+                                    <div class="flex justify-between gap-3">
+                                        <dt class="text-ink/55">Total tagihan</dt>
+                                        <dd class="font-medium">Rp {{ number_format($booking->total_price, 0, ',', '.') }}</dd>
+                                    </div>
+                                    <div class="flex justify-between gap-3">
+                                        <dt class="text-ink/55">Sudah terverifikasi</dt>
+                                        <dd class="font-medium text-leaf">Rp {{ number_format($totalVerifiedPaid, 0, ',', '.') }}</dd>
+                                    </div>
+                                    @if($booking->status === 'completed')
+                                        @php
+                                            $adminCommissionRate = $booking->commission_rate ?? config('commission.default_rate', 5);
+                                            $adminPlatformFee = $booking->platform_fee ?? round($booking->total_price * $adminCommissionRate / 100, 2);
+                                            $adminMuaEarning = $booking->mua_earning ?? round($booking->total_price - $adminPlatformFee, 2);
+                                        @endphp
+                                        <div class="flex justify-between gap-3 border-t border-ink/10 pt-2">
+                                            <dt class="text-ink/55">Komisi platform ({{ rtrim(rtrim(number_format($adminCommissionRate, 2, ',', '.'), '0'), ',') }}%)</dt>
+                                            <dd class="font-medium">Rp {{ number_format($adminPlatformFee, 0, ',', '.') }}</dd>
+                                        </div>
+                                        <div class="flex justify-between gap-3">
+                                            <dt class="text-ink/55">Pendapatan bersih MUA</dt>
+                                            <dd class="font-medium">Rp {{ number_format($adminMuaEarning, 0, ',', '.') }}</dd>
+                                        </div>
+                                    @endif
+                                </dl>
+                                <a href="{{ route('dashboard', ['tab' => 'bookings']) }}" class="btn-outline w-full justify-center">Kembali ke monitoring booking</a>
+                            </div>
 
                         @else
 
                             {{-- ===================== AKSI KLIEN ===================== --}}
                             @if($showRejected)
-                                <div class="px-4 py-3.5 border-l-2 border-[#3b2230]/60 bg-[#3b2230]/[0.06] text-sm">
-                                    <strong class="block font-semibold">Bukti transfer sebelumnya ditolak admin</strong>
-                                    <p class="mt-1 italic text-[#3b2230]/80">“{{ $lastRejectedPayment->admin_notes }}”</p>
-                                    <p class="mt-1.5 text-xs text-[#3b2230]/65">Silakan cek rekening dan kirimkan kembali bukti transfer yang valid melalui form di bawah ini.</p>
+                                <div class="rounded-r-lg border-l-2 border-berry bg-blush px-4 py-3.5 text-sm">
+                                    <strong class="block font-medium">Bukti transfer sebelumnya ditolak admin</strong>
+                                    <p class="mt-1 italic text-ink/75">“{{ $lastRejectedPayment->admin_notes }}”</p>
+                                    <p class="mt-1.5 text-xs leading-relaxed text-ink/60">Silakan cek rekening dan kirimkan kembali bukti transfer yang valid melalui form di bawah ini.</p>
                                 </div>
                             @endif
 
                             @if($clientPanel === 'code')
                                 {{-- Kode penyelesaian --}}
-                                <div class="p-5 bg-[#3b2230] text-[#faf6f1] rounded-md">
-                                    <h3 class="text-xl [font-family:'Fraunces',serif] font-normal">Kode penyelesaian</h3>
-                                    <p class="mt-1.5 text-sm text-[#faf6f1]/75 leading-relaxed">
-                                        Tagihan telah lunas. Berikan kode 4 digit ini ke MUA <strong class="font-semibold text-[#faf6f1]">hanya setelah sesi makeup selesai</strong>.
+                                <div class="rounded-xl bg-ink p-5 text-paper">
+                                    <h3 class="font-display text-xl font-normal tracking-tight">Kode penyelesaian</h3>
+                                    <p class="mt-1.5 text-sm leading-relaxed text-paper/70">
+                                        Tagihan telah lunas. Berikan kode 4 digit ini ke MUA <strong class="font-semibold text-paper">hanya setelah sesi makeup selesai</strong>.
                                     </p>
-                                    <div class="mt-4 px-5 py-3 bg-[#faf6f1] text-[#3b2230] rounded-md text-center">
-                                        <span class="block pl-[0.3em] text-3xl font-mono font-semibold tracking-[0.3em]">{{ $booking->completion_code }}</span>
+                                    <div class="mt-4 rounded-lg bg-paper px-5 py-3 text-center text-ink">
+                                        <span class="block pl-[0.3em] font-mono text-3xl font-semibold tracking-[0.3em]">{{ $booking->completion_code }}</span>
                                     </div>
                                 </div>
 
                             @elseif($clientPanel === 'remaining')
                                 {{-- Pelunasan setelah DP --}}
                                 <div>
-                                    <h3 class="text-lg [font-family:'Fraunces',serif] font-normal">DP telah diverifikasi</h3>
-                                    <p class="mt-1 text-sm text-[#3b2230]/65">Transfer sisa pelunasan sebesar <strong class="font-semibold text-[#3b2230]">Rp {{ number_format($remainingBill, 0, ',', '.') }}</strong> agar kode penyelesaian terbit.</p>
+                                    <h3 class="font-display text-lg font-normal tracking-tight">DP telah diverifikasi</h3>
+                                    <p class="mt-1 text-sm leading-relaxed text-ink/60">Transfer sisa pelunasan sebesar <strong class="font-semibold text-ink">Rp {{ number_format($remainingBill, 0, ',', '.') }}</strong> agar kode penyelesaian terbit.</p>
                                 </div>
                                 <form action="{{ route('payments.store', $booking->id) }}" method="POST" enctype="multipart/form-data" class="space-y-4"
                                     onsubmit="const btn = this.querySelector('button[type=submit]'); btn.disabled = true; btn.innerText = 'Mengunggah...';">
@@ -322,119 +385,121 @@
                                     <input type="hidden" name="amount" value="{{ $remainingBill }}">
 
                                     <div>
-                                        <label for="rem-bank" class="block text-xs font-medium text-[#3b2230]/70 mb-1.5">Bank / e-wallet pengirim</label>
-                                        <input id="rem-bank" type="text" name="bank_name" placeholder="Misal: BCA, Mandiri, DANA" required class="w-full px-3 py-2.5 bg-white border border-[#3b2230]/20 rounded-md text-sm placeholder:text-[#3b2230]/30 focus:outline-none focus:ring-0 focus:border-[#3b2230]">
+                                        <label for="rem-bank" class="field-label">Bank / e-wallet pengirim</label>
+                                        <input id="rem-bank" type="text" name="bank_name" placeholder="Misal: BCA, Mandiri, DANA" required class="field">
                                     </div>
                                     <div>
-                                        <label for="rem-sender" class="block text-xs font-medium text-[#3b2230]/70 mb-1.5">Nama pemilik rekening pengirim</label>
-                                        <input id="rem-sender" type="text" name="sender_name" placeholder="Nama di bukti transfer" required class="w-full px-3 py-2.5 bg-white border border-[#3b2230]/20 rounded-md text-sm placeholder:text-[#3b2230]/30 focus:outline-none focus:ring-0 focus:border-[#3b2230]">
+                                        <label for="rem-sender" class="field-label">Nama pemilik rekening pengirim</label>
+                                        <input id="rem-sender" type="text" name="sender_name" placeholder="Nama di bukti transfer" required class="field">
                                     </div>
                                     <div>
-                                        <label for="rem-proof" class="block text-xs font-medium text-[#3b2230]/70 mb-1.5">Upload bukti screenshot pelunasan</label>
-                                        <input id="rem-proof" type="file" name="proof_image" accept="image/*" required class="w-full text-sm text-[#3b2230]/65 file:mr-3 file:px-3.5 file:py-2 file:rounded-md file:border-0 file:text-sm file:font-medium file:bg-[#3b2230] file:text-[#faf6f1] hover:file:bg-[#2a1620] file:cursor-pointer">
+                                        <label for="rem-proof" class="field-label">Upload bukti screenshot pelunasan</label>
+                                        <input id="rem-proof" type="file" name="proof_image" accept="image/*" required class="block w-full cursor-pointer text-sm text-ink/60 file:mr-3 file:rounded-lg file:border-0 file:bg-ink file:px-3.5 file:py-2 file:text-sm file:font-medium file:text-paper hover:file:bg-berry">
                                     </div>
-                                    <button type="submit" class="w-full px-4 py-2.5 bg-[#3b2230] hover:bg-[#2a1620] disabled:opacity-50 disabled:cursor-not-allowed text-[#faf6f1] rounded-md text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white focus-visible:ring-[#3b2230]">Kirim bukti pelunasan</button>
+                                    <button type="submit" class="btn-ink w-full">Kirim bukti pelunasan</button>
                                 </form>
 
                             @elseif($clientPanel === 'initial')
                                 {{-- Pembayaran awal: batas waktu, rekening, form --}}
                                 @if($booking->payment_deadline)
-                                    <div class="px-4 py-3 bg-[#3b2230] text-[#faf6f1] rounded-md flex items-center justify-between gap-3">
+                                    <div class="flex items-center justify-between gap-3 rounded-xl bg-ink px-4 py-3 text-paper">
                                         <div>
-                                            <span class="block text-xs text-[#faf6f1]/70">Batas waktu pembayaran</span>
-                                            <span class="block text-sm font-semibold">{{ $booking->payment_deadline->translatedFormat('d M Y, H:i') }} WIB</span>
+                                            <span class="block text-xs text-paper/60">Batas waktu pembayaran</span>
+                                            <span class="block text-sm font-medium">{{ $booking->payment_deadline->translatedFormat('d M Y, H:i') }} WIB</span>
                                         </div>
                                         <div class="text-right">
-                                            <span class="block text-xs text-[#faf6f1]/70">Sisa waktu</span>
-                                            <span class="block text-sm font-semibold">{{ $booking->payment_deadline->diffForHumans() }}</span>
+                                            <span class="block text-xs text-paper/60">Sisa waktu</span>
+                                            <span class="block text-sm font-medium">{{ $booking->payment_deadline->diffForHumans() }}</span>
                                         </div>
                                     </div>
                                 @endif
 
-                                <div class="p-4 bg-[#faf6f1] border border-[#3b2230]/10 rounded-md">
-                                    <h3 class="text-sm font-semibold">Rekening resmi platform TemuMUA</h3>
-                                    <ul class="mt-2 space-y-1 text-sm text-[#3b2230]/75">
-                                        <li><strong class="font-semibold text-[#3b2230]">BCA:</strong> 8735-0921-12 (a/n TemuMUA Indonesia)</li>
-                                        <li><strong class="font-semibold text-[#3b2230]">DANA / GoPay:</strong> 0812-3456-7890 (a/n Admin TemuMUA)</li>
+                                <div class="panel-soft p-4">
+                                    <h3 class="text-sm font-medium">Rekening resmi platform TemuMUA</h3>
+                                    <ul class="mt-2 space-y-1 text-sm text-ink/70">
+                                        @foreach($bankAccounts as $account)
+                                            <li><strong class="font-medium text-ink">{{ $account['bank'] ?? '-' }}:</strong> {{ $account['account'] ?? '-' }} (a/n {{ $account['holder'] ?? '-' }})</li>
+                                        @endforeach
                                     </ul>
-                                    <p class="mt-2 text-xs text-[#3b2230]/55">Pilih bayar lunas (full) atau DP 50% untuk booking jadwal.</p>
+                                    <p class="mt-2 text-xs leading-relaxed text-ink/50">Pilih bayar lunas (full) atau DP 50% untuk booking jadwal.</p>
                                 </div>
 
                                 <form action="{{ route('payments.store', $booking->id) }}" method="POST" enctype="multipart/form-data" class="space-y-4"
                                     onsubmit="const btn = this.querySelector('button[type=submit]'); btn.disabled = true; btn.innerText = 'Mengunggah...';">
                                     @csrf
                                     <div>
-                                        <label for="pay-type" class="block text-xs font-medium text-[#3b2230]/70 mb-1.5">Jenis pembayaran</label>
-                                        <select id="pay-type" name="type" required
-                                            class="w-full px-3 py-2.5 bg-white border border-[#3b2230]/20 rounded-md text-sm focus:outline-none focus:ring-0 focus:border-[#3b2230]">
-                                            <option value="full">Lunas (full) - Rp {{ number_format($booking->total_price, 0, ',', '.') }}</option>
-                                            <option value="dp">DP 50% - Rp {{ number_format($booking->total_price * 0.5, 0, ',', '.') }}</option>
+                                        <label for="pay-type" class="field-label">Jenis pembayaran</label>
+                                        <select id="pay-type" name="type" required class="field"
+                                            onchange="const amount = document.getElementById('pay-amount'); if (amount) amount.value = this.options[this.selectedIndex].dataset.amount;">
+                                            <option value="full" data-amount="{{ (float) round($booking->total_price, 2) }}">Lunas (full) - Rp {{ number_format($booking->total_price, 0, ',', '.') }}</option>
+                                            <option value="dp" data-amount="{{ (float) round($booking->total_price * 0.5, 2) }}">DP 50% - Rp {{ number_format($booking->total_price * 0.5, 0, ',', '.') }}</option>
                                         </select>
                                     </div>
                                     <div>
-                                        <label for="pay-bank" class="block text-xs font-medium text-[#3b2230]/70 mb-1.5">Metode / bank</label>
-                                        <input id="pay-bank" type="text" name="bank_name" placeholder="Misal: BCA, Mandiri, DANA" required class="w-full px-3 py-2.5 bg-white border border-[#3b2230]/20 rounded-md text-sm placeholder:text-[#3b2230]/30 focus:outline-none focus:ring-0 focus:border-[#3b2230]">
+                                        <label for="pay-bank" class="field-label">Metode / bank</label>
+                                        <input id="pay-bank" type="text" name="bank_name" placeholder="Misal: BCA, Mandiri, DANA" required class="field">
                                     </div>
                                     <div>
-                                        <label for="pay-sender" class="block text-xs font-medium text-[#3b2230]/70 mb-1.5">Nama pemilik rekening</label>
-                                        <input id="pay-sender" type="text" name="sender_name" placeholder="Nama di bukti transfer" required class="w-full px-3 py-2.5 bg-white border border-[#3b2230]/20 rounded-md text-sm placeholder:text-[#3b2230]/30 focus:outline-none focus:ring-0 focus:border-[#3b2230]">
+                                        <label for="pay-sender" class="field-label">Nama pemilik rekening</label>
+                                        <input id="pay-sender" type="text" name="sender_name" placeholder="Nama di bukti transfer" required class="field">
                                     </div>
                                     <div>
-                                        <label for="pay-amount" class="block text-xs font-medium text-[#3b2230]/70 mb-1.5">Nominal ditransfer (Rp)</label>
-                                        <input id="pay-amount" type="number" name="amount" min="10000" placeholder="Contoh: 200000" required class="w-full px-3 py-2.5 bg-white border border-[#3b2230]/20 rounded-md text-sm placeholder:text-[#3b2230]/30 focus:outline-none focus:ring-0 focus:border-[#3b2230]">
+                                        <label for="pay-amount" class="field-label">Nominal ditransfer (Rp)</label>
+                                        <input id="pay-amount" type="number" name="amount" value="{{ (float) round($booking->total_price, 2) }}" readonly class="field cursor-not-allowed bg-mist text-ink/75">
+                                        <p class="mt-1 text-xs text-ink/50">Nominal menyesuaikan jenis pembayaran dan tidak dapat diubah manual.</p>
                                     </div>
                                     <div>
-                                        <label for="pay-proof" class="block text-xs font-medium text-[#3b2230]/70 mb-1.5">Upload bukti screenshot</label>
-                                        <input id="pay-proof" type="file" name="proof_image" accept="image/*" required class="w-full text-sm text-[#3b2230]/65 file:mr-3 file:px-3.5 file:py-2 file:rounded-md file:border-0 file:text-sm file:font-medium file:bg-[#3b2230] file:text-[#faf6f1] hover:file:bg-[#2a1620] file:cursor-pointer">
+                                        <label for="pay-proof" class="field-label">Upload bukti screenshot</label>
+                                        <input id="pay-proof" type="file" name="proof_image" accept="image/*" required class="block w-full cursor-pointer text-sm text-ink/60 file:mr-3 file:rounded-lg file:border-0 file:bg-ink file:px-3.5 file:py-2 file:text-sm file:font-medium file:text-paper hover:file:bg-berry">
                                     </div>
-                                    <button type="submit" class="w-full px-4 py-2.5 bg-[#3b2230] hover:bg-[#2a1620] disabled:opacity-50 disabled:cursor-not-allowed text-[#faf6f1] rounded-md text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white focus-visible:ring-[#3b2230]">Kirim bukti pembayaran</button>
+                                    <button type="submit" class="btn-ink w-full">Kirim bukti pembayaran</button>
                                 </form>
 
                             @elseif($clientPanel === 'verifying')
-                                <div class="px-4 py-3.5 border-l-2 border-[#7a5a14]/50 bg-[#f3e6c8]/60 text-sm text-[#7a5a14]">
-                                    <h3 class="font-semibold">Bukti transfer sedang diverifikasi</h3>
-                                    <p class="mt-0.5 text-xs">Admin TemuMUA sedang memeriksa mutasi pembayaran Anda. Status akan diperbarui segera setelah diverifikasi.</p>
+                                <div class="rounded-r-lg border-l-2 border-wheat-ink/50 bg-wheat/60 px-4 py-3.5 text-sm text-wheat-ink">
+                                    <h3 class="font-medium">Bukti transfer sedang diverifikasi</h3>
+                                    <p class="mt-0.5 text-xs leading-relaxed">Admin TemuMUA sedang memeriksa mutasi pembayaran Anda. Status akan diperbarui segera setelah diverifikasi.</p>
                                 </div>
 
                             @elseif($clientPanel === 'completed')
-                                <p class="text-sm font-medium">Layanan selesai dilaksanakan. Terima kasih telah menggunakan TemuMUA!</p>
+                                <p class="text-sm leading-relaxed">Layanan selesai dilaksanakan. Terima kasih telah menggunakan TemuMUA!</p>
 
                                 @if(!$booking->review)
                                     <button type="button"
                                         onclick="openReviewModal(@js((string) $booking->id), @js($booking->mua->muaProfile->studio_name ?? $booking->mua->name), @js($booking->service->title))"
-                                        class="w-full px-4 py-2.5 bg-[#3b2230] hover:bg-[#2a1620] disabled:opacity-50 disabled:cursor-not-allowed text-[#faf6f1] rounded-md text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white focus-visible:ring-[#3b2230]">
+                                        class="btn-ink w-full">
                                         Beri ulasan MUA
                                     </button>
                                 @else
-                                    <div class="pt-4 border-t border-[#3b2230]/10">
+                                    <div class="border-t border-ink/10 pt-4">
                                         <div class="flex items-center gap-1 text-sm" aria-label="Rating {{ $booking->review->rating }} dari 5">
                                             @for($i = 1; $i <= 5; $i++)
-                                                <span class="{{ $i <= $booking->review->rating ? '' : 'text-[#3b2230]/25' }}">★</span>
+                                                <span class="{{ $i <= $booking->review->rating ? 'text-ink' : 'text-ink/20' }}">★</span>
                                             @endfor
-                                            <span class="ml-1.5 text-xs text-[#3b2230]/65">{{ $booking->review->rating }}.0 / 5.0</span>
+                                            <span class="ml-1.5 text-xs text-ink/60">{{ $booking->review->rating }}.0 / 5.0</span>
                                         </div>
                                         @if($booking->review->comment)
-                                            <p class="mt-1.5 text-sm italic text-[#3b2230]/80">“{{ $booking->review->comment }}”</p>
+                                            <p class="mt-1.5 text-sm italic text-ink/75">“{{ $booking->review->comment }}”</p>
                                         @endif
-                                        <span class="mt-1.5 block text-xs text-[#3b2230]/50">Diulas pada {{ $booking->review->created_at->format('d-m-Y') }}</span>
+                                        <span class="mt-1.5 block text-xs text-ink/45">Diulas pada {{ $booking->review->created_at->format('d-m-Y') }}</span>
                                     </div>
                                 @endif
                             @endif
 
                             @if($canClientCancel)
-                                <button type="button" onclick="openCancelModal('{{ $booking->id }}')" class="w-full px-4 py-2.5 bg-white border border-[#3b2230]/25 hover:border-[#3b2230] rounded-md text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b2230]/40">Batalkan pesanan</button>
+                                <button type="button" onclick="openCancelModal('{{ $booking->id }}')" class="btn-outline w-full">Batalkan pesanan</button>
                             @endif
 
                         @endif
 
                         @unless($hasAction)
-                            <p class="text-sm text-[#3b2230]/60">Tidak ada tindakan yang perlu dilakukan saat ini.</p>
+                            <p class="text-sm text-ink/60">Tidak ada tindakan yang perlu dilakukan saat ini.</p>
                         @endunless
                     </div>
                 </section>
             </div>
         </div>
-    </div>
+    </main>
 
     @include('partials.modal-cancel-booking')
     @include('partials.modal-review')

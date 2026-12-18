@@ -6,51 +6,51 @@
     <title>Daftar - TemuMUA</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 @php
-    $inputClass = 'w-full min-w-0 px-3.5 py-2.5 bg-white rounded-md border border-[#3b2230]/15 text-sm placeholder:text-[#3b2230]/35 focus:outline-none focus:border-[#3b2230]/50 focus-visible:ring-2 focus-visible:ring-[#3b2230]/30 transition-colors';
-    $labelClass = 'block mb-1.5 text-sm font-medium text-[#3b2230]/80';
-    $roleClass  = 'flex items-center justify-center px-3 py-2.5 text-sm font-semibold rounded-md border border-[#3b2230]/15 text-[#3b2230]/70 cursor-pointer transition-colors hover:border-[#3b2230]/40 has-[:checked]:border-[#3b2230] has-[:checked]:bg-[#3b2230]/[0.07] has-[:checked]:text-[#3b2230] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#3b2230]/40';
+    $inputClass = 'w-full min-w-0 rounded-lg border border-ink/15 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink/35 transition-colors focus:border-ink/40 focus:outline-none focus:ring-4 focus:ring-ink/[0.05]';
+    $labelClass = 'mb-1.5 block text-sm font-medium text-ink/75';
+    $roleClass  = 'flex cursor-pointer items-center justify-center rounded-lg border border-ink/15 bg-white px-3 py-2.5 text-sm font-medium text-ink/65 transition-colors hover:border-ink/35 hover:text-ink has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-paper has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-berry/50';
 @endphp
-<body class="bg-[#3b2230]/[0.04] text-[#3b2230] min-h-screen flex items-center justify-center p-4 sm:p-6 lg:p-10 antialiased">
-    <div class="w-full max-w-md md:max-w-[56rem] lg:max-w-[72rem] mx-auto bg-white rounded-lg border border-[#3b2230]/10 overflow-hidden grid grid-cols-1 md:grid-cols-[1fr_1.2fr] lg:grid-cols-[1fr_1.35fr] md:min-h-[600px] lg:min-h-[700px]">
+<body class="flex min-h-screen items-center justify-center bg-paper p-4 font-sans text-ink antialiased sm:p-6 lg:p-10">
+    <div class="js-auth-card mx-auto grid w-full max-w-md overflow-hidden rounded-2xl border border-ink/10 bg-white md:max-w-[56rem] md:min-h-[600px] md:grid-cols-[1fr_1.2fr] lg:max-w-[68rem] lg:min-h-[690px] lg:grid-cols-[1fr_1.35fr]">
 
         <!-- Sisi kiri (desktop) -->
-        <div class="hidden md:flex flex-col justify-between gap-10 bg-[#3b2230] text-white p-10 lg:px-14 lg:py-14">
-            <a href="{{ route('home') }}" class="self-start text-2xl [font-family:'Fraunces',serif] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded-sm">TemuMUA</a>
+        <div class="hidden flex-col justify-between gap-10 bg-ink p-10 text-paper md:flex lg:px-12 lg:py-12">
+            <a href="{{ route('home') }}" class="self-start rounded-sm font-display text-2xl font-medium tracking-tight focus:outline-none focus-visible:ring-2 focus-visible:ring-paper/60 focus-visible:ring-offset-4 focus-visible:ring-offset-ink">TemuMUA</a>
 
             <div class="space-y-5">
-                <h2 class="text-3xl lg:text-[2.5rem] [font-family:'Fraunces',serif] font-normal leading-tight">
+                <h2 class="font-display text-3xl font-normal leading-[1.15] tracking-tight lg:text-[2.3rem]">
                     Kelola booking riasanmu dengan mudah.
                 </h2>
-                <ul class="space-y-3 text-sm lg:text-base text-white/75">
+                <ul class="space-y-3 text-sm text-paper/70 lg:text-[15px]">
                     @foreach(['Jadwal teratur tanpa double-booking', 'Transparansi harga paket rias', 'Notifikasi langsung ke calon klien'] as $point)
-                        <li class="flex items-start gap-3">
-                            <svg class="shrink-0 mt-0.5 w-5 h-5 text-white/60" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        <li class="flex items-start gap-2.5">
+                            <svg class="mt-0.5 size-4 shrink-0 text-paper/60" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                             <span>{{ $point }}</span>
                         </li>
                     @endforeach
                 </ul>
             </div>
 
-            <p class="text-xs lg:text-sm text-white/50">&copy; 2026 TemuMUA</p>
+            <p class="text-xs text-paper/45 lg:text-sm">&copy; 2026 TemuMUA</p>
         </div>
 
         <!-- Sisi kanan (form) -->
-        <div class="p-6 sm:p-10 lg:px-20 lg:py-14 flex flex-col justify-center">
-            <div class="w-full max-w-md lg:max-w-xl mx-auto">
+        <div class="flex flex-col justify-center p-6 sm:p-10 lg:px-16 lg:py-12">
+            <div class="mx-auto w-full max-w-md lg:max-w-xl">
 
-                <a href="{{ route('home') }}" class="block mb-8 text-center text-2xl [font-family:'Fraunces',serif] md:hidden">TemuMUA</a>
+                <a href="{{ route('home') }}" class="mb-8 block text-center font-display text-2xl font-medium tracking-tight md:hidden">TemuMUA</a>
 
                 <div class="mb-6 text-center md:text-left">
-                    <h1 class="text-3xl [font-family:'Fraunces',serif] font-normal">Buat akun</h1>
-                    <p class="mt-2 text-sm text-[#3b2230]/60">Daftar gratis sebagai klien atau makeup artist.</p>
+                    <h1 class="font-display text-3xl font-normal tracking-tight">Buat akun</h1>
+                    <p class="mt-2 text-sm text-ink/60">Daftar gratis sebagai klien atau makeup artist.</p>
                 </div>
 
                 @if ($errors->any())
-                    <div role="alert" class="mb-5 p-3 text-sm text-red-800 bg-red-50 border border-red-200 rounded-md">
+                    <div role="alert" class="mb-5 rounded-lg border border-berry/25 bg-berry/[0.06] px-3.5 py-3 text-sm text-berry">
                         {{ $errors->first() }}
                     </div>
                 @endif
@@ -74,7 +74,7 @@
                     </fieldset>
 
                     <!-- Nama & email -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div>
                             <label for="name" class="{{ $labelClass }}">Nama lengkap</label>
                             <input id="name" type="text" name="name" value="{{ old('name') }}" required autocomplete="name" placeholder="Nama Anda" class="{{ $inputClass }}">
@@ -92,7 +92,7 @@
                     </div>
 
                     <!-- Password -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div>
                             <label for="password" class="{{ $labelClass }}">Password</label>
                             <input id="password" type="password" name="password" required autocomplete="new-password" placeholder="Minimal 8 karakter" class="{{ $inputClass }}">
@@ -103,15 +103,23 @@
                         </div>
                     </div>
 
+                    <label class="flex items-start gap-2.5 text-sm leading-relaxed text-ink/70">
+                        <input type="checkbox" name="terms" value="1" required @checked(old('terms')) class="mt-0.5 size-4 shrink-0 rounded border-ink/30 accent-berry focus:ring-2 focus:ring-berry/40">
+                        <span>Saya menyetujui <a href="{{ route('legal.terms') }}" target="_blank" rel="noopener" class="font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-berry">Syarat &amp; Ketentuan</a> dan <a href="{{ route('legal.privacy') }}" target="_blank" rel="noopener" class="font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-berry">Kebijakan Privasi</a> TemuMUA.</span>
+                    </label>
+                    @error('terms')
+                        <p class="-mt-2 text-xs text-berry">{{ $message }}</p>
+                    @enderror
+
                     <button type="submit"
-                        class="w-full px-5 py-2.5 text-sm font-semibold text-white bg-[#3b2230] hover:bg-[#3b2230]/90 rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#3b2230]/60">
+                        class="w-full rounded-lg bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-berry focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50 focus-visible:ring-offset-2">
                         Daftar akun
                     </button>
                 </form>
 
-                <p class="mt-6 pt-6 text-center text-sm text-[#3b2230]/60 border-t border-[#3b2230]/10">
+                <p class="mt-6 border-t border-ink/10 pt-6 text-center text-sm text-ink/55">
                     Sudah punya akun?
-                    <a href="{{ route('login') }}" class="font-semibold text-[#3b2230] underline underline-offset-4 decoration-[#3b2230]/30 hover:decoration-[#3b2230] rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b2230]/40">Masuk</a>
+                    <a href="{{ route('login') }}" class="ml-1 rounded-sm font-medium text-ink underline decoration-ink/30 underline-offset-4 transition-colors hover:text-berry hover:decoration-berry focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50">Masuk</a>
                 </p>
             </div>
         </div>

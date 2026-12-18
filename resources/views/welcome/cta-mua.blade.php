@@ -1,10 +1,15 @@
-<section id="gabung" class="px-4 py-10 sm:px-6 sm:py-16">
-    <div class="mx-auto max-w-5xl rounded-3xl bg-[#3b2230] px-6 py-14 text-center text-white sm:px-12">
-        <h2 class="text-3xl sm:text-4xl" style="font-family: 'Fraunces', serif;">Kamu seorang Makeup Artist?</h2>
-        <p class="mx-auto mt-3 max-w-xl text-white/80">
-            Tampilkan portofolio, atur jadwal, dan terima reservasi dari klien baru.
-        </p>
-        <a href="{{ route('register') }}" class="mt-8 inline-block rounded-full bg-white px-8 py-3 font-medium text-[#3b2230] transition hover:bg-white/90">
+<section id="gabung" class="scroll-mt-20 px-4 py-12 sm:px-6 sm:py-16">
+    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-7 rounded-2xl bg-ink px-7 py-12 text-paper sm:px-12 sm:py-14 md:flex-row md:items-center">
+        <div class="max-w-xl">
+            <h2 class="font-display text-3xl font-normal leading-tight tracking-tight sm:text-4xl">
+                Kamu seorang Makeup Artist?
+            </h2>
+            <p class="mt-3 text-[15px] leading-relaxed text-paper/70">
+                Tampilkan portofolio, atur jadwal, dan terima reservasi dari klien baru.
+            </p>
+        </div>
+        <a href="{{ route('register') }}"
+           class="inline-flex shrink-0 items-center rounded-lg bg-paper px-6 py-3 text-sm font-medium text-ink transition-colors hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-paper focus-visible:ring-offset-2 focus-visible:ring-offset-ink">
             Daftar sebagai MUA
         </a>
     </div>

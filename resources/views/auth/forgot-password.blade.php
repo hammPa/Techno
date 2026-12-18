@@ -3,29 +3,31 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Lupa Password - GlowMUA</title>
+    <title>Lupa Password - TemuMUA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-rose-50/40 text-slate-800 min-h-screen flex items-center justify-center p-4 antialiased">
-    <div class="w-full max-w-md bg-white rounded-3xl shadow-xl shadow-rose-950/5 border border-rose-100 p-8 sm:p-10">
-        <div class="text-center mb-6">
-            <div class="w-14 h-14 bg-rose-100 text-rose-600 rounded-2xl mx-auto flex items-center justify-center text-2xl mb-3">
-                🔐
-            </div>
-            <h1 class="text-2xl font-bold text-slate-900">Lupa Password?</h1>
-            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+<body class="flex min-h-screen items-center justify-center bg-paper p-4 font-sans text-ink antialiased sm:p-6">
+    <div class="js-auth-card w-full max-w-md rounded-2xl border border-ink/10 bg-white p-8 sm:p-10">
+        <a href="{{ route('home') }}" class="font-display text-2xl font-medium tracking-tight">TemuMUA</a>
+
+        <div class="mt-8 mb-6">
+            <h1 class="font-display text-3xl font-normal tracking-tight">Lupa password?</h1>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink/60">
                 Masukkan alamat email yang terdaftar. Kami akan mengirimkan tautan untuk membuat kata sandi baru.
             </p>
         </div>
 
         @if (session('status'))
-            <div class="mb-4 p-3 bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs rounded-xl">
+            <div role="status" class="mb-4 rounded-lg border border-leaf/25 bg-sage p-3 text-sm text-leaf">
                 {{ session('status') }}
             </div>
         @endif
 
         @if ($errors->any())
-            <div class="mb-4 p-3 bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-xl">
+            <div role="alert" class="mb-4 rounded-lg border border-berry/25 bg-berry/[0.06] p-3 text-sm text-berry">
                 {{ $errors->first() }}
             </div>
         @endif
@@ -33,20 +35,20 @@
         <form action="{{ route('password.email') }}" method="POST" class="space-y-4">
             @csrf
             <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1.5 uppercase tracking-wide">Alamat Email</label>
-                <input type="email" name="email" value="{{ old('email') }}" required placeholder="nama@email.com"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500">
+                <label for="email" class="mb-1.5 block text-sm font-medium text-ink/75">Alamat email</label>
+                <input id="email" type="email" name="email" value="{{ old('email') }}" required placeholder="nama@email.com"
+                    class="w-full rounded-lg border border-ink/15 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink/35 transition-colors focus:border-ink/40 focus:outline-none focus:ring-4 focus:ring-ink/[0.05]">
             </div>
 
-            <button type="submit" 
-                class="w-full py-2.5 px-4 bg-rose-600 hover:bg-rose-700 text-white font-semibold rounded-xl text-sm transition shadow-sm shadow-rose-200">
-                Kirim Tautan Reset Password
+            <button type="submit"
+                class="w-full rounded-lg bg-ink px-4 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-berry focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50 focus-visible:ring-offset-2">
+                Kirim tautan reset password
             </button>
         </form>
 
-        <p class="mt-6 text-center text-xs text-slate-500">
-            Ingat kata sandi Anda? 
-            <a href="{{ route('login') }}" class="font-bold text-rose-600 hover:underline">Kembali Masuk</a>
+        <p class="mt-6 border-t border-ink/10 pt-6 text-center text-sm text-ink/55">
+            Ingat kata sandi Anda?
+            <a href="{{ route('login') }}" class="ml-1 font-medium text-ink underline decoration-ink/30 underline-offset-4 transition-colors hover:text-berry hover:decoration-berry">Kembali masuk</a>
         </p>
     </div>
 </body>

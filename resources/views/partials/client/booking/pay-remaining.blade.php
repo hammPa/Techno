@@ -6,17 +6,17 @@
 @endphp
 
 @if($remaining > 0)
-    <div class="p-5 bg-white border border-[#3b2230]/10 rounded-md">
-        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 mb-5 border-b border-[#3b2230]/10">
+    <div class="panel-soft p-5">
+        <div class="mb-5 flex flex-col justify-between gap-3 border-b border-ink/10 pb-4 sm:flex-row sm:items-start">
             <div>
-                <h5 class="text-lg [font-family:'Fraunces',serif] font-normal">DP telah diverifikasi</h5>
-                <p class="mt-1 text-sm text-[#3b2230]/65 max-w-lg">
+                <h5 class="font-display text-xl font-normal tracking-tight">DP telah diverifikasi</h5>
+                <p class="mt-1 max-w-lg text-sm leading-relaxed text-ink/60">
                     Transfer sisa pelunasan agar kode penyelesaian terbit.
                 </p>
             </div>
             <div class="sm:text-right">
-                <span class="block text-xs text-[#3b2230]/55">Sisa tagihan</span>
-                <span class="block text-2xl [font-family:'Fraunces',serif] leading-tight">Rp {{ number_format($remaining, 0, ',', '.') }}</span>
+                <span class="block text-xs text-ink/50">Sisa tagihan</span>
+                <span class="mt-1 block font-display text-2xl leading-none tracking-tight">Rp {{ number_format($remaining, 0, ',', '.') }}</span>
             </div>
         </div>
 
@@ -26,16 +26,14 @@
             <input type="hidden" name="type" value="full">
             <input type="hidden" name="amount" value="{{ $remaining }}">
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                    <label for="rem-bank-{{ $b->id }}" class="block text-xs font-medium text-[#3b2230]/70 mb-1.5">Bank / e-wallet pengirim</label>
-                    <input id="rem-bank-{{ $b->id }}" type="text" name="bank_name" placeholder="Misal: BCA, Mandiri, DANA" required
-                        class="w-full px-3 py-2.5 bg-white border border-[#3b2230]/20 rounded-md text-sm placeholder:text-[#3b2230]/30 focus:outline-none focus:ring-0 focus:border-[#3b2230]">
+                    <label for="rem-bank-{{ $b->id }}" class="field-label">Bank / e-wallet pengirim</label>
+                    <input id="rem-bank-{{ $b->id }}" type="text" name="bank_name" placeholder="Misal: BCA, Mandiri, DANA" required class="field">
                 </div>
                 <div>
-                    <label for="rem-sender-{{ $b->id }}" class="block text-xs font-medium text-[#3b2230]/70 mb-1.5">Nama pemilik rekening pengirim</label>
-                    <input id="rem-sender-{{ $b->id }}" type="text" name="sender_name" placeholder="Nama di bukti transfer" required
-                        class="w-full px-3 py-2.5 bg-white border border-[#3b2230]/20 rounded-md text-sm placeholder:text-[#3b2230]/30 focus:outline-none focus:ring-0 focus:border-[#3b2230]">
+                    <label for="rem-sender-{{ $b->id }}" class="field-label">Nama pemilik rekening pengirim</label>
+                    <input id="rem-sender-{{ $b->id }}" type="text" name="sender_name" placeholder="Nama di bukti transfer" required class="field">
                 </div>
             </div>
 

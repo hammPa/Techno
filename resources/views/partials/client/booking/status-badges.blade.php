@@ -1,14 +1,14 @@
 {{-- partials/client/booking/status-badges.blade.php  |  butuh: $b --}}
 @if($b->status === 'pending')
-    <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-[#f3e6c8] text-[#7a5a14]">Menunggu konfirmasi MUA</span>
+    <span class="rounded-md bg-wheat px-2.5 py-1 text-xs font-medium text-wheat-ink">Menunggu konfirmasi MUA</span>
 @elseif($b->status === 'waiting_payment')
-    <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-[#3b2230]/[0.10] text-[#3b2230]">Menunggu pembayaran</span>
+    <span class="rounded-md bg-ink/[0.07] px-2.5 py-1 text-xs font-medium text-ink">Menunggu pembayaran</span>
 @elseif($b->status === 'confirmed')
-    <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-[#e5eee6] text-[#2f5a3c]">Jadwal dikonfirmasi</span>
+    <span class="rounded-md bg-sage px-2.5 py-1 text-xs font-medium text-leaf">Jadwal dikonfirmasi</span>
 @elseif($b->status === 'completed')
-    <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-[#3b2230] text-[#faf6f1]">Selesai</span>
+    <span class="rounded-md bg-ink px-2.5 py-1 text-xs font-medium text-paper">Selesai</span>
 @else
-    <span class="px-2.5 py-1 rounded-full text-xs font-medium border border-[#3b2230]/25 text-[#3b2230]/60">Dibatalkan</span>
+    <span class="rounded-md border border-ink/15 px-2.5 py-1 text-xs font-medium text-ink/55">Dibatalkan</span>
 @endif
 
 @php
@@ -20,5 +20,5 @@
     ];
 @endphp
 @if(isset($paymentLabels[$b->payment_status]))
-    <span class="px-2.5 py-1 rounded-full text-xs font-medium border border-[#3b2230]/20 text-[#3b2230]/70">{{ $paymentLabels[$b->payment_status] }}</span>
+    <span class="rounded-md border border-ink/15 px-2.5 py-1 text-xs font-medium text-ink/60">{{ $paymentLabels[$b->payment_status] }}</span>
 @endif

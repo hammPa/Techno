@@ -3,8 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Payout;
+use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\DB;
 
 class PayoutController extends Controller
 {
@@ -17,29 +18,43 @@ class PayoutController extends Controller
             abort(403);
         }
 
-        $availableBalance = $user->available_balance;
-
-        if ($availableBalance < 50000) {
-            return back()->withErrors(['amount' => 'Saldo aktif Anda belum mencukupi batas minimal penarikan (Rp 50.000).']);
-        }
-
         $validated = $request->validate([
-            'amount' => ['required', 'numeric', 'min:50000', 'max:' . $availableBalance],
+            'amount' => ['required', 'numeric', 'min:50000'],
             'bank_name' => ['required', 'string', 'max:50'],
             'account_number' => ['required', 'string', 'max:50'],
             'account_holder' => ['required', 'string', 'max:100'],
         ], [
-            'amount.max' => 'Nominal penarikan melebihi saldo aktif Anda (Maks: Rp ' . number_format($availableBalance, 0, ',', '.') . ').',
             'amount.min' => 'Batas minimal penarikan adalah Rp 50.000.',
         ]);
 
-        $user->payouts()->create([
-            'amount' => $validated['amount'],
-            'bank_name' => $validated['bank_name'],
-            'account_number' => $validated['account_number'],
-            'account_holder' => $validated['account_holder'],
-            'status' => 'pending',
-        ]);
+        $result = DB::transaction(function () use ($user, $validated) {
+            // Kunci baris user agar dua pengajuan bersamaan tidak bisa melebihi saldo.
+            $lockedUser = User::whereKey($user->id)->lockForUpdate()->firstOrFail();
+            $availableBalance = $lockedUser->available_balance;
+
+            if ($availableBalance < 50000) {
+                return 'Saldo aktif Anda belum mencukupi batas minimal penarikan (Rp 50.000).';
+            }
+
+            if ((float) $validated['amount'] > $availableBalance) {
+                return 'Nominal penarikan melebihi saldo aktif Anda (Maks: Rp '
+                    . number_format($availableBalance, 0, ',', '.') . ').';
+            }
+
+            $lockedUser->payouts()->create([
+                'amount' => $validated['amount'],
+                'bank_name' => $validated['bank_name'],
+                'account_number' => $validated['account_number'],
+                'account_holder' => $validated['account_holder'],
+                'status' => 'pending',
+            ]);
+
+            return null;
+        });
+
+        if ($result !== null) {
+            return back()->withErrors(['amount' => $result]);
+        }
 
         return back()->with('success', 'Permintaan penarikan saldo berhasil diajukan! Menunggu transfer dari admin.');
     }
@@ -51,20 +66,37 @@ class PayoutController extends Controller
             abort(403);
         }
 
-        if ($payout->status !== 'pending') {
-            return back()->withErrors(['error' => 'Permintaan penarikan ini sudah diproses sebelumnya.']);
-        }
-
         $request->validate([
             'proof_image' => ['required', 'image', 'mimes:jpeg,png,jpg', 'max:3072'],
         ]);
 
+        $alreadyProcessed = DB::transaction(function () use ($payout) {
+            $locked = Payout::whereKey($payout->id)->lockForUpdate()->firstOrFail();
+
+            if ($locked->status !== 'pending') {
+                return true;
+            }
+
+            return false;
+        });
+
+        if ($alreadyProcessed) {
+            return back()->withErrors(['error' => 'Permintaan penarikan ini sudah diproses sebelumnya.']);
+        }
+
         $path = $request->file('proof_image')->store('payout_proofs');
 
-        $payout->update([
-            'status' => 'completed',
-            'proof_image' => $path,
-        ]);
+        $updated = Payout::whereKey($payout->id)
+            ->where('status', 'pending')
+            ->update([
+                'status' => 'completed',
+                'proof_image' => $path,
+                'updated_at' => now(),
+            ]);
+
+        if (! $updated) {
+            return back()->withErrors(['error' => 'Permintaan penarikan ini sudah diproses sebelumnya.']);
+        }
 
         return back()->with('success', 'Pencairan dana MUA berhasil dikonfirmasi!');
     }
@@ -79,6 +111,10 @@ class PayoutController extends Controller
         $request->validate([
             'admin_notes' => ['required', 'string', 'max:255'],
         ]);
+
+        if ($payout->status !== 'pending') {
+            return back()->withErrors(['error' => 'Permintaan penarikan ini sudah diproses sebelumnya.']);
+        }
 
         $payout->update([
             'status' => 'rejected',

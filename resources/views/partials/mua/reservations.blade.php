@@ -1,20 +1,19 @@
 {{-- partials/mua/reservations.blade.php --}}
-<section class="p-6 sm:p-7 bg-white border border-[#3b2230]/10 rounded-lg">
+<section class="panel p-6 sm:p-7">
 
     <!-- Judul + filter -->
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+    <div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-            <h2 class="text-2xl [font-family:'Fraunces',serif] font-normal leading-tight">Daftar reservasi masuk dan agenda</h2>
-            <p class="mt-1.5 text-sm text-[#3b2230]/60">
+            <h2 class="font-display text-2xl font-normal leading-tight tracking-tight sm:text-[1.75rem]">Daftar reservasi masuk dan agenda</h2>
+            <p class="mt-1.5 text-sm leading-relaxed text-ink/60">
                 Konfirmasi jadwal dan verifikasi kode penyelesaian setelah merias.
-                <span class="font-medium text-[#3b2230]">{{ $bookings->where('status', 'pending')->count() }} menunggu jawaban.</span>
+                <span class="font-medium text-ink">{{ $bookings->where('status', 'pending')->count() }} menunggu jawaban.</span>
             </p>
         </div>
 
         <div class="shrink-0">
             <label for="filter-reservasi" class="sr-only">Filter status reservasi</label>
-            <select id="filter-reservasi"
-                class="w-full sm:w-56 px-3 py-2.5 bg-white border border-[#3b2230]/20 rounded-md text-sm focus:outline-none focus:ring-0 focus:border-[#3b2230]">
+            <select id="filter-reservasi" class="field w-full sm:w-56">
                 <option value="all">Filter: semua status</option>
                 <option value="pending">Permintaan baru</option>
                 <option value="waiting_payment">Menunggu bayar klien</option>
@@ -30,12 +29,12 @@
         @forelse($bookings as $bk)
             @include('partials.mua.single-reservation-card', ['bk' => $bk])
         @empty
-            <p class="py-12 text-center text-sm text-[#3b2230]/60 border border-dashed border-[#3b2230]/20 rounded-md">
+            <p class="rounded-xl border border-dashed border-ink/20 px-6 py-12 text-center text-sm text-ink/55">
                 Belum ada pesanan riasan yang masuk.
             </p>
         @endforelse
 
-        <p id="reservasi-filter-empty" class="hidden py-12 text-center text-sm text-[#3b2230]/60 border border-dashed border-[#3b2230]/20 rounded-md">
+        <p id="reservasi-filter-empty" class="hidden rounded-xl border border-dashed border-ink/20 px-6 py-12 text-center text-sm text-ink/55">
             Tidak ada reservasi dengan status ini.
         </p>
     </div>

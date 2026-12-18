@@ -21,6 +21,10 @@ class Booking extends Model
         'completion_code',
         'payment_status',
         'payment_deadline',
+        'commission_rate',
+        'platform_fee',
+        'mua_earning',
+        'completed_at',
         'notes',
         'cancellation_reason',
         'cancelled_by',
@@ -31,6 +35,10 @@ class Booking extends Model
         'booking_date' => 'date',
         'cancelled_at' => 'datetime',
         'payment_deadline' => 'datetime',
+        'completed_at' => 'datetime',
+        'commission_rate' => 'decimal:2',
+        'platform_fee' => 'decimal:2',
+        'mua_earning' => 'decimal:2',
     ];
 
     public function client()
@@ -67,5 +75,65 @@ class Booking extends Model
     public function review()
     {
         return $this->hasOne(Review::class);
+    }
+
+    /**
+     * Total pembayaran yang sudah diverifikasi admin.
+     */
+    public function verifiedPaidAmount(): float
+    {
+        return (float) $this->payments()->where('status', 'verified')->sum('amount');
+    }
+
+    /**
+     * Sisa tagihan yang belum dibayar.
+     */
+    public function remainingAmount(): float
+    {
+        return max(0, round((float) $this->total_price - $this->verifiedPaidAmount(), 2));
+    }
+
+    /**
+     * Nominal yang harus ditransfer untuk tipe pembayaran tertentu.
+     */
+    public function expectedPaymentAmount(string $type): float
+    {
+        if ($type === 'dp') {
+            return round((float) $this->total_price * 0.5, 2);
+        }
+
+        return $this->remainingAmount();
+    }
+
+    /**
+     * Apakah booking saat ini boleh menerima unggahan pembayaran baru.
+     */
+    public function isPayable(): bool
+    {
+        if (in_array($this->status, ['cancelled', 'completed'], true)) {
+            return false;
+        }
+
+        if (in_array($this->payment_status, ['fully_paid', 'released_to_mua'], true)) {
+            return false;
+        }
+
+        if ($this->status === 'waiting_payment' && $this->payment_status === 'unpaid') {
+            return true;
+        }
+
+        if ($this->status === 'confirmed' && $this->payment_status === 'dp_paid') {
+            return $this->remainingAmount() > 0;
+        }
+
+        return false;
+    }
+
+    /**
+     * Rate komisi yang berlaku untuk booking ini.
+     */
+    public function commissionRate(): float
+    {
+        return (float) ($this->commission_rate ?? config('commission.default_rate', 5));
     }
 }

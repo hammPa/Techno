@@ -1,15 +1,15 @@
-<section class="bg-white border border-[#3b2230]/10 rounded-lg overflow-hidden">
-    <div class="p-6 flex items-baseline justify-between gap-4 border-b border-[#3b2230]/10">
+<section class="panel overflow-hidden">
+    <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-ink/10 p-5 sm:p-6">
         <div>
-            <h2 class="text-2xl [font-family:'Fraunces',serif] font-normal">Mitra makeup artist</h2>
-            <p class="mt-1 text-sm text-[#3b2230]/60">Total mitra yang terdaftar dan membuka booking jasa.</p>
+            <h2 class="font-display text-xl font-normal tracking-tight sm:text-2xl">Mitra makeup artist</h2>
+            <p class="mt-1 text-sm leading-relaxed text-ink/60">Total mitra yang terdaftar dan membuka booking jasa.</p>
         </div>
-        <span class="shrink-0 text-sm text-[#3b2230]/60">{{ $muaUsers->count() }} mitra</span>
+        <span class="shrink-0 rounded-full border border-ink/10 bg-paper px-3 py-1 text-xs font-medium text-ink/55">{{ $muaUsers->count() }} mitra</span>
     </div>
 
     <div class="overflow-x-auto">
         <table class="w-full text-left text-sm">
-            <thead class="text-xs text-[#3b2230]/60 bg-[#3b2230]/[0.04] border-b border-[#3b2230]/10">
+            <thead class="border-b border-ink/10 bg-paper text-xs text-ink/55">
                 <tr>
                     <th scope="col" class="px-4 py-3 font-medium">Artisan / studio</th>
                     <th scope="col" class="px-4 py-3 font-medium">Kontak &amp; domisili</th>
@@ -19,41 +19,41 @@
                     <th scope="col" class="px-4 py-3 font-medium">Tanggal gabung</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-[#3b2230]/10">
+            <tbody class="divide-y divide-ink/10">
                 @forelse($muaUsers as $mua)
-                    <tr>
-                        <td class="px-4 py-3">
-                            <span class="block font-semibold">{{ $mua->muaProfile->studio_name ?? $mua->name }}</span>
-                            <span class="block text-xs text-[#3b2230]/55">{{ $mua->email }}</span>
+                    <tr class="align-top transition-colors hover:bg-paper/50">
+                        <td class="px-4 py-3.5">
+                            <span class="block font-medium">{{ $mua->muaProfile->studio_name ?? $mua->name }}</span>
+                            <span class="mt-0.5 block text-xs text-ink/55">{{ $mua->email }}</span>
                             @if($mua->muaProfile && $mua->muaProfile->bio)
-                                <span class="block mt-0.5 max-w-xs text-xs text-[#3b2230]/60 line-clamp-1">{{ $mua->muaProfile->bio }}</span>
+                                <span class="mt-0.5 line-clamp-1 block max-w-xs text-xs text-ink/55">{{ $mua->muaProfile->bio }}</span>
                             @endif
                         </td>
-                        <td class="px-4 py-3">
+                        <td class="px-4 py-3.5">
                             @if($mua->phone)
                                 <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $mua->phone) }}" target="_blank" rel="noopener"
-                                   class="underline underline-offset-4 decoration-[#3b2230]/30 hover:decoration-[#3b2230] rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b2230]/40">{{ $mua->phone }}</a>
+                                   class="rounded-sm underline decoration-ink/25 underline-offset-4 hover:decoration-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40">{{ $mua->phone }}</a>
                             @else
-                                <span class="text-[#3b2230]/40">&ndash;</span>
+                                <span class="text-ink/35">&ndash;</span>
                             @endif
-                            <span class="block mt-0.5 text-xs text-[#3b2230]/55">{{ $mua->muaProfile->city ?? 'Belum atur kota' }}</span>
+                            <span class="mt-0.5 block text-xs text-ink/55">{{ $mua->muaProfile->city ?? 'Belum atur kota' }}</span>
                         </td>
-                        <td class="px-4 py-3">{{ $mua->services->count() }} paket</td>
-                        <td class="px-4 py-3 font-semibold">{{ $mua->mua_bookings_count }} order</td>
-                        <td class="px-4 py-3">
+                        <td class="px-4 py-3.5">{{ $mua->services->count() }} paket</td>
+                        <td class="px-4 py-3.5 font-medium">{{ $mua->mua_bookings_count }} order</td>
+                        <td class="px-4 py-3.5">
                             @if($mua->muaProfile && $mua->muaProfile->instagram_username)
                                 @php $ig = ltrim($mua->muaProfile->instagram_username, '@'); @endphp
                                 <a href="https://instagram.com/{{ $ig }}" target="_blank" rel="noopener"
-                                   class="underline underline-offset-4 decoration-[#3b2230]/30 hover:decoration-[#3b2230] rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b2230]/40">&#64;{{ $ig }}</a>
+                                   class="rounded-sm underline decoration-ink/25 underline-offset-4 hover:decoration-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40">&#64;{{ $ig }}</a>
                             @else
-                                <span class="text-[#3b2230]/40">&ndash;</span>
+                                <span class="text-ink/35">&ndash;</span>
                             @endif
                         </td>
-                        <td class="px-4 py-3 whitespace-nowrap text-[#3b2230]/60">{{ $mua->created_at->format('d M Y') }}</td>
+                        <td class="whitespace-nowrap px-4 py-3.5 text-ink/55">{{ $mua->created_at->format('d M Y') }}</td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6" class="py-12 text-center text-[#3b2230]/60">Belum ada mitra MUA yang mendaftar.</td>
+                        <td colspan="6" class="py-14 text-center text-ink/55">Belum ada mitra MUA yang mendaftar.</td>
                     </tr>
                 @endforelse
             </tbody>

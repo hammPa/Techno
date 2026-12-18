@@ -8,6 +8,7 @@ use App\Models\Portfolio;
 use App\Models\MuaProfile;
 use App\Models\Booking;
 use App\Models\Payment;
+use App\Models\Setting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -17,7 +18,7 @@ use Illuminate\Validation\Rules\Password;
 
 class DashboardController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         $user = auth()->user();
 
@@ -43,7 +44,33 @@ class DashboardController extends Controller
             $payouts = \App\Models\Payout::with('user')
                 ->latest()->get();
 
-            return view('dashboard.admin', compact('user', 'payments', 'muaUsers', 'clientUsers', 'payouts'));
+            // Monitoring booking (read-only) dengan filter & pagination.
+            $bookingStatus = $request->query('bstatus');
+            $bookingPayment = $request->query('bpayment');
+            $bookingSearch = trim((string) $request->query('bq', ''));
+
+            $bookings = Booking::query()
+                ->with(['client', 'mua', 'service'])
+                ->when($bookingStatus, fn ($q) => $q->where('status', $bookingStatus))
+                ->when($bookingPayment, fn ($q) => $q->where('payment_status', $bookingPayment))
+                ->when($bookingSearch !== '', function ($q) use ($bookingSearch) {
+                    $q->where(function ($sub) use ($bookingSearch) {
+                        $sub->where('id', $bookingSearch)
+                            ->orWhereHas('client', fn ($u) => $u->where('name', 'like', "%{$bookingSearch}%")->orWhere('email', 'like', "%{$bookingSearch}%"))
+                            ->orWhereHas('mua', fn ($u) => $u->where('name', 'like', "%{$bookingSearch}%"))
+                            ->orWhereHas('service', fn ($sv) => $sv->where('title', 'like', "%{$bookingSearch}%"));
+                    });
+                })
+                ->latest()
+                ->paginate(15, ['*'], 'bookings')
+                ->withQueryString();
+
+            $bankAccounts = Setting::getJson('bank_accounts', config('settings.bank_accounts'));
+
+            return view('dashboard.admin', compact(
+                'user', 'payments', 'muaUsers', 'clientUsers', 'payouts',
+                'bookings', 'bankAccounts', 'bookingStatus', 'bookingPayment', 'bookingSearch'
+            ));
         }
 
         // 2. JIKA YANG LOGIN MUA
@@ -114,6 +141,19 @@ class DashboardController extends Controller
             abort(404);
         }
 
+        $isVerifiedMua = $mua->email_verified_at !== null
+            && optional($mua->muaProfile)->verification_status === 'verified';
+
+        // MUA belum terverifikasi tidak boleh tampil ke publik / calon klien.
+        if (! $isVerifiedMua) {
+            $viewer = auth()->user();
+            $canPreview = $viewer && ($viewer->id === $mua->id || $viewer->role === 'admin');
+
+            if (! $canPreview) {
+                abort(404);
+            }
+        }
+
         $mua->load(['muaProfile', 'services', 'portfolios', 'muaReviews.client', 'schedules']);
 
         $totalReviews = $mua->muaReviews->count();
@@ -136,11 +176,19 @@ class DashboardController extends Controller
     // Action Simpan/Update Profil MUA
     public function updateProfile(Request $request)
     {
+        $allowedCities = array_keys(config('cities'));
+        $currentCity = optional(auth()->user()->muaProfile)->city;
+        if ($currentCity && ! in_array($currentCity, $allowedCities, true)) {
+            $allowedCities[] = $currentCity;
+        }
+
         $validated = $request->validate([
             'studio_name' => ['required', 'string', 'max:255'],
-            'city' => ['required', 'string', 'max:100'],
+            'city' => ['required', 'string', Rule::in($allowedCities)],
             'bio' => ['nullable', 'string'],
             'instagram_username' => ['nullable', 'string', 'max:100'],
+        ], [
+            'city.in' => 'Pilih kota dari daftar yang tersedia.',
         ]);
 
         MuaProfile::updateOrCreate(
@@ -210,7 +258,11 @@ class DashboardController extends Controller
                 Rule::unique('users')->ignore($user->id),
             ],
             'phone' => ['nullable', 'string', 'max:20'],
+            'current_password' => ['nullable', 'required_with:password', 'current_password'],
             'password' => ['nullable', 'confirmed', Password::defaults()],
+        ], [
+            'current_password.required_with' => 'Masukkan password saat ini untuk mengganti password.',
+            'current_password.current_password' => 'Password saat ini tidak sesuai.',
         ]);
 
         // Reset verifikasi email jika alamat email diganti
@@ -290,5 +342,54 @@ class DashboardController extends Controller
         ]);
 
         return back()->with('success', 'Verifikasi MUA ditolak.');
+    }
+
+    /**
+     * Admin menyimpan pengaturan platform (rekening transfer).
+     */
+    public function updateSettings(Request $request)
+    {
+        if (auth()->user()->role !== 'admin') {
+            abort(403);
+        }
+
+        $validated = $request->validate([
+            'bank_accounts' => ['required', 'array', 'min:1', 'max:10'],
+            'bank_accounts.*.bank' => ['nullable', 'string', 'max:60'],
+            'bank_accounts.*.account' => ['nullable', 'string', 'max:60'],
+            'bank_accounts.*.holder' => ['nullable', 'string', 'max:100'],
+        ]);
+
+        $accounts = [];
+        foreach ($validated['bank_accounts'] as $index => $row) {
+            $bank = trim((string) ($row['bank'] ?? ''));
+            $account = trim((string) ($row['account'] ?? ''));
+            $holder = trim((string) ($row['holder'] ?? ''));
+
+            if ($bank === '' && $account === '' && $holder === '') {
+                continue;
+            }
+
+            if ($bank === '' || $account === '' || $holder === '') {
+                return back()->withInput()->withErrors([
+                    'bank_accounts' => 'Lengkapi nama bank, nomor rekening, dan nama pemilik pada baris ke-' . ((int) $index + 1) . '.',
+                ]);
+            }
+
+            $accounts[] = [
+                'bank' => $bank,
+                'account' => $account,
+                'holder' => $holder,
+            ];
+        }
+
+        if (count($accounts) === 0) {
+            return back()->withInput()->withErrors(['bank_accounts' => 'Minimal satu rekening platform harus diisi.']);
+        }
+
+        Setting::setJson('bank_accounts', $accounts);
+
+        return redirect()->route('dashboard', ['tab' => 'settings'])
+            ->with('success', 'Pengaturan rekening platform berhasil disimpan.');
     }
 }

@@ -6,7 +6,7 @@
     <title>Panel Admin - TemuMUA</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 @php
@@ -21,99 +21,105 @@
         'payouts'       => ['Pencairan mitra',     $pendingPayoutsCount . ' antrean',        'Pencairan dana MUA (' . $pendingPayoutsCount . ')'],
         'mua'           => ['Mitra MUA',           $muaUsers->count() . ' terdaftar',        'Daftar MUA (' . $muaUsers->count() . ')'],
         'clients'       => ['Akun klien',          $clientUsers->count() . ' pengguna',      'Daftar klien (' . $clientUsers->count() . ')'],
+        'bookings'      => ['Booking',             $bookings->total() . ' reservasi',        'Booking (' . $bookings->total() . ')'],
+        'settings'      => ['Pengaturan',          'Rekening platform',                      'Pengaturan'],
     ];
-    $firstTab = 'payments';
+    $requestedTab = request('tab');
+    $firstTab = is_string($requestedTab) && array_key_exists($requestedTab, $tabs) ? $requestedTab : 'payments';
 @endphp
-<body class="bg-[#3b2230]/[0.04] text-[#3b2230] antialiased min-h-screen">
+<body class="min-h-screen bg-paper font-sans text-ink antialiased">
 
-    <header class="sticky top-0 z-30 bg-white border-b border-[#3b2230]/10 px-4 sm:px-6 h-16 flex items-center justify-between">
-        <div class="flex items-baseline gap-2">
-            <span class="text-2xl [font-family:'Fraunces',serif]">TemuMUA</span>
-            <span class="text-sm text-[#3b2230]/55">Admin</span>
-        </div>
-        <div class="flex items-center gap-4">
-            <span class="hidden sm:inline text-sm text-[#3b2230]/60">{{ $user->email }} (Administrator)</span>
-            <form action="{{ route('logout') }}" method="POST">
-                @csrf
-                <button type="submit"
-                    class="text-sm font-semibold text-red-700 underline underline-offset-4 decoration-red-700/30 hover:decoration-red-700 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-red-700/40">
-                    Keluar
-                </button>
-            </form>
+    <header class="sticky top-0 z-30 border-b border-paper/10 bg-ink px-4 text-paper sm:px-6">
+        <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <a href="{{ route('home') }}" class="rounded-sm font-display text-2xl font-medium tracking-tight text-paper focus:outline-none focus-visible:ring-2 focus-visible:ring-paper/50">TemuMUA</a>
+                <span class="rounded-md bg-paper/10 px-2 py-0.5 text-xs font-medium text-paper/65">Admin</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="hidden text-sm text-paper/50 sm:inline">{{ $user->email }}</span>
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit"
+                        class="rounded-sm text-sm font-medium text-paper/65 underline decoration-paper/25 underline-offset-4 transition-colors hover:text-paper hover:decoration-paper focus:outline-none focus-visible:ring-2 focus-visible:ring-paper/50">
+                        Keluar
+                    </button>
+                </form>
+            </div>
         </div>
     </header>
 
-    <main class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
-        <div class="mb-6">
-            <h1 class="text-3xl [font-family:'Fraunces',serif] font-normal">Dashboard administrator</h1>
-            <p class="mt-1 text-sm text-[#3b2230]/60">Kelola konfirmasi pembayaran, pantau mitra MUA, dan data pengguna terdaftar.</p>
+    <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+        <div class="mb-8">
+            <h1 class="font-display text-3xl font-normal leading-tight tracking-tight lg:text-[2.5rem]">Dashboard administrator</h1>
+            <p class="mt-2 max-w-xl text-sm leading-relaxed text-ink/60">Kelola konfirmasi pembayaran, pantau mitra MUA, dan data pengguna terdaftar.</p>
         </div>
 
         @if(session('success'))
-            <div role="status" class="mb-6 p-3 text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-md">
+            <div role="status" class="mb-6 rounded-r-lg border-l-2 border-leaf bg-sage px-4 py-3 text-sm text-leaf">
                 {{ session('success') }}
             </div>
         @endif
 
         @if($errors->any())
-            <div role="alert" class="mb-6 p-3 text-sm text-red-800 bg-red-50 border border-red-200 rounded-md">
+            <div role="alert" class="mb-6 rounded-r-lg border-l-2 border-berry bg-blush px-4 py-3 text-sm text-berry">
                 {{ $errors->first() }}
             </div>
         @endif
 
         <!-- Kartu statistik (sekaligus pindah tab) -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
+        <div class="mb-8 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-ink/10 bg-ink/10 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
             @foreach($tabs as $key => [$cardLabel, $cardValue])
                 <button type="button" onclick="switchTab('{{ $key }}')" id="card-{{ $key }}"
-                    class="tab-card p-5 text-left bg-white border rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b2230]/40
-                           {{ $key === $firstTab ? 'border-[#3b2230] ring-1 ring-[#3b2230]' : 'border-[#3b2230]/10 hover:border-[#3b2230]/40' }}">
-                    <span class="block text-sm text-[#3b2230]/60">{{ $cardLabel }}</span>
-                    <span class="block mt-1 text-xl [font-family:'Fraunces',serif]">{{ $cardValue }}</span>
+                    class="tab-card p-5 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-berry/50
+                           {{ $key === $firstTab ? 'bg-ink text-paper' : 'bg-white text-ink hover:bg-paper' }}">
+                    <span class="block text-xs opacity-60">{{ $cardLabel }}</span>
+                    <span class="mt-1.5 block font-display text-2xl leading-none">{{ $cardValue }}</span>
                 </button>
             @endforeach
         </div>
 
         <!-- Tab -->
-        <div class="flex items-center gap-2 mb-6 pb-3 border-b border-[#3b2230]/10 overflow-x-auto" role="tablist">
+        <div class="mb-6 flex items-center gap-6 overflow-x-auto border-b border-ink/10" role="tablist">
             @foreach($tabs as $key => [, , $tabLabel])
                 <button type="button" role="tab" onclick="switchTab('{{ $key }}')" id="btn-{{ $key }}" aria-selected="{{ $key === $firstTab ? 'true' : 'false' }}"
-                    class="tab-btn px-4 py-2 text-sm font-semibold rounded-md whitespace-nowrap transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b2230]/40
-                           {{ $key === $firstTab ? 'bg-[#3b2230] text-white' : 'text-[#3b2230]/70 hover:bg-[#3b2230]/[0.07]' }}">
+                    class="tab-btn -mb-px whitespace-nowrap border-b-2 px-0.5 pb-3 pt-1 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40
+                           {{ $key === $firstTab ? 'border-ink text-ink' : 'border-transparent text-ink/50 hover:text-ink' }}">
                     {{ $tabLabel }}
                 </button>
             @endforeach
         </div>
 
-        <div id="content-payments" class="tab-content">@include('partials.admin.payments')</div>
-        <div id="content-verifications" class="tab-content hidden">@include('partials.admin.verifications')</div>
-        <div id="content-payouts" class="tab-content hidden">@include('partials.admin.payouts')</div>
-        <div id="content-mua" class="tab-content hidden">@include('partials.admin.mua')</div>
-        <div id="content-clients" class="tab-content hidden">@include('partials.admin.clients')</div>
+        <div id="content-payments" class="tab-content {{ $firstTab === 'payments' ? '' : 'hidden' }}">@include('partials.admin.payments')</div>
+        <div id="content-bookings" class="tab-content {{ $firstTab === 'bookings' ? '' : 'hidden' }}">@include('partials.admin.bookings')</div>
+        <div id="content-verifications" class="tab-content {{ $firstTab === 'verifications' ? '' : 'hidden' }}">@include('partials.admin.verifications')</div>
+        <div id="content-payouts" class="tab-content {{ $firstTab === 'payouts' ? '' : 'hidden' }}">@include('partials.admin.payouts')</div>
+        <div id="content-mua" class="tab-content {{ $firstTab === 'mua' ? '' : 'hidden' }}">@include('partials.admin.mua')</div>
+        <div id="content-clients" class="tab-content {{ $firstTab === 'clients' ? '' : 'hidden' }}">@include('partials.admin.clients')</div>
+        <div id="content-settings" class="tab-content {{ $firstTab === 'settings' ? '' : 'hidden' }}">@include('partials.admin.settings')</div>
     </main>
 
     <!-- Modal tolak verifikasi KTP -->
     <div id="modal-reject-mua" role="dialog" aria-modal="true" aria-labelledby="reject-title"
-        class="fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto p-4 bg-[#3b2230]/50">
-        <div class="w-full max-w-sm p-6 bg-white border border-[#3b2230]/10 rounded-lg">
-            <h3 id="reject-title" class="text-2xl [font-family:'Fraunces',serif] font-normal">Tolak verifikasi KTP</h3>
-            <p id="reject-mua-name" class="mt-1 mb-5 text-sm text-[#3b2230]/60"></p>
+        class="fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto bg-ink/50 p-4">
+        <div class="w-full max-w-sm rounded-2xl border border-ink/10 bg-white p-6">
+            <h3 id="reject-title" class="font-display text-2xl font-normal tracking-tight">Tolak verifikasi KTP</h3>
+            <p id="reject-mua-name" class="mb-5 mt-1 text-sm text-ink/60"></p>
 
             <form id="form-reject-mua" method="POST" class="space-y-4">
                 @csrf
                 @method('PATCH')
                 <div>
-                    <label for="rejection_reason" class="block mb-1.5 text-sm font-medium text-[#3b2230]/80">Alasan penolakan</label>
+                    <label for="rejection_reason" class="field-label">Alasan penolakan</label>
                     <textarea id="rejection_reason" name="rejection_reason" rows="3" required
                         placeholder="Contoh: Foto KTP buram, NIK tidak terbaca, atau nama tidak sesuai."
-                        class="w-full px-3.5 py-2.5 bg-white rounded-md border border-[#3b2230]/15 text-sm placeholder:text-[#3b2230]/35 resize-none focus:outline-none focus:border-[#3b2230]/50 focus-visible:ring-2 focus-visible:ring-[#3b2230]/30 transition-colors"></textarea>
+                        class="field resize-none"></textarea>
                 </div>
-                <div class="flex items-center justify-end gap-3 pt-5 border-t border-[#3b2230]/10">
-                    <button type="button" onclick="closeRejectModal()"
-                        class="px-4 py-2.5 text-sm font-semibold text-[#3b2230]/70 hover:text-[#3b2230] hover:bg-[#3b2230]/[0.05] rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b2230]/40">
+                <div class="flex items-center justify-end gap-2 border-t border-ink/10 pt-5">
+                    <button type="button" onclick="closeRejectModal()" class="btn-quiet">
                         Batal
                     </button>
                     <button type="submit"
-                        class="px-5 py-2.5 text-sm font-semibold text-white bg-red-700 hover:bg-red-800 rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-red-700/60">
+                        class="inline-flex items-center justify-center rounded-lg bg-berry px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50 focus-visible:ring-offset-2 focus-visible:ring-offset-white">
                         Kirim penolakan
                     </button>
                 </div>
@@ -122,10 +128,10 @@
     </div>
 
     <script>
-        const BTN_ON   = ['bg-[#3b2230]', 'text-white'];
-        const BTN_OFF  = ['text-[#3b2230]/70', 'hover:bg-[#3b2230]/[0.07]'];
-        const CARD_ON  = ['border-[#3b2230]', 'ring-1', 'ring-[#3b2230]'];
-        const CARD_OFF = ['border-[#3b2230]/10', 'hover:border-[#3b2230]/40'];
+        const BTN_ON   = ['border-ink', 'text-ink'];
+        const BTN_OFF  = ['border-transparent', 'text-ink/50', 'hover:text-ink'];
+        const CARD_ON  = ['bg-ink', 'text-paper'];
+        const CARD_OFF = ['bg-white', 'text-ink', 'hover:bg-paper'];
 
         function switchTab(target) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));

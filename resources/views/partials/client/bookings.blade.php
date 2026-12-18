@@ -1,21 +1,21 @@
 {{-- partials/client/bookings.blade.php --}}
-<section class="p-6 sm:p-7 bg-white border border-[#3b2230]/10 rounded-lg">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+<section>
+    <div class="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
-            <h2 class="text-2xl lg:text-3xl [font-family:'Fraunces',serif] font-normal leading-tight">Jadwal reservasi rias saya</h2>
-            <p class="mt-1.5 text-sm text-[#3b2230]/60">Daftar agenda riasan dan transaksi pembayaran Anda.</p>
+            <h2 class="font-display text-2xl font-normal leading-tight tracking-tight lg:text-[2rem]">Jadwal reservasi rias saya</h2>
+            <p class="mt-1.5 text-sm leading-relaxed text-ink/60">Daftar agenda riasan dan transaksi pembayaran Anda.</p>
         </div>
-        <span class="shrink-0 px-3 py-1 rounded-full bg-[#3b2230]/[0.07] text-sm font-medium">
+        <span class="shrink-0 self-start rounded-full border border-ink/10 bg-white px-3 py-1 text-xs font-medium text-ink/60 sm:self-auto">
             {{ $myBookings->count() }} pesanan
         </span>
     </div>
 
-    <div class="space-y-4">
+    <div class="space-y-5">
         @forelse($myBookings as $b)
             @include('partials.client.single-booking-card', ['b' => $b])
         @empty
-            <div class="py-12 text-center text-sm text-[#3b2230]/60 border border-dashed border-[#3b2230]/20 rounded-md">
-                Belum ada reservasi aktif. Buka tab <strong class="font-semibold text-[#3b2230]">Katalog MUA</strong> untuk mulai memesan jadwal rias.
+            <div class="rounded-2xl border border-dashed border-ink/20 bg-white px-6 py-16 text-center text-sm text-ink/60">
+                Belum ada reservasi aktif. Buka tab <strong class="font-semibold text-ink">Katalog MUA</strong> untuk mulai memesan jadwal rias.
             </div>
         @endforelse
     </div>

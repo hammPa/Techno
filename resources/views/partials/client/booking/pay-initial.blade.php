@@ -1,57 +1,60 @@
 {{-- partials/client/booking/pay-initial.blade.php  |  butuh: $b
      Status waiting_payment + belum bayar: batas waktu, rekening platform, dan form bukti transfer. --}}
-<div class="p-5 bg-white border border-[#3b2230]/10 rounded-md">
+<div class="panel-soft p-5">
 
     {{-- Batas waktu pembayaran --}}
     @if($b->payment_deadline)
-        <div class="mb-5 px-4 py-3 bg-[#3b2230] text-[#faf6f1] rounded-md flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="mb-5 flex flex-col justify-between gap-2 rounded-xl bg-ink px-4 py-3.5 text-paper sm:flex-row sm:items-center">
             <div>
-                <span class="block text-xs text-[#faf6f1]/70">Batas waktu pembayaran</span>
-                <span class="block text-sm font-semibold">{{ $b->payment_deadline->translatedFormat('d M Y, H:i') }} WIB</span>
+                <span class="block text-xs text-paper/60">Batas waktu pembayaran</span>
+                <span class="mt-0.5 block text-sm font-medium">{{ $b->payment_deadline->translatedFormat('d M Y, H:i') }} WIB</span>
             </div>
             <div class="sm:text-right">
-                <span class="block text-xs text-[#faf6f1]/70">Sisa waktu</span>
-                <span class="block text-sm font-semibold">{{ $b->payment_deadline->diffForHumans() }}</span>
+                <span class="block text-xs text-paper/60">Sisa waktu</span>
+                <span class="mt-0.5 block text-sm font-medium">{{ $b->payment_deadline->diffForHumans() }}</span>
             </div>
         </div>
     @endif
 
+@php
+    $bankAccounts = \App\Models\Setting::getJson('bank_accounts', config('settings.bank_accounts'));
+@endphp
+
     {{-- Rekening resmi --}}
-    <div class="mb-5 p-4 bg-[#faf6f1] border border-[#3b2230]/10 rounded-md">
-        <h5 class="text-sm font-semibold">Rekening resmi platform TemuMUA</h5>
-        <ul class="mt-2 space-y-1 text-sm text-[#3b2230]/75">
-            <li><strong class="font-semibold text-[#3b2230]">BCA:</strong> 8735-0921-12 (a/n TemuMUA Indonesia)</li>
-            <li><strong class="font-semibold text-[#3b2230]">DANA / GoPay:</strong> 0812-3456-7890 (a/n Admin TemuMUA)</li>
+    <div class="mb-5 rounded-xl border border-ink/10 bg-white p-4">
+        <h5 class="text-sm font-medium">Rekening resmi platform TemuMUA</h5>
+        <ul class="mt-2 space-y-1 text-sm text-ink/70">
+            @foreach($bankAccounts as $account)
+                <li><strong class="font-medium text-ink">{{ $account['bank'] ?? '-' }}:</strong> {{ $account['account'] ?? '-' }} (a/n {{ $account['holder'] ?? '-' }})</li>
+            @endforeach
         </ul>
-        <p class="mt-2 text-xs text-[#3b2230]/55">Pilih bayar lunas (full) atau DP 50% untuk booking jadwal.</p>
+        <p class="mt-2 text-xs leading-relaxed text-ink/50">Pilih bayar lunas (full) atau DP 50% untuk booking jadwal.</p>
     </div>
 
     <form action="{{ route('payments.store', $b->id) }}" method="POST" enctype="multipart/form-data" class="space-y-4"
         onsubmit="const btn = this.querySelector('button[type=submit]'); btn.disabled = true; btn.innerText = 'Mengunggah...';">
         @csrf
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-                <label for="pay-type-{{ $b->id }}" class="block text-xs font-medium text-[#3b2230]/70 mb-1.5">Jenis pembayaran</label>
-                <select id="pay-type-{{ $b->id }}" name="type" required
-                    class="w-full px-3 py-2.5 bg-white border border-[#3b2230]/20 rounded-md text-sm focus:outline-none focus:ring-0 focus:border-[#3b2230]">
-                    <option value="full">Lunas (full) - Rp {{ number_format($b->total_price, 0, ',', '.') }}</option>
-                    <option value="dp">DP 50% - Rp {{ number_format($b->total_price * 0.5, 0, ',', '.') }}</option>
+                <label for="pay-type-{{ $b->id }}" class="field-label">Jenis pembayaran</label>
+                <select id="pay-type-{{ $b->id }}" name="type" required class="field"
+                    onchange="const amount = this.form.querySelector('input[name=amount]'); if (amount) amount.value = this.options[this.selectedIndex].dataset.amount;">
+                    <option value="full" data-amount="{{ (float) round($b->total_price, 2) }}">Lunas (full) - Rp {{ number_format($b->total_price, 0, ',', '.') }}</option>
+                    <option value="dp" data-amount="{{ (float) round($b->total_price * 0.5, 2) }}">DP 50% - Rp {{ number_format($b->total_price * 0.5, 0, ',', '.') }}</option>
                 </select>
             </div>
             <div>
-                <label for="pay-bank-{{ $b->id }}" class="block text-xs font-medium text-[#3b2230]/70 mb-1.5">Metode / bank</label>
-                <input id="pay-bank-{{ $b->id }}" type="text" name="bank_name" placeholder="Misal: BCA, Mandiri, DANA" required
-                    class="w-full px-3 py-2.5 bg-white border border-[#3b2230]/20 rounded-md text-sm placeholder:text-[#3b2230]/30 focus:outline-none focus:ring-0 focus:border-[#3b2230]">
+                <label for="pay-bank-{{ $b->id }}" class="field-label">Metode / bank</label>
+                <input id="pay-bank-{{ $b->id }}" type="text" name="bank_name" placeholder="Misal: BCA, Mandiri, DANA" required class="field">
             </div>
             <div>
-                <label for="pay-sender-{{ $b->id }}" class="block text-xs font-medium text-[#3b2230]/70 mb-1.5">Nama pemilik rekening</label>
-                <input id="pay-sender-{{ $b->id }}" type="text" name="sender_name" placeholder="Nama di bukti transfer" required
-                    class="w-full px-3 py-2.5 bg-white border border-[#3b2230]/20 rounded-md text-sm placeholder:text-[#3b2230]/30 focus:outline-none focus:ring-0 focus:border-[#3b2230]">
+                <label for="pay-sender-{{ $b->id }}" class="field-label">Nama pemilik rekening</label>
+                <input id="pay-sender-{{ $b->id }}" type="text" name="sender_name" placeholder="Nama di bukti transfer" required class="field">
             </div>
             <div>
-                <label for="pay-amount-{{ $b->id }}" class="block text-xs font-medium text-[#3b2230]/70 mb-1.5">Nominal ditransfer (Rp)</label>
-                <input id="pay-amount-{{ $b->id }}" type="number" name="amount" min="10000" placeholder="Contoh: 200000" required
-                    class="w-full px-3 py-2.5 bg-white border border-[#3b2230]/20 rounded-md text-sm placeholder:text-[#3b2230]/30 focus:outline-none focus:ring-0 focus:border-[#3b2230]">
+                <label for="pay-amount-{{ $b->id }}" class="field-label">Nominal ditransfer (Rp)</label>
+                <input id="pay-amount-{{ $b->id }}" type="number" name="amount" value="{{ (float) round($b->total_price, 2) }}" readonly class="field cursor-not-allowed bg-mist text-ink/75">
+                <p class="mt-1 text-xs text-ink/50">Nominal menyesuaikan jenis pembayaran dan tidak dapat diubah manual.</p>
             </div>
         </div>
 

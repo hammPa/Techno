@@ -8,53 +8,53 @@
     $lastRejectedPayment = $b->payments->where('status', 'rejected')->sortByDesc('created_at')->first();
 @endphp
 
-<article class="p-5 sm:p-6 bg-[#faf6f1] border border-[#3b2230]/10 rounded-lg">
+<article class="panel p-5 sm:p-6">
 
     <!-- Info reservasi + total -->
-    <div class="flex flex-col sm:flex-row justify-between gap-4 pb-5 border-b border-[#3b2230]/10">
+    <div class="flex flex-col justify-between gap-5 border-b border-ink/10 pb-5 sm:flex-row">
         <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
-                <h3 class="text-xl [font-family:'Fraunces',serif] font-normal leading-tight">{{ $b->service->title }}</h3>
+                <h3 class="font-display text-xl font-normal leading-tight tracking-tight">{{ $b->service->title }}</h3>
                 @include('partials.client.booking.status-badges', ['b' => $b])
             </div>
 
             <a href="{{ route('bookings.show', $b->id) }}"
-                class="inline-block mt-3 px-3 py-1.5 bg-white border border-[#3b2230]/20 rounded-md text-xs font-medium hover:border-[#3b2230] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b2230]/40">
+                class="mt-2.5 inline-block rounded-sm text-xs font-medium text-ink/60 underline decoration-ink/25 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40">
                 Lihat detail pesanan
             </a>
 
-            <dl class="mt-4 grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 text-sm">
-                <dt class="text-[#3b2230]/55">MUA</dt>
+            <dl class="mt-4 grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-[auto_1fr]">
+                <dt class="text-ink/45">MUA</dt>
                 <dd class="font-medium">{{ $b->mua->muaProfile->studio_name ?? $b->mua->name }}</dd>
 
-                <dt class="text-[#3b2230]/55">Tanggal booking</dt>
+                <dt class="text-ink/45">Tanggal booking</dt>
                 <dd>{{ \Carbon\Carbon::parse($b->booking_date)->format('d-m-Y') }}, pukul {{ date('H:i', strtotime($b->booking_time)) }} WIB</dd>
 
-                <dt class="text-[#3b2230]/55">Alamat</dt>
+                <dt class="text-ink/45">Alamat</dt>
                 <dd>{{ $b->location_address }}</dd>
 
                 @if($b->notes)
-                    <dt class="text-[#3b2230]/55">Catatan</dt>
-                    <dd class="italic text-[#3b2230]/75">“{{ $b->notes }}”</dd>
+                    <dt class="text-ink/45">Catatan</dt>
+                    <dd class="text-ink/75 italic">“{{ $b->notes }}”</dd>
                 @endif
             </dl>
 
             @if($b->status === 'cancelled' && $b->cancellation_reason)
-                <div class="mt-4 px-4 py-3 border-l-2 border-[#3b2230]/50 bg-[#3b2230]/[0.06] text-sm">
-                    <span class="font-semibold">Alasan batal:</span> {{ $b->cancellation_reason }}
+                <div class="mt-4 rounded-r-lg border-l-2 border-ink/40 bg-ink/[0.05] px-4 py-3 text-sm">
+                    <span class="font-medium">Alasan batal:</span> {{ $b->cancellation_reason }}
                 </div>
             @endif
         </div>
 
-        <div class="shrink-0 flex flex-row sm:flex-col items-end sm:items-end justify-between gap-3">
+        <div class="flex shrink-0 flex-row items-end justify-between gap-3 sm:flex-col">
             <div class="sm:text-right">
-                <span class="block text-xs text-[#3b2230]/55">Total biaya</span>
-                <span class="block text-2xl [font-family:'Fraunces',serif] leading-tight">Rp {{ number_format($b->total_price, 0, ',', '.') }}</span>
+                <span class="block text-xs text-ink/50">Total biaya</span>
+                <span class="mt-1 block font-display text-[1.75rem] leading-none tracking-tight">Rp {{ number_format($b->total_price, 0, ',', '.') }}</span>
             </div>
 
             @if(in_array($b->status, ['pending', 'waiting_payment']) && $b->payment_status === 'unpaid')
                 <button type="button" onclick="openCancelModal('{{ $b->id }}')"
-                    class="px-4 py-2 bg-white border border-[#3b2230]/25 hover:border-[#3b2230] rounded-md text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b2230]/40">
+                    class="btn-outline px-3.5 py-2 text-xs">
                     Batalkan pesanan
                 </button>
             @endif

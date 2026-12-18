@@ -20,7 +20,7 @@ return new class extends Migration
             $table->time('booking_time');
             $table->text('location_address'); // Lokasi acara/janji rias (rumah, gedung, hotel)
             $table->decimal('total_price', 12, 2);
-            $table->enum('status', ['pending', 'confirmed', 'completed', 'cancelled'])->default('pending');
+            $table->string('status')->default('pending');
             $table->text('notes')->nullable();
             $table->timestamps();
         });

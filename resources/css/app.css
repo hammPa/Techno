@@ -6,6 +6,90 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Fraunces', ui-serif, Georgia, serif;
+
+    /* Palet tenang: kertas hangat, tinta aubergine, satu aksen berry, sage untuk status */
+    --color-paper: #f7f3f2;
+    --color-mist: #f0e8e9;
+    --color-ink: #2c1a24;
+    --color-berry: #8a4a62;
+    --color-blush: #efe2e5;
+    --color-sage: #e7efea;
+    --color-leaf: #3f6b52;
+    --color-wheat: #f3e6c8;
+    --color-wheat-ink: #7a5a14;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    ::selection {
+        background-color: var(--color-ink);
+        color: var(--color-paper);
+    }
+}
+
+
+@layer components {
+    .panel {
+        @apply rounded-2xl border border-ink/10 bg-white;
+    }
+
+    .panel-soft {
+        @apply rounded-xl border border-ink/10 bg-paper;
+    }
+
+    .field {
+        @apply w-full rounded-lg border border-ink/15 bg-white px-3.5 py-2.5 text-sm text-ink transition-colors placeholder:text-ink/35 focus:border-ink/45 focus:outline-none focus:ring-4 focus:ring-ink/[0.05];
+    }
+
+    .field-label {
+        @apply mb-1.5 block text-xs font-medium text-ink/65;
+    }
+
+    .btn-ink {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-berry focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
+    }
+
+    .btn-outline {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg border border-ink/20 bg-white px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40;
+    }
+
+    .btn-quiet {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium text-ink/65 transition-colors hover:bg-ink/[0.05] hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40;
+    }
+
+    .side-link {
+        @apply flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-paper/65 transition-colors hover:bg-paper/10 hover:text-paper focus:outline-none focus-visible:ring-2 focus-visible:ring-paper/50;
+    }
+
+    .side-link[aria-current="page"] {
+        @apply bg-paper text-ink hover:bg-paper hover:text-ink;
+    }
+
+    .mobile-tab {
+        @apply flex flex-1 flex-col items-center gap-1 py-1.5 text-ink/50 transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40;
+    }
+
+    .mobile-tab[aria-current="page"] {
+        @apply font-semibold text-ink;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
 }

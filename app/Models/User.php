@@ -7,6 +7,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\DB;
 
 class User extends Authenticatable implements MustVerifyEmail
 {
@@ -24,6 +25,7 @@ class User extends Authenticatable implements MustVerifyEmail
         'phone',
         'role',
         'password',
+        'terms_accepted_at',
     ];
 
     /**
@@ -45,6 +47,7 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return [
             'email_verified_at' => 'datetime',
+            'terms_accepted_at' => 'datetime',
             'password' => 'hashed',
         ];
     }
@@ -89,17 +92,33 @@ class User extends Authenticatable implements MustVerifyEmail
     // Menghitung sisa saldo bersih MUA yang bisa ditarik
     public function getAvailableBalanceAttribute()
     {
-        // Total penghasilan dari booking yang sudah 'completed'
+        // Total penghasilan bersih dari booking yang sudah 'completed'
         $totalEarned = $this->muaBookings()
             ->where('status', 'completed')
-            ->sum('total_price');
+            ->sum(DB::raw('COALESCE(mua_earning, total_price)'));
 
         // Total dana yang sudah ditarik (completed) atau sedang proses (pending)
         $totalWithdrawn = $this->payouts()
             ->whereIn('status', ['pending', 'completed'])
             ->sum('amount');
 
-        return max(0, $totalEarned - $totalWithdrawn);
+        return max(0, (float) $totalEarned - (float) $totalWithdrawn);
+    }
+
+    // Pendapatan kotor sebelum komisi platform
+    public function getGrossEarningsAttribute(): float
+    {
+        return (float) $this->muaBookings()
+            ->where('status', 'completed')
+            ->sum('total_price');
+    }
+
+    // Total komisi platform yang sudah dipotong
+    public function getPlatformFeesAttribute(): float
+    {
+        return (float) $this->muaBookings()
+            ->where('status', 'completed')
+            ->sum('platform_fee');
     }
 
     public function muaReviews()

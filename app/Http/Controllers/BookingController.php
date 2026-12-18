@@ -8,7 +8,9 @@ use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use App\Models\Review;
+use App\Models\Setting;
 
 
 class BookingController extends Controller
@@ -32,7 +34,27 @@ class BookingController extends Controller
         ]);
 
         // 1. Ambil data MUA beserta jadwalnya
-        $mua = User::with('schedules')->findOrFail($validated['mua_id']);
+        $mua = User::with(['schedules', 'muaProfile'])->findOrFail($validated['mua_id']);
+
+        // Pastikan MUA benar-benar mitra terverifikasi.
+        if ($mua->role !== 'mua'
+            || ! $mua->email_verified_at
+            || optional($mua->muaProfile)->verification_status !== 'verified') {
+            return back()->withInput()->withErrors([
+                'mua_id' => 'MUA ini belum lolos verifikasi sehingga belum dapat menerima reservasi.',
+            ]);
+        }
+
+        // Pastikan paket yang dipilih benar-benar milik MUA tersebut.
+        $service = Service::where('id', $validated['service_id'])
+            ->where('user_id', $mua->id)
+            ->first();
+
+        if (! $service) {
+            return back()->withInput()->withErrors([
+                'service_id' => 'Paket rias yang dipilih tidak tersedia untuk MUA ini.',
+            ]);
+        }
 
         // 2. Tentukan hari dalam angka (0 = Minggu, 1 = Senin, ... 6 = Sabtu)
         $bookingDate = Carbon::parse($validated['booking_date']);
@@ -60,8 +82,6 @@ class BookingController extends Controller
             ]);
         }
 
-        $service = Service::findOrFail($validated['service_id']);
-
         // Waktu mulai dan perkiraan selesai pengerjaan rias
         $newStart = Carbon::parse("{$validated['booking_date']} {$validated['booking_time']}");
         $newEnd = (clone $newStart)->addMinutes($service->duration_minutes);
@@ -78,39 +98,51 @@ class BookingController extends Controller
         }
         // ==============================================================
 
-        // Validasi: Cek bentrok dengan jadwal booking yang sudah ada
-        $existingBookings = Booking::with('service')
-            ->where('mua_id', $validated['mua_id'])
-            ->where('booking_date', $validated['booking_date'])
-            ->whereIn('status', ['pending', 'waiting_payment', 'confirmed'])
-            ->get();
+        // Validasi bentrok + simpan dalam satu transaksi agar dua klien tidak
+        // bisa memesan slot yang sama secara bersamaan (race condition).
+        $conflict = DB::transaction(function () use ($mua, $validated, $service, $newStart, $newEnd) {
+            // Kunci baris MUA untuk menyerialkan pengajuan booking pada MUA yang sama.
+            User::whereKey($mua->id)->lockForUpdate()->first();
 
-        foreach ($existingBookings as $exist) {
-            $existDuration = $exist->service ? $exist->service->duration_minutes : 120;
-            $existStart = Carbon::parse("{$exist->booking_date} {$exist->booking_time}");
-            $existEnd = (clone $existStart)->addMinutes($existDuration);
+            $existingBookings = Booking::with('service')
+                ->where('mua_id', $mua->id)
+                ->where('booking_date', $validated['booking_date'])
+                ->whereIn('status', ['pending', 'waiting_payment', 'confirmed'])
+                ->lockForUpdate()
+                ->get();
 
-            // Logika Overlap: StartBaru < EndLama && EndBaru > StartLama
-            if ($newStart->lt($existEnd) && $newEnd->gt($existStart)) {
-                $occupiedFrom = $existStart->format('H:i');
-                $occupiedTo = $existEnd->format('H:i');
-                return back()->withInput()->withErrors([
-                    'booking_time' => "Jadwal bentrok! MUA sudah memiliki agenda pada pukul {$occupiedFrom} - {$occupiedTo} WIB. Silakan pilih jam lain."
-                ]);
+            foreach ($existingBookings as $exist) {
+                $existDuration = $exist->service ? $exist->service->duration_minutes : 120;
+                $existStart = Carbon::parse("{$exist->booking_date} {$exist->booking_time}");
+                $existEnd = (clone $existStart)->addMinutes($existDuration);
+
+                if ($newStart->lt($existEnd) && $newEnd->gt($existStart)) {
+                    return [$existStart->format('H:i'), $existEnd->format('H:i')];
+                }
             }
-        }
 
-        Booking::create([
-            'client_id' => auth()->id(),
-            'mua_id' => $validated['mua_id'],
-            'service_id' => $service->id,
-            'booking_date' => $validated['booking_date'],
-            'booking_time' => $validated['booking_time'],
-            'location_address' => $validated['location_address'],
-            'total_price' => $service->price,
-            'status' => 'pending',
-            'notes' => $validated['notes'],
-        ]);
+            Booking::create([
+                'client_id' => auth()->id(),
+                'mua_id' => $mua->id,
+                'service_id' => $service->id,
+                'booking_date' => $validated['booking_date'],
+                'booking_time' => $validated['booking_time'],
+                'location_address' => $validated['location_address'],
+                'total_price' => $service->price,
+                'status' => 'pending',
+                'notes' => $validated['notes'],
+            ]);
+
+            return null;
+        });
+
+        if ($conflict !== null) {
+            [$occupiedFrom, $occupiedTo] = $conflict;
+
+            return back()->withInput()->withErrors([
+                'booking_time' => "Jadwal bentrok! MUA sudah memiliki agenda pada pukul {$occupiedFrom} - {$occupiedTo} WIB. Silakan pilih jam lain.",
+            ]);
+        }
 
         return redirect()->route('dashboard')->with('success', 'Reservasi rias berhasil diajukan! Menunggu konfirmasi MUA.');
     }
@@ -127,6 +159,19 @@ class BookingController extends Controller
         $validated = $request->validate([
             'status' => ['required', 'in:waiting_payment,cancelled'],
         ]);
+
+        if ($validated['status'] === 'waiting_payment' && $booking->status !== 'pending') {
+            return back()->withErrors(['status' => 'Pesanan ini sudah diproses sebelumnya.']);
+        }
+
+        if ($validated['status'] === 'cancelled') {
+            $unpaidCancellable = in_array($booking->status, ['pending', 'waiting_payment'], true)
+                && $booking->payment_status === 'unpaid';
+
+            if (! $unpaidCancellable) {
+                return back()->withErrors(['status' => 'Pesanan yang sudah dibayar atau diproses tidak dapat dibatalkan melalui jalur ini.']);
+            }
+        }
 
         // Jika MUA menerima pesanan, arahkan status ke waiting_payment agar client bayar
         $updateData = ['status' => $validated['status']];
@@ -168,12 +213,32 @@ class BookingController extends Controller
             return back()->withErrors(['completion_code' => 'Kode verifikasi salah. Minta 4 digit kode yang valid dari klien Anda.']);
         }
 
-        $booking->update([
-            'status' => 'completed',
-            'payment_status' => 'released_to_mua',
-        ]);
+        $commissionRate = (float) config('commission.default_rate', 5);
+        $totalPrice = (float) $booking->total_price;
+        $platformFee = round($totalPrice * $commissionRate / 100, 2);
+        $muaEarning = round($totalPrice - $platformFee, 2);
 
-        return back()->with('success', 'Pekerjaan selesai terverifikasi! Dana telah diteruskan ke akun MUA Anda.');
+        DB::transaction(function () use ($booking, $commissionRate, $platformFee, $muaEarning) {
+            $locked = Booking::whereKey($booking->id)->lockForUpdate()->firstOrFail();
+
+            if ($locked->status !== 'confirmed' || $locked->payment_status !== 'fully_paid') {
+                return;
+            }
+
+            $locked->update([
+                'status' => 'completed',
+                'payment_status' => 'released_to_mua',
+                'commission_rate' => $commissionRate,
+                'platform_fee' => $platformFee,
+                'mua_earning' => $muaEarning,
+                'completed_at' => now(),
+            ]);
+        });
+
+        return back()->with('success', 'Pekerjaan selesai terverifikasi! Pendapatan bersih Rp '
+            .number_format($muaEarning, 0, ',', '.').' (setelah komisi platform '
+            .rtrim(rtrim(number_format($commissionRate, 2, ',', '.'), '0'), ',')
+            .'%) telah masuk ke saldo MUA Anda.');
     }
 
     public function cancel(Request $request, Booking $booking)
@@ -265,6 +330,8 @@ class BookingController extends Controller
             'review'
         ]);
 
-        return view('dashboard.booking-detail', compact('booking'));
+        $bankAccounts = Setting::getJson('bank_accounts', config('settings.bank_accounts'));
+
+        return view('dashboard.booking-detail', compact('booking', 'bankAccounts'));
     }
 }
