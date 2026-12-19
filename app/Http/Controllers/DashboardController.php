@@ -9,6 +9,9 @@ use App\Models\MuaProfile;
 use App\Models\Booking;
 use App\Models\Payment;
 use App\Models\Setting;
+use App\Services\MuaAvailability;
+use Carbon\Carbon;
+use DateTimeImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -135,24 +138,9 @@ class DashboardController extends Controller
     }
 
     // Detail MUA yang diklik klien (Lihat portofolio, harga, chat WA)
-    public function showMua(User $mua)
+    public function showMua(User $mua, MuaAvailability $availability)
     {
-        if ($mua->role !== 'mua') {
-            abort(404);
-        }
-
-        $isVerifiedMua = $mua->email_verified_at !== null
-            && optional($mua->muaProfile)->verification_status === 'verified';
-
-        // MUA belum terverifikasi tidak boleh tampil ke publik / calon klien.
-        if (! $isVerifiedMua) {
-            $viewer = auth()->user();
-            $canPreview = $viewer && ($viewer->id === $mua->id || $viewer->role === 'admin');
-
-            if (! $canPreview) {
-                abort(404);
-            }
-        }
+        $this->assertMuaVisible($mua);
 
         $mua->load(['muaProfile', 'services', 'portfolios', 'muaReviews.client', 'schedules']);
 
@@ -170,7 +158,84 @@ class DashboardController extends Controller
             0 => 'Minggu',
         ];
 
-        return view('dashboard.mua-detail', compact('mua', 'totalReviews', 'averageRating', 'dayNames'));
+        // Ketersediaan awal untuk tanggal yang diminta (?date=YYYY-MM-DD)
+        // atau input lama setelah validasi gagal.
+        $selectedServiceInput = old('service_id', request('service_id'));
+        $selectedService = $mua->services->firstWhere('id', (int) $selectedServiceInput)
+            ?? $mua->services->first();
+        $selectedServiceId = $selectedService?->id;
+
+        $requestedDate = old('booking_date', request('date'));
+        $selectedDate = '';
+
+        if (is_string($requestedDate) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $requestedDate)) {
+            $parsedDate = DateTimeImmutable::createFromFormat('!Y-m-d', $requestedDate);
+
+            if ($parsedDate && $parsedDate->format('Y-m-d') === $requestedDate
+                && $requestedDate >= Carbon::today()->toDateString()) {
+                $selectedDate = $requestedDate;
+            }
+        }
+
+        $initialAvailability = null;
+        if ($selectedDate !== '' && $selectedService) {
+            $initialAvailability = $availability->forDate($mua, $selectedService, $selectedDate);
+        }
+
+        return view('dashboard.mua-detail', compact(
+            'mua', 'totalReviews', 'averageRating', 'dayNames',
+            'selectedServiceId', 'selectedDate', 'initialAvailability'
+        ));
+    }
+
+    /**
+     * Endpoint JSON ketersediaan slot MUA untuk tanggal & paket tertentu.
+     * Dihitung langsung dari database (tanpa cron/queue).
+     */
+    public function availability(Request $request, User $mua, MuaAvailability $availability)
+    {
+        $this->assertMuaVisible($mua);
+
+        $validated = $request->validate([
+            'date' => ['required', 'date_format:Y-m-d', 'after_or_equal:today'],
+            'service_id' => [
+                'required',
+                'integer',
+                Rule::exists('services', 'id')->where('user_id', $mua->id),
+            ],
+        ], [
+            'date.after_or_equal' => 'Tanggal yang dipilih sudah lewat.',
+            'date.date_format' => 'Format tanggal tidak valid.',
+            'service_id.exists' => 'Paket layanan tidak ditemukan untuk MUA ini.',
+        ]);
+
+        $service = $mua->services()->whereKey($validated['service_id'])->firstOrFail();
+        $date = Carbon::createFromFormat('Y-m-d', $validated['date'])->startOfDay();
+
+        return response()->json($availability->forDate($mua, $service, $date));
+    }
+
+    /**
+     * MUA yang belum terverifikasi tidak boleh tampil ke publik.
+     * Pemilik akun dan admin masih boleh melihat untuk keperluan pratinjau.
+     */
+    private function assertMuaVisible(User $mua): void
+    {
+        if ($mua->role !== 'mua') {
+            abort(404);
+        }
+
+        $isVerifiedMua = $mua->email_verified_at !== null
+            && optional($mua->muaProfile)->verification_status === 'verified';
+
+        if (! $isVerifiedMua) {
+            $viewer = auth()->user();
+            $canPreview = $viewer && ($viewer->id === $mua->id || $viewer->role === 'admin');
+
+            if (! $canPreview) {
+                abort(404);
+            }
+        }
     }
 
     // Action Simpan/Update Profil MUA

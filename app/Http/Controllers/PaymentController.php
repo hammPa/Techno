@@ -20,6 +20,10 @@ class PaymentController extends Controller
         }
 
         if (! $booking->isPayable()) {
+            if ($booking->isPaymentWindowExpired()) {
+                return back()->withErrors(['payment' => 'Batas waktu pembayaran telah lewat. Silakan ajukan booking baru atau pilih jadwal lain.']);
+            }
+
             return back()->withErrors(['payment' => 'Pembayaran tidak dapat dilakukan untuk status pesanan ini.']);
         }
 

@@ -20,7 +20,7 @@
             <input type="hidden" name="category" value="{{ request('category') }}">
         @endif
         <label for="q" class="sr-only">Cari MUA</label>
-        <input id="q" type="text" name="q" value="{{ request('q') }}" placeholder="Cari nama MUA, studio, atau kota"
+        <input id="q" type="text" name="q" value="{{ request('q') }}" placeholder="Cari nama MUA atau studio"
             class="min-w-0 flex-1 border-0 bg-transparent px-2.5 py-2 text-sm text-ink placeholder:text-ink/40 focus:outline-none focus:ring-0">
         @if(request('q'))
             <a href="{{ route('home', array_filter(['category' => request('category')])) }}#katalog" aria-label="Hapus kata kunci"

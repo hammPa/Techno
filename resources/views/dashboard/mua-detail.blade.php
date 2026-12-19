@@ -216,8 +216,8 @@
                                     <label for="service_id" class="field-label">Pilih paket rias</label>
                                     <select id="service_id" name="service_id" required class="field">
                                         @foreach ($mua->services as $srv)
-                                            <option value="{{ $srv->id }}" @selected(old('service_id') == $srv->id)>
-                                                {{ $srv->title }} - Rp {{ number_format($srv->price, 0, ',', '.') }}
+                                            <option value="{{ $srv->id }}" data-duration="{{ $srv->duration_minutes }}" @selected((string) old('service_id', $selectedServiceId) === (string) $srv->id)>
+                                                {{ $srv->title }} - Rp {{ number_format($srv->price, 0, ',', '.') }} ({{ $srv->duration_minutes }} menit)
                                             </option>
                                         @endforeach
                                     </select>
@@ -225,15 +225,46 @@
 
                                 <div>
                                     <label for="booking_date" class="field-label">Tanggal acara</label>
-                                    <input type="date" name="booking_date" id="booking_date" min="{{ date('Y-m-d') }}" value="{{ old('booking_date') }}" required class="field">
-                                    <span id="date-helper" class="mt-1.5 block text-xs"></span>
+                                    <input type="date" name="booking_date" id="booking_date" min="{{ date('Y-m-d') }}" value="{{ $selectedDate }}" required class="field">
+                                    <span id="date-helper" class="mt-1.5 block text-xs {{ $initialAvailability && $initialAvailability['is_open'] ? 'font-medium text-leaf' : 'text-ink/55' }}">
+                                        @if($initialAvailability && $initialAvailability['is_open'])
+                                            MUA buka pukul {{ $initialAvailability['open_time'] }}–{{ $initialAvailability['close_time'] }} WIB pada hari {{ $initialAvailability['day_label'] }}.
+                                        @elseif($selectedDate !== '')
+                                            Memuat ketersediaan jadwal...
+                                        @else
+                                            Pilih tanggal untuk melihat jam yang tersedia.
+                                        @endif
+                                    </span>
                                 </div>
 
                                 <div>
-                                    <label for="booking_time" class="field-label">Waktu / jam mulai rias</label>
-                                    <input type="time" name="booking_time" id="booking_time" value="{{ old('booking_time') }}" required
-                                        class="field disabled:cursor-not-allowed disabled:bg-ink/[0.05] disabled:text-ink/40">
-                                    <span id="time-helper" class="mt-1.5 block text-xs text-ink/55">Pilih tanggal terlebih dahulu</span>
+                                    <span class="field-label">Waktu / jam mulai rias</span>
+                                    <input type="hidden" name="booking_time" id="booking_time" value="{{ old('booking_time') }}">
+
+                                    <div id="availability-panel" class="rounded-xl border border-ink/10 bg-paper p-3" aria-live="polite">
+                                        <p id="availability-status" class="text-xs leading-relaxed text-ink/55">
+                                            @if($initialAvailability && $initialAvailability['message'])
+                                                {{ $initialAvailability['message'] }}
+                                            @elseif($initialAvailability && $initialAvailability['is_open'])
+                                                Slot tersedia: {{ collect($initialAvailability['slots'])->where('available', true)->count() }} dari {{ count($initialAvailability['slots']) }} · Jam buka {{ $initialAvailability['open_time'] }}–{{ $initialAvailability['close_time'] }} WIB · Durasi {{ $initialAvailability['duration_minutes'] }} menit.
+                                            @else
+                                                Pilih tanggal untuk melihat slot jam yang tersedia.
+                                            @endif
+                                        </p>
+                                        <div id="slot-grid" class="mt-3 grid grid-cols-3 gap-2" role="group" aria-label="Pilihan jam mulai"></div>
+                                        <div id="slot-legend" class="mt-3 items-center gap-3 text-[11px] text-ink/50" style="display: none;">
+                                            <span class="inline-flex items-center gap-1">
+                                                <span class="size-2 rounded-sm bg-white ring-1 ring-ink/15" aria-hidden="true"></span>
+                                                Tersedia
+                                            </span>
+                                            <span class="inline-flex items-center gap-1">
+                                                <span class="size-2 rounded-sm bg-ink/10" aria-hidden="true"></span>
+                                                Terisi
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <span id="time-helper" class="mt-1.5 block text-xs text-ink/55">Pilih tanggal lalu pilih salah satu jam mulai yang tersedia.</span>
                                 </div>
 
                                 <div>
@@ -246,7 +277,7 @@
                                     <textarea id="location_address" name="location_address" rows="3" required placeholder="Tuliskan alamat lengkap lokasi janji temu (contoh: Jl. Hamka No. 12, Hotel Truntum Padang Lt. 3)" class="field">{{ old('location_address') }}</textarea>
                                 </div>
 
-                                <button type="submit" id="btn-submit-booking" class="btn-ink w-full py-3 disabled:cursor-not-allowed disabled:opacity-40">
+                                <button type="submit" id="btn-submit-booking" disabled class="btn-ink w-full py-3 disabled:cursor-not-allowed disabled:opacity-40">
                                     Ajukan jadwal booking sekarang
                                 </button>
                             </form>
@@ -270,51 +301,277 @@
         </div>
     </div>
 
-    <!-- Script penguncian jam berdasarkan jadwal MUA -->
+    <!-- Script ketersediaan slot real-time (dihitung dari database, tanpa cron) -->
     <script>
-        const muaSchedules = @json($mua->schedules->keyBy('day_of_week'));
+        const availabilityUrl = @json(route('mua.availability', $mua));
+        let initialAvailability = @json($initialAvailability);
+        let preferredInitialTime = @json(old('booking_time'));
+
         const dateInput = document.getElementById('booking_date');
+        const serviceSelect = document.getElementById('service_id');
         const timeInput = document.getElementById('booking_time');
         const dateHelper = document.getElementById('date-helper');
         const timeHelper = document.getElementById('time-helper');
+        const availabilityStatus = document.getElementById('availability-status');
+        const slotGrid = document.getElementById('slot-grid');
+        const slotLegend = document.getElementById('slot-legend');
         const submitBtn = document.getElementById('btn-submit-booking');
 
-        function checkAvailability() {
-            if (!dateInput || !dateInput.value) return;
+        let currentAvailability = null;
+        let selectedTime = null;
+        let requestCounter = 0;
 
-            const selectedDate = new Date(dateInput.value + 'T00:00:00');
-            const dayOfWeek = selectedDate.getDay(); // 0 = Minggu, 1 = Senin, dst.
+        function setSubmitState() {
+            if (submitBtn) submitBtn.disabled = !selectedTime;
+        }
 
-            let schedule = muaSchedules[dayOfWeek];
+        function setStatus(text) {
+            if (availabilityStatus) availabilityStatus.textContent = text;
+        }
 
-            // Fallback default jika MUA belum atur jadwal
-            let isActive = schedule ? schedule.is_active : (dayOfWeek !== 0);
-            let startTime = schedule ? schedule.start_time.substring(0, 5) : '08:00';
-            let endTime = schedule ? schedule.end_time.substring(0, 5) : '17:00';
+        function slotButtonClass(available, selected) {
+            if (selected) {
+                return 'flex flex-col items-center justify-center rounded-lg border border-ink bg-ink px-2 py-2 text-xs text-paper transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50';
+            }
 
-            if (!isActive) {
-                dateHelper.textContent = 'MUA libur pada hari ini. Silakan pilih tanggal lain.';
-                dateHelper.className = 'mt-1.5 block text-xs font-semibold text-ink';
-                timeInput.disabled = true;
-                timeInput.value = '';
-                timeHelper.textContent = 'Jam tidak tersedia karena MUA libur';
-                timeHelper.className = 'mt-1.5 block text-xs text-ink/55';
-                if (submitBtn) submitBtn.disabled = true;
+            if (available) {
+                return 'flex flex-col items-center justify-center rounded-lg border border-ink/15 bg-white px-2 py-2 text-xs text-ink transition-colors hover:border-ink/40 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50';
+            }
+
+            return 'flex flex-col items-center justify-center rounded-lg border border-transparent bg-ink/[0.05] px-2 py-2 text-xs text-ink/35 cursor-not-allowed';
+        }
+
+        function updateSlotSelection() {
+            if (!slotGrid) return;
+
+            slotGrid.querySelectorAll('button[data-time]').forEach(function (button) {
+                const available = button.dataset.available === '1';
+                const selected = available && button.dataset.time === selectedTime;
+                button.className = slotButtonClass(available, selected);
+                button.setAttribute('aria-pressed', selected ? 'true' : 'false');
+            });
+        }
+
+        function updateHelpers() {
+            if (timeInput) timeInput.value = selectedTime || '';
+
+            if (!timeHelper) return;
+
+            timeHelper.className = 'mt-1.5 block text-xs text-ink/55';
+
+            if (!currentAvailability) {
+                timeHelper.textContent = 'Pilih tanggal terlebih dahulu.';
+                return;
+            }
+
+            if (selectedTime && currentAvailability.slots) {
+                const slot = currentAvailability.slots.find(function (item) {
+                    return item.time === selectedTime;
+                });
+
+                if (slot) {
+                    timeHelper.textContent = `Jam mulai dipilih: ${slot.time} WIB (perkiraan selesai ${slot.end_time} WIB).`;
+                    timeHelper.className = 'mt-1.5 block text-xs font-medium text-leaf';
+                    return;
+                }
+            }
+
+            if (currentAvailability.is_open) {
+                timeHelper.textContent = 'Pilih salah satu jam mulai yang tersedia.';
             } else {
-                dateHelper.textContent = 'MUA buka pada hari ini.';
-                dateHelper.className = 'mt-1.5 block text-xs font-medium text-leaf';
-                timeInput.disabled = false;
-                timeInput.min = startTime;
-                timeInput.max = endTime;
-                timeHelper.textContent = `Pilih antara pukul ${startTime} s/d ${endTime} WIB`;
-                timeHelper.className = 'mt-1.5 block text-xs text-ink/55';
-                if (submitBtn) submitBtn.disabled = false;
+                timeHelper.textContent = 'Tidak ada jam yang bisa dipilih pada tanggal ini.';
             }
         }
 
-        if (dateInput) {
-            dateInput.addEventListener('change', checkAvailability);
-            if (dateInput.value) checkAvailability();
+        function renderAvailability(data) {
+            currentAvailability = data;
+
+            const slots = data.slots || [];
+            const availableTimes = slots.filter(function (slot) {
+                return slot.available;
+            }).map(function (slot) {
+                return slot.time;
+            });
+
+            if (preferredInitialTime) {
+                if (availableTimes.includes(preferredInitialTime)) {
+                    selectedTime = preferredInitialTime;
+                }
+                preferredInitialTime = null;
+            }
+
+            if (selectedTime && !availableTimes.includes(selectedTime)) {
+                selectedTime = null;
+            }
+
+            if (dateHelper) {
+                if (!data.is_open) {
+                    dateHelper.textContent = `MUA libur pada hari ${data.day_label}. Silakan pilih tanggal lain.`;
+                    dateHelper.className = 'mt-1.5 block text-xs text-ink/60';
+                } else {
+                    dateHelper.textContent = `MUA buka pukul ${data.open_time}–${data.close_time} WIB pada hari ${data.day_label}.`;
+                    dateHelper.className = 'mt-1.5 block text-xs font-medium text-leaf';
+                }
+            }
+
+            if (data.message) {
+                setStatus(data.message);
+            } else {
+                setStatus(`Slot tersedia: ${availableTimes.length} dari ${slots.length} · Jam buka ${data.open_time}–${data.close_time} WIB · Durasi ${data.duration_minutes} menit.`);
+            }
+
+            if (slotGrid) {
+                slotGrid.innerHTML = '';
+
+                if (data.is_open) {
+                    slots.forEach(function (slot) {
+                        const button = document.createElement('button');
+                        button.type = 'button';
+                        button.dataset.time = slot.time;
+                        button.dataset.available = slot.available ? '1' : '0';
+                        button.disabled = !slot.available;
+                        button.title = slot.available
+                            ? `Pilih jam mulai ${slot.time} WIB (perkiraan selesai ${slot.end_time} WIB)`
+                            : `Sudah terisi (${slot.time}–${slot.end_time} WIB)`;
+
+                        const timeLabel = document.createElement('span');
+                        timeLabel.className = 'font-medium';
+                        timeLabel.textContent = slot.time;
+
+                        const metaLabel = document.createElement('span');
+                        metaLabel.className = slot.available ? 'mt-0.5 text-[10px] opacity-60' : 'mt-0.5 text-[10px]';
+                        metaLabel.textContent = slot.available ? `s/d ${slot.end_time}` : 'Terisi';
+
+                        button.append(timeLabel, metaLabel);
+
+                        if (slot.available) {
+                            button.addEventListener('click', function () {
+                                selectedTime = slot.time;
+                                updateSlotSelection();
+                                updateHelpers();
+                                setSubmitState();
+                            });
+                        }
+
+                        slotGrid.appendChild(button);
+                    });
+                }
+            }
+
+            if (slotLegend) {
+                slotLegend.style.display = data.is_open && slots.length > 0 ? 'flex' : 'none';
+            }
+
+            updateSlotSelection();
+            updateHelpers();
+            setSubmitState();
+        }
+
+        function resetAvailability(message) {
+            requestCounter++;
+            currentAvailability = null;
+            selectedTime = null;
+            preferredInitialTime = null;
+
+            if (slotGrid) slotGrid.innerHTML = '';
+            if (slotLegend) slotLegend.style.display = 'none';
+            if (timeInput) timeInput.value = '';
+            if (dateHelper) {
+                dateHelper.textContent = 'Pilih tanggal untuk melihat jam yang tersedia.';
+                dateHelper.className = 'mt-1.5 block text-xs text-ink/55';
+            }
+
+            setStatus(message);
+            updateHelpers();
+            setSubmitState();
+        }
+
+        async function loadAvailability() {
+            if (!dateInput || !serviceSelect || !dateInput.value || !serviceSelect.value) {
+                resetAvailability('Pilih tanggal untuk melihat slot jam yang tersedia.');
+                return;
+            }
+
+            const requestId = ++requestCounter;
+            currentAvailability = null;
+            selectedTime = null;
+            preferredInitialTime = null;
+
+            if (slotGrid) slotGrid.innerHTML = '';
+            if (slotLegend) slotLegend.style.display = 'none';
+            if (timeInput) timeInput.value = '';
+            if (dateHelper) {
+                dateHelper.textContent = 'Memeriksa ketersediaan jadwal...';
+                dateHelper.className = 'mt-1.5 block text-xs text-ink/55';
+            }
+            if (timeHelper) {
+                timeHelper.textContent = 'Memuat ketersediaan jam...';
+                timeHelper.className = 'mt-1.5 block text-xs text-ink/55';
+            }
+            setStatus('Memeriksa ketersediaan jadwal...');
+            setSubmitState();
+
+            try {
+                const url = new URL(availabilityUrl, window.location.origin);
+                url.searchParams.set('date', dateInput.value);
+                url.searchParams.set('service_id', serviceSelect.value);
+
+                const response = await fetch(url.toString(), {
+                    headers: { 'Accept': 'application/json' },
+                    credentials: 'same-origin',
+                });
+
+                if (!response.ok) {
+                    let message = 'Gagal memuat ketersediaan jadwal. Silakan coba lagi.';
+
+                    if (response.status === 422) {
+                        const body = await response.json().catch(function () { return null; });
+                        message = body?.errors?.date?.[0] || body?.errors?.service_id?.[0] || body?.message || message;
+                    }
+
+                    throw new Error(message);
+                }
+
+                const data = await response.json();
+
+                if (requestId !== requestCounter) return;
+
+                renderAvailability(data);
+            } catch (error) {
+                if (requestId !== requestCounter) return;
+
+                currentAvailability = null;
+                selectedTime = null;
+                setStatus(error.message || 'Gagal memuat ketersediaan jadwal. Silakan coba lagi.');
+                if (dateHelper) {
+                    dateHelper.textContent = 'Ketersediaan jadwal tidak dapat dimuat.';
+                    dateHelper.className = 'mt-1.5 block text-xs text-berry';
+                }
+                updateHelpers();
+                setSubmitState();
+            }
+        }
+
+        if (dateInput && serviceSelect && slotGrid) {
+            dateInput.addEventListener('change', function () {
+                selectedTime = null;
+                preferredInitialTime = null;
+                loadAvailability();
+            });
+
+            serviceSelect.addEventListener('change', function () {
+                selectedTime = null;
+                preferredInitialTime = null;
+                loadAvailability();
+            });
+
+            if (initialAvailability) {
+                renderAvailability(initialAvailability);
+            } else if (dateInput.value) {
+                loadAvailability();
+            } else {
+                resetAvailability('Pilih tanggal untuk melihat slot jam yang tersedia.');
+            }
         }
 
         // Tombol "Atur tanggal booking" pada tiap paket: pilih paketnya di form, lalu fokus ke tanggal
@@ -323,7 +580,10 @@
                 e.preventDefault();
 
                 const select = document.getElementById('service_id');
-                if (select) select.value = link.dataset.serviceId;
+                if (select && select.value !== link.dataset.serviceId) {
+                    select.value = link.dataset.serviceId;
+                    select.dispatchEvent(new Event('change'));
+                }
 
                 const target = document.getElementById('reservasi');
                 if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });

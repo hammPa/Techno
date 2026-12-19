@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Booking;
 use App\Models\Service;
 use App\Models\User;
+use App\Services\MuaAvailability;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -18,7 +19,7 @@ class BookingController extends Controller
     /**
      * Menyimpan pengajuan booking baru dari akun Klien.
      */
-    public function store(Request $request)
+    public function store(Request $request, MuaAvailability $availability)
     {
         if (auth()->user()->role !== 'client') {
             return back()->withErrors(['booking' => 'Hanya akun klien yang dapat mengajukan reservasi.']);
@@ -100,24 +101,17 @@ class BookingController extends Controller
 
         // Validasi bentrok + simpan dalam satu transaksi agar dua klien tidak
         // bisa memesan slot yang sama secara bersamaan (race condition).
-        $conflict = DB::transaction(function () use ($mua, $validated, $service, $newStart, $newEnd) {
+        $conflict = DB::transaction(function () use ($mua, $validated, $bookingDate, $service, $newStart, $newEnd, $availability) {
             // Kunci baris MUA untuk menyerialkan pengajuan booking pada MUA yang sama.
             User::whereKey($mua->id)->lockForUpdate()->first();
 
-            $existingBookings = Booking::with('service')
-                ->where('mua_id', $mua->id)
-                ->where('booking_date', $validated['booking_date'])
-                ->whereIn('status', ['pending', 'waiting_payment', 'confirmed'])
-                ->lockForUpdate()
-                ->get();
+            // Sumber interval sibuk yang sama dengan kalender ketersediaan,
+            // termasuk mengabaikan waiting_payment yang sudah kedaluwarsa.
+            $busyIntervals = $availability->busyIntervals($mua, $bookingDate, true);
 
-            foreach ($existingBookings as $exist) {
-                $existDuration = $exist->service ? $exist->service->duration_minutes : 120;
-                $existStart = Carbon::parse("{$exist->booking_date} {$exist->booking_time}");
-                $existEnd = (clone $existStart)->addMinutes($existDuration);
-
-                if ($newStart->lt($existEnd) && $newEnd->gt($existStart)) {
-                    return [$existStart->format('H:i'), $existEnd->format('H:i')];
+            foreach ($busyIntervals as $interval) {
+                if ($newStart->lt($interval['end']) && $newEnd->gt($interval['start'])) {
+                    return [$interval['start']->format('H:i'), $interval['end']->format('H:i')];
                 }
             }
 
@@ -130,7 +124,7 @@ class BookingController extends Controller
                 'location_address' => $validated['location_address'],
                 'total_price' => $service->price,
                 'status' => 'pending',
-                'notes' => $validated['notes'],
+                'notes' => $validated['notes'] ?? null,
             ]);
 
             return null;

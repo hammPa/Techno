@@ -7,13 +7,13 @@
                 Sederhana, transparan, tanpa biaya tersembunyi.
             </h2>
             <p class="max-w-md text-[15px] leading-relaxed text-ink/60">
-                Temukan MUA impianmu atau kembangkan bisnis makeup-mu.
-                Pilih paket yang sesuai dengan kebutuhanmu.
+                Gratis untuk klien. Untuk MUA, tanpa biaya pendaftaran dan hanya
+                komisi 5% saat booking selesai.
             </p>
         </div>
 
         {{-- Pricing Cards --}}
-        <div class="grid gap-5 lg:grid-cols-3 lg:items-stretch">
+        <div class="mx-auto grid max-w-4xl gap-5 lg:grid-cols-2 lg:items-stretch">
 
             {{-- Client --}}
             <div class="flex flex-col rounded-2xl border border-ink/10 bg-white p-7 sm:p-8">
@@ -63,15 +63,15 @@
             </div>
 
 
-            {{-- MUA Starter --}}
+            {{-- MUA --}}
             <div class="flex flex-col rounded-2xl bg-ink p-7 text-paper sm:p-8">
 
                 <div class="mb-6">
                     <span class="mb-3 inline-block rounded-md bg-white/10 px-2 py-1 text-xs font-medium text-paper">
-                        Pilihan terbaik
+                        Untuk MUA
                     </span>
                     <h3 class="font-display text-2xl font-normal tracking-tight text-paper">
-                        MUA Starter
+                        MUA Mitra
                     </h3>
                     <p class="mt-2 text-sm leading-6 text-paper/60">
                         Mulai bangun bisnis makeup dan jangkau lebih banyak calon pelanggan.
@@ -79,12 +79,11 @@
                 </div>
 
                 <div class="mb-7 border-t border-paper/15 pt-6">
-                    <div class="flex items-baseline gap-1">
-                        <span class="font-display text-4xl font-normal tracking-tight text-paper">Rp0</span>
-                        <span class="text-sm text-paper/50">/bulan</span>
+                    <div class="flex items-baseline gap-2">
+                        <span class="font-display text-4xl font-normal tracking-tight text-paper">Gratis</span>
                     </div>
                     <p class="mt-1.5 text-xs text-paper/60">
-                        Hanya dikenakan komisi saat booking berhasil.
+                        Tanpa biaya pendaftaran maupun langganan bulanan.
                     </p>
 
                     <div class="mt-5 rounded-xl border border-paper/10 bg-white/[0.05] p-4">
@@ -95,7 +94,7 @@
 
                 <div class="mb-8 flex flex-1 flex-col gap-3">
                     <p class="text-xs font-medium text-paper/45">
-                        Semua fitur Client, ditambah
+                        Fitur untuk MUA
                     </p>
 
                     @foreach ([
@@ -122,62 +121,6 @@
                 </a>
             </div>
 
-
-            {{-- MUA Pro --}}
-            <div class="flex flex-col rounded-2xl border border-ink/10 bg-white p-7 sm:p-8">
-
-                <div class="mb-6">
-                    <h3 class="font-display text-2xl font-normal tracking-tight text-ink">
-                        MUA Pro
-                    </h3>
-                    <p class="mt-2 text-sm leading-6 text-ink/55">
-                        Untuk MUA yang ingin mengembangkan bisnis dan meningkatkan visibilitas.
-                    </p>
-                </div>
-
-                <div class="mb-7 border-t border-ink/10 pt-6">
-                    <div class="flex items-baseline gap-1">
-                        <span class="font-display text-4xl font-normal tracking-tight text-ink">Rp49.000</span>
-                        <span class="text-sm text-ink/50">/bulan</span>
-                    </div>
-                    <p class="mt-1.5 text-xs text-berry">
-                        Langganan opsional, dapat dibatalkan.
-                    </p>
-
-                    <div class="mt-5 rounded-xl border border-ink/10 bg-paper p-4">
-                        <p class="text-xs text-ink/55">Komisi per booking selesai</p>
-                        <p class="mt-1 font-display text-2xl font-normal text-ink">3%</p>
-                        <p class="mt-1 text-xs text-ink/50">Lebih hemat dibanding Starter.</p>
-                    </div>
-                </div>
-
-                <div class="mb-8 flex flex-1 flex-col gap-3">
-                    <p class="text-xs font-medium text-ink/45">
-                        Semua fitur Starter, ditambah
-                    </p>
-
-                    @foreach ([
-                        'Prioritas tampil di direktori MUA',
-                        'Statistik kunjungan profil',
-                        'Statistik performa booking',
-                        'Promosi profil dan portofolio',
-                        'Insight perkembangan bisnis'
-                    ] as $feature)
-                        <div class="flex items-start gap-2.5 text-sm text-ink/70">
-                            <svg class="mt-0.5 size-4 shrink-0 text-berry" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-                            </svg>
-                            {{ $feature }}
-                        </div>
-                    @endforeach
-                </div>
-
-                <a href="{{ route('register') }}"
-                   class="block rounded-lg border border-ink/20 px-5 py-3 text-center text-sm font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50 focus-visible:ring-offset-2">
-                    Gabung sebagai MUA
-                </a>
-            </div>
-
         </div>
 
         {{-- Additional Information --}}
@@ -187,8 +130,9 @@
             </h3>
             <p class="max-w-2xl text-sm leading-7 text-ink/60">
                 Komisi hanya dikenakan pada booking yang telah berhasil diselesaikan.
-                Tidak ada biaya pendaftaran, biaya bulanan untuk paket Starter,
-                ataupun potongan ketika MUA belum mendapatkan pesanan.
+                Tidak ada biaya pendaftaran, biaya bulanan, ataupun potongan ketika
+                MUA belum mendapatkan pesanan. Komisi yang berlaku saat ini adalah 5%
+                dari nilai booking selesai.
             </p>
         </div>
 

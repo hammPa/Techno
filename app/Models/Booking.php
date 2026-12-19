@@ -106,6 +106,17 @@ class Booking extends Model
     }
 
     /**
+     * Apakah batas waktu pembayaran awal sudah lewat?
+     */
+    public function isPaymentWindowExpired(): bool
+    {
+        return $this->status === 'waiting_payment'
+            && $this->payment_status === 'unpaid'
+            && $this->payment_deadline !== null
+            && $this->payment_deadline->isPast();
+    }
+
+    /**
      * Apakah booking saat ini boleh menerima unggahan pembayaran baru.
      */
     public function isPayable(): bool
@@ -115,6 +126,10 @@ class Booking extends Model
         }
 
         if (in_array($this->payment_status, ['fully_paid', 'released_to_mua'], true)) {
+            return false;
+        }
+
+        if ($this->isPaymentWindowExpired()) {
             return false;
         }
 

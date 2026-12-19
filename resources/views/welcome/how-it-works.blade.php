@@ -2,9 +2,9 @@
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
         @php
             $steps = [
-                ['Cari', 'Filter berdasarkan kota, jenis acara, dan budget.'],
+                ['Cari', 'Cari berdasarkan nama MUA, nama studio, atau kategori layanan.'],
                 ['Bandingkan', 'Lihat portofolio, harga, dan ulasan beberapa MUA.'],
-                ['Booking', 'Pilih tanggal dan paket, lalu kirim permintaan reservasi.'],
+                ['Booking', 'Pilih tanggal dan paket, lalu tentukan jam mulai yang masih tersedia.'],
                 ['Tampil Cantik', 'MUA konfirmasi, kamu tinggal datang atau menunggu di lokasi.'],
             ];
         @endphp

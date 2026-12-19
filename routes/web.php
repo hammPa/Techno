@@ -22,6 +22,7 @@ Route::get('/terms', [PageController::class, 'terms'])->name('legal.terms');
 Route::get('/privacy', [PageController::class, 'privacy'])->name('legal.privacy');
 
 
+Route::get('/mua/{mua}/availability', [DashboardController::class, 'availability'])->name('mua.availability');
 Route::get('/mua/{mua}', [DashboardController::class, 'showMua'])->name('mua.detail');
 
 Route::middleware('guest')->group(function () {

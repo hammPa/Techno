@@ -249,7 +249,7 @@
                     } elseif ($booking->status === 'confirmed' && $booking->payment_status === 'dp_paid') {
                         $clientPanel = $remainingBill > 0 ? 'remaining' : null;
                     } elseif ($booking->status === 'waiting_payment' && $booking->payment_status === 'unpaid') {
-                        $clientPanel = 'initial';
+                        $clientPanel = $booking->isPayable() ? 'initial' : 'expired';
                     } elseif ($booking->payment_status === 'waiting_verification') {
                         $clientPanel = 'verifying';
                     } elseif ($booking->status === 'completed') {
@@ -454,6 +454,12 @@
                                     </div>
                                     <button type="submit" class="btn-ink w-full">Kirim bukti pembayaran</button>
                                 </form>
+
+                            @elseif($clientPanel === 'expired')
+                                <div class="rounded-r-lg border-l-2 border-berry bg-blush px-4 py-3.5 text-sm text-berry">
+                                    <h3 class="font-medium">Batas waktu pembayaran telah lewat</h3>
+                                    <p class="mt-0.5 text-xs leading-relaxed">Booking ini tidak dapat dibayar lagi. Silakan batalkan booking lalu ajukan jadwal baru, atau hubungi admin jika Anda sudah melakukan transfer sebelum batas waktu.</p>
+                                </div>
 
                             @elseif($clientPanel === 'verifying')
                                 <div class="rounded-r-lg border-l-2 border-wheat-ink/50 bg-wheat/60 px-4 py-3.5 text-sm text-wheat-ink">
