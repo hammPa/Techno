@@ -1,3 +1,6 @@
+@php
+    $commissionRate = (float) config('commission.default_rate', 5);
+@endphp
 <section id="pricing" class="scroll-mt-20 bg-paper py-20 sm:py-24">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
 
@@ -8,7 +11,7 @@
             </h2>
             <p class="max-w-md text-[15px] leading-relaxed text-ink/60">
                 Gratis untuk klien. Untuk MUA, tanpa biaya pendaftaran dan hanya
-                komisi 5% saat booking selesai.
+                komisi {{ $commissionRate }}% saat booking selesai.
             </p>
         </div>
 
@@ -88,7 +91,7 @@
 
                     <div class="mt-5 rounded-xl border border-paper/10 bg-white/[0.05] p-4">
                         <p class="text-xs text-paper/55">Komisi per booking selesai</p>
-                        <p class="mt-1 font-display text-2xl font-normal text-paper">5%</p>
+                        <p class="mt-1 font-display text-2xl font-normal text-paper">{{ $commissionRate }}%</p>
                     </div>
                 </div>
 
@@ -131,7 +134,7 @@
             <p class="max-w-2xl text-sm leading-7 text-ink/60">
                 Komisi hanya dikenakan pada booking yang telah berhasil diselesaikan.
                 Tidak ada biaya pendaftaran, biaya bulanan, ataupun potongan ketika
-                MUA belum mendapatkan pesanan. Komisi yang berlaku saat ini adalah 5%
+                MUA belum mendapatkan pesanan. Komisi yang berlaku saat ini adalah {{ $commissionRate }}%
                 dari nilai booking selesai.
             </p>
         </div>

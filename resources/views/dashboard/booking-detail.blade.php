@@ -378,6 +378,24 @@
                                     <h3 class="font-display text-lg font-normal tracking-tight">DP telah diverifikasi</h3>
                                     <p class="mt-1 text-sm leading-relaxed text-ink/60">Transfer sisa pelunasan sebesar <strong class="font-semibold text-ink">Rp {{ number_format($remainingBill, 0, ',', '.') }}</strong> agar kode penyelesaian terbit.</p>
                                 </div>
+                                @if($booking->payment_deadline)
+                                    <div class="flex flex-col justify-between gap-2 rounded-xl border border-ink/10 bg-paper px-4 py-3 text-sm sm:flex-row sm:items-center">
+                                        <div>
+                                            <span class="block text-xs text-ink/50">Batas waktu pelunasan</span>
+                                            <span class="mt-0.5 block text-sm font-medium">{{ $booking->payment_deadline->translatedFormat('d M Y, H:i') }} WIB</span>
+                                        </div>
+                                        @if($booking->isRemainingPaymentOverdue())
+                                            <p class="max-w-xs text-xs leading-relaxed text-berry">
+                                                Batas waktu pelunasan sudah lewat. Booking tetap aktif; segera unggah bukti atau hubungi admin.
+                                            </p>
+                                        @else
+                                            <div class="sm:text-right">
+                                                <span class="block text-xs text-ink/50">Sisa waktu</span>
+                                                <span class="mt-0.5 block text-sm font-medium">{{ $booking->payment_deadline->diffForHumans() }}</span>
+                                            </div>
+                                        @endif
+                                    </div>
+                                @endif
                                 <form action="{{ route('payments.store', $booking->id) }}" method="POST" enctype="multipart/form-data" class="space-y-4"
                                     onsubmit="const btn = this.querySelector('button[type=submit]'); btn.disabled = true; btn.innerText = 'Mengunggah...';">
                                     @csrf
@@ -464,7 +482,7 @@
                             @elseif($clientPanel === 'verifying')
                                 <div class="rounded-r-lg border-l-2 border-wheat-ink/50 bg-wheat/60 px-4 py-3.5 text-sm text-wheat-ink">
                                     <h3 class="font-medium">Bukti transfer sedang diverifikasi</h3>
-                                    <p class="mt-0.5 text-xs leading-relaxed">Admin TemuMUA sedang memeriksa mutasi pembayaran Anda. Status akan diperbarui segera setelah diverifikasi.</p>
+                                    <p class="mt-0.5 text-xs leading-relaxed">Admin TemuMUA sedang memeriksa mutasi pembayaran Anda. Status akan diperbarui segera setelah diverifikasi. Batas waktu pembayaran tidak berlaku selama bukti sedang ditinjau.</p>
                                 </div>
 
                             @elseif($clientPanel === 'completed')

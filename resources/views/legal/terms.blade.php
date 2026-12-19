@@ -84,9 +84,9 @@
             <section>
                 <h2 class="font-display text-2xl font-normal tracking-tight text-ink">5. Komisi platform dan pencairan dana</h2>
                 <ul class="mt-2 list-disc space-y-1.5 pl-5">
-                    <li>Pengelola mengenakan komisi platform sebesar 5% dari nilai booking yang telah diselesaikan dan diverifikasi dengan kode penyelesaian.</li>
+                    <li>Pengelola mengenakan komisi platform sebesar {{ (float) config('commission.default_rate', 5) }}% dari nilai booking yang telah diselesaikan dan diverifikasi dengan kode penyelesaian.</li>
                     <li>Pendapatan bersih MUA adalah nilai booking dikurangi komisi platform. Saldo bersih tersebut ditampilkan pada dashboard MUA dan dapat diajukan untuk dicairkan.</li>
-                    <li>Pengajuan pencairan minimal Rp50.000 dan hanya dapat dilakukan melalui fitur pencairan pada akun MUA. Pencairan diproses setelah disetujui admin, dengan bukti transfer yang tersedia pada akun MUA.</li>
+                    <li>Pengajuan pencairan minimal Rp{{ number_format((float) config('commission.min_payout', 50000), 0, ',', '.') }} dan hanya dapat dilakukan melalui fitur pencairan pada akun MUA. Pencairan diproses setelah disetujui admin, dengan bukti transfer yang tersedia pada akun MUA.</li>
                     <li>MUA bertanggung jawab atas kebenaran nama bank, nomor rekening, dan nama pemilik rekening. Kerugian akibat kesalahan data rekening menjadi tanggung jawab MUA.</li>
                     <li>Pengajuan pencairan yang ditolak akan dikembalikan ke saldo MUA disertai catatan admin. Pengelola berhak menunda atau membatalkan pencairan apabila terdapat indikasi penipuan, sengketa, atau kesalahan sistem.</li>
                     <li>Perubahan besaran komisi akan diumumkan terlebih dahulu dan tidak berlaku surut terhadap booking yang telah selesai sebelum perubahan diumumkan.</li>

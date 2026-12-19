@@ -16,6 +16,12 @@
         </div>
     @endif
 
+@if($b->isPaymentWindowExpired())
+    <div class="mt-4 rounded-r-lg border-l-2 border-berry bg-blush px-4 py-3.5 text-sm text-berry">
+        <h5 class="font-medium">Batas waktu pembayaran telah lewat</h5>
+        <p class="mt-0.5 text-xs leading-relaxed">Booking ini tidak dapat dibayar lagi. Silakan batalkan booking lalu ajukan jadwal baru, atau hubungi admin jika Anda sudah melakukan transfer sebelum batas waktu.</p>
+    </div>
+@else
 @php
     $bankAccounts = \App\Models\Setting::getJson('bank_accounts', config('settings.bank_accounts'));
 @endphp
@@ -64,4 +70,5 @@
             'submitLabel' => 'Kirim bukti pembayaran',
         ])
     </form>
+@endif
 </div>

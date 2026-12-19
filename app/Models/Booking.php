@@ -117,6 +117,20 @@ class Booking extends Model
     }
 
     /**
+     * Apakah pelunasan setelah DP sudah melewati batas waktu?
+     * Deadline pelunasan bersifat pengingat; pembayaran tetap diterima agar
+     * booking yang sudah dikonfirmasi tidak terkunci permanen.
+     */
+    public function isRemainingPaymentOverdue(): bool
+    {
+        return $this->status === 'confirmed'
+            && $this->payment_status === 'dp_paid'
+            && $this->remainingAmount() > 0
+            && $this->payment_deadline !== null
+            && $this->payment_deadline->isPast();
+    }
+
+    /**
      * Apakah booking saat ini boleh menerima unggahan pembayaran baru.
      */
     public function isPayable(): bool

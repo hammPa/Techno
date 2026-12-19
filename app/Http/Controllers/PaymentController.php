@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Booking;
 use App\Models\Payment;
+use App\Services\PaymentDeadline;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -70,9 +71,21 @@ class PaymentController extends Controller
 
         $path = $request->file('proof_image')->store('payment_proofs');
 
-        DB::transaction(function () use ($booking, $validated, $path, $expectedAmount) {
+        $error = DB::transaction(function () use ($booking, $validated, $path, $expectedAmount) {
+            $lockedBooking = Booking::whereKey($booking->id)->lockForUpdate()->first();
+
+            if (! $lockedBooking || ! $lockedBooking->isPayable()) {
+                return $lockedBooking && $lockedBooking->isPaymentWindowExpired()
+                    ? 'Batas waktu pembayaran telah lewat. Silakan ajukan booking baru atau pilih jadwal lain.'
+                    : 'Pembayaran tidak dapat dilakukan untuk status pesanan ini.';
+            }
+
+            if ($lockedBooking->payments()->where('status', 'pending')->exists()) {
+                return 'Bukti pembayaran sedang diproses oleh admin. Mohon tunggu verifikasi.';
+            }
+
             Payment::create([
-                'booking_id' => $booking->id,
+                'booking_id' => $lockedBooking->id,
                 'user_id' => auth()->id(),
                 'type' => $validated['type'],
                 'amount' => $expectedAmount,
@@ -82,10 +95,20 @@ class PaymentController extends Controller
                 'status' => 'pending',
             ]);
 
-            $booking->update([
+            $lockedBooking->update([
                 'payment_status' => 'waiting_verification',
             ]);
+
+            return null;
         });
+
+        if ($error !== null) {
+            if (Storage::exists($path)) {
+                Storage::delete($path);
+            }
+
+            return back()->withInput()->withErrors(['payment' => $error]);
+        }
 
         return back()->with('success', 'Bukti transfer berhasil dikirim. Menunggu verifikasi admin!');
     }
@@ -93,7 +116,85 @@ class PaymentController extends Controller
     /**
      * Verifikasi bukti pembayaran oleh Admin
      */
-    public function verify(Request $request, Payment $payment)
+    public function verify(Request $request, Payment $payment, PaymentDeadline $deadlines)
+    {
+        if (auth()->user()->role !== 'admin') {
+            abort(403, 'Akses terbatas untuk admin.');
+        }
+
+        $error = DB::transaction(function () use ($payment, $deadlines) {
+            $lockedPayment = Payment::whereKey($payment->id)->lockForUpdate()->firstOrFail();
+
+            if ($lockedPayment->status !== 'pending') {
+                return 'Pembayaran ini sudah diproses sebelumnya.';
+            }
+
+            $lockedBooking = Booking::whereKey($lockedPayment->booking_id)->lockForUpdate()->first();
+
+            if (! $lockedBooking || in_array($lockedBooking->status, ['cancelled', 'completed'], true)) {
+                return 'Pembayaran tidak dapat diverifikasi karena status pesanan sudah tidak aktif.';
+            }
+
+            // Pastikan nominal yang ditransfer benar-benar sesuai tagihan.
+            $expectedAmount = $lockedBooking->expectedPaymentAmount($lockedPayment->type);
+
+            if (abs((float) $lockedPayment->amount - $expectedAmount) > 0.01) {
+                return 'Nominal pembayaran tidak sesuai tagihan. Tagihan saat ini Rp '
+                    .number_format($expectedAmount, 0, ',', '.').', sedangkan bukti transfer Rp '
+                    .number_format((float) $lockedPayment->amount, 0, ',', '.').'.';
+            }
+
+            if ($lockedPayment->type === 'dp') {
+                $hasOtherVerifiedDp = $lockedBooking->payments()
+                    ->where('type', 'dp')
+                    ->where('status', 'verified')
+                    ->where('id', '!=', $lockedPayment->id)
+                    ->exists();
+
+                if ($hasOtherVerifiedDp) {
+                    return 'DP untuk pesanan ini sudah pernah diverifikasi.';
+                }
+            }
+
+            $lockedPayment->update(['status' => 'verified']);
+
+            if ($lockedPayment->type === 'dp') {
+                // Pembayaran DP disetujui, jadwal dikonfirmasi tapi belum keluar kode 4 digit.
+                // Klien mendapat batas waktu baru untuk melunasi sisa tagihan.
+                $lockedBooking->update([
+                    'status' => 'confirmed',
+                    'payment_status' => 'dp_paid',
+                    'payment_deadline' => $deadlines->remaining($lockedBooking),
+                ]);
+
+                return null;
+            }
+
+            // Jika pembayaran tipe FULL atau PELUNASAN, generate kode 4 digit
+            $code = str_pad((string) random_int(0, 9999), 4, '0', STR_PAD_LEFT);
+
+            $lockedBooking->update([
+                'status' => 'confirmed',
+                'completion_code' => $code,
+                'payment_status' => 'fully_paid',
+                'payment_deadline' => null,
+            ]);
+
+            return null;
+        });
+
+        if ($error !== null) {
+            return back()->withErrors(['error' => $error]);
+        }
+
+        if ($payment->type === 'dp') {
+            return back()->with('success', 'Pembayaran DP berhasil diverifikasi. Klien perlu melunasi sisa tagihan untuk mendapatkan kode penyelesaian.');
+        }
+
+        return back()->with('success', 'Pembayaran lunas berhasil diverifikasi. Kode 4 digit telah dirilis ke Klien.');
+    }
+
+    public function reject(Request $request, Payment $payment, PaymentDeadline $deadlines)
     {
         if (auth()->user()->role !== 'admin') {
             abort(403, 'Akses terbatas untuk admin.');
@@ -103,102 +204,69 @@ class PaymentController extends Controller
             return back()->withErrors(['error' => 'Pembayaran ini sudah diproses sebelumnya.']);
         }
 
-        $booking = $payment->booking;
-
-        if (! $booking || in_array($booking->status, ['cancelled', 'completed'], true)) {
-            return back()->withErrors(['error' => 'Pembayaran tidak dapat diverifikasi karena status pesanan sudah tidak aktif.']);
-        }
-
-        // Pastikan nominal yang ditransfer benar-benar sesuai tagihan.
-        $expectedAmount = $booking->expectedPaymentAmount($payment->type);
-
-        if (abs((float) $payment->amount - $expectedAmount) > 0.01) {
-            return back()->withErrors([
-                'error' => 'Nominal pembayaran tidak sesuai tagihan. Tagihan saat ini Rp '
-                    .number_format($expectedAmount, 0, ',', '.').', sedangkan bukti transfer Rp '
-                    .number_format((float) $payment->amount, 0, ',', '.').'.',
-            ]);
-        }
-
-        if ($payment->type === 'dp') {
-            $hasOtherVerifiedDp = $booking->payments()
-                ->where('type', 'dp')
-                ->where('status', 'verified')
-                ->where('id', '!=', $payment->id)
-                ->exists();
-
-            if ($hasOtherVerifiedDp) {
-                return back()->withErrors(['error' => 'DP untuk pesanan ini sudah pernah diverifikasi.']);
-            }
-        }
-
-        DB::transaction(function () use ($payment, $booking) {
-            $payment->update(['status' => 'verified']);
-
-            if ($payment->type === 'dp') {
-                // Pembayaran DP disetujui, jadwal dikonfirmasi tapi belum keluar kode 4 digit
-                $booking->update([
-                    'status' => 'confirmed',
-                    'payment_status' => 'dp_paid',
-                ]);
-
-                return;
-            }
-
-            // Jika pembayaran tipe FULL atau PELUNASAN, generate kode 4 digit
-            $code = str_pad((string) random_int(0, 9999), 4, '0', STR_PAD_LEFT);
-
-            $booking->update([
-                'status' => 'confirmed',
-                'completion_code' => $code,
-                'payment_status' => 'fully_paid',
-            ]);
-        });
-
-        if ($payment->type === 'dp') {
-            return back()->with('success', 'Pembayaran DP berhasil diverifikasi. Klien perlu melunasi sisa tagihan untuk mendapatkan kode penyelesaian.');
-        }
-
-        return back()->with('success', 'Pembayaran lunas berhasil diverifikasi. Kode 4 digit telah dirilis ke Klien.');
-    }
-
-    public function reject(Request $request, Payment $payment)
-    {
-        if (auth()->user()->role !== 'admin') {
-            abort(403, 'Akses terbatas untuk admin.');
-        }
-
         $validated = $request->validate([
             'admin_notes' => ['required', 'string', 'max:255'],
         ]);
 
-        // Hapus file fisik bukti transfer yang ditolak
-        if ($payment->proof_image && Storage::exists($payment->proof_image)) {
-            Storage::delete($payment->proof_image);
+        $proofToDelete = $payment->proof_image;
+        $bookingInactive = false;
+
+        $error = DB::transaction(function () use ($payment, $validated, $deadlines, &$proofToDelete, &$bookingInactive) {
+            $lockedPayment = Payment::whereKey($payment->id)->lockForUpdate()->firstOrFail();
+
+            if ($lockedPayment->status !== 'pending') {
+                return 'Pembayaran ini sudah diproses sebelumnya.';
+            }
+
+            $proofToDelete = $lockedPayment->proof_image;
+
+            $lockedPayment->update([
+                'status' => 'rejected',
+                'admin_notes' => $validated['admin_notes'],
+            ]);
+
+            $lockedBooking = Booking::whereKey($lockedPayment->booking_id)->lockForUpdate()->first();
+
+            if (! $lockedBooking || in_array($lockedBooking->status, ['cancelled', 'completed'], true)) {
+                $bookingInactive = true;
+
+                return null;
+            }
+
+            // Cek apakah klien sebelumnya sudah pernah membayar DP yang valid
+            $hasVerifiedDp = $lockedBooking->payments()->where('type', 'dp')->where('status', 'verified')->exists();
+
+            if ($hasVerifiedDp) {
+                $lockedBooking->update([
+                    'payment_status' => 'dp_paid',
+                    'status' => 'confirmed',
+                    'payment_deadline' => $deadlines->remaining($lockedBooking),
+                ]);
+            } else {
+                // Beri waktu baru untuk mengunggah ulang bukti transfer.
+                $lockedBooking->update([
+                    'payment_status' => 'unpaid',
+                    'status' => 'waiting_payment',
+                    'payment_deadline' => $deadlines->reupload($lockedBooking),
+                ]);
+            }
+
+            return null;
+        });
+
+        if ($error !== null) {
+            return back()->withErrors(['error' => $error]);
         }
 
-        $payment->update([
-            'status' => 'rejected',
-            'admin_notes' => $validated['admin_notes'],
-        ]);
-
-        $booking = $payment->booking;
-
-        // Cek apakah klien sebelumnya sudah pernah membayar DP yang valid
-        $hasVerifiedDp = $booking->payments()->where('type', 'dp')->where('status', 'verified')->exists();
-
-        if ($hasVerifiedDp) {
-            $booking->update([
-                'payment_status' => 'dp_paid',
-                'status' => 'confirmed',
-            ]);
-        } else {
-            $booking->update([
-                'payment_status' => 'unpaid',
-                'status' => 'waiting_payment',
-            ]);
+        // Hapus file fisik bukti transfer yang ditolak setelah perubahan database tersimpan.
+        if ($proofToDelete && Storage::exists($proofToDelete)) {
+            Storage::delete($proofToDelete);
         }
 
-        return back()->with('success', 'Pembayaran ditolak dan alasan berhasil dicatat.');
+        if ($bookingInactive) {
+            return back()->with('success', 'Pembayaran ditolak. Status booking tidak diubah karena pesanan sudah tidak aktif.');
+        }
+
+        return back()->with('success', 'Pembayaran ditolak dan alasan berhasil dicatat. Klien mendapat batas waktu baru untuk mengunggah bukti.');
     }
 }

@@ -1,5 +1,6 @@
 @php
-    $canWithdraw = $user->available_balance >= 50000;
+    $minPayout = (float) config('commission.min_payout', 50000);
+    $canWithdraw = $user->available_balance >= $minPayout;
     $statusLabels = [
         'completed' => ['Selesai',  'bg-sage text-leaf'],
         'pending'   => ['Menunggu', 'bg-wheat text-wheat-ink'],
@@ -42,8 +43,8 @@
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <div>
                 <label for="po-amount" class="field-label">Nominal (Rp)</label>
-                <input id="po-amount" type="number" name="amount" min="50000" max="{{ $user->available_balance }}"
-                    placeholder="Minimal 50000" required class="field">
+                <input id="po-amount" type="number" name="amount" min="{{ (int) $minPayout }}" max="{{ $user->available_balance }}"
+                    placeholder="Minimal {{ (int) $minPayout }}" required class="field">
             </div>
             <div>
                 <label for="po-bank" class="field-label">Bank / e-wallet tujuan</label>
@@ -61,7 +62,7 @@
 
         <div class="flex flex-wrap items-center justify-end gap-4">
             @unless($canWithdraw)
-                <p class="text-xs text-ink/55">Saldo minimal Rp 50.000 untuk mengajukan penarikan.</p>
+                <p class="text-xs text-ink/55">Saldo minimal Rp {{ number_format($minPayout, 0, ',', '.') }} untuk mengajukan penarikan.</p>
             @endunless
             <button type="submit" @disabled(! $canWithdraw)
                 class="btn-ink disabled:cursor-not-allowed disabled:opacity-40">

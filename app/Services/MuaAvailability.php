@@ -149,6 +149,8 @@ class MuaAvailability
 
         $open = Carbon::parse($day->toDateString() . ' ' . $schedule['start_time']);
         $close = Carbon::parse($day->toDateString() . ' ' . $schedule['end_time']);
+        $now = now();
+        $hasPastSlot = false;
 
         $slots = [];
         for (
@@ -157,6 +159,20 @@ class MuaAvailability
             $start->addMinutes(self::SLOT_STEP_MINUTES)
         ) {
             $end = $start->copy()->addMinutes($duration);
+
+            // Slot hari ini yang jam mulainya sudah lewat tidak boleh dipesan.
+            if ($start->lessThanOrEqualTo($now)) {
+                $hasPastSlot = true;
+                $slots[] = [
+                    'time' => $start->format('H:i'),
+                    'end_time' => $end->format('H:i'),
+                    'available' => false,
+                    'reason' => 'past',
+                ];
+
+                continue;
+            }
+
             $conflict = null;
 
             foreach ($busy as $interval) {
@@ -179,7 +195,9 @@ class MuaAvailability
         if ($slots === []) {
             $result['message'] = 'Durasi paket melebihi jam operasional MUA pada hari ini.';
         } elseif (! collect($slots)->contains('available', true)) {
-            $result['message'] = 'Semua slot pada tanggal ini sudah terisi. Silakan pilih tanggal lain.';
+            $result['message'] = $hasPastSlot
+                ? 'Tidak ada slot tersisa untuk tanggal ini karena waktunya sudah lewat atau sudah terisi. Silakan pilih tanggal lain.'
+                : 'Semua slot pada tanggal ini sudah terisi. Silakan pilih tanggal lain.';
         }
 
         return $result;

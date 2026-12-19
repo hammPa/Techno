@@ -20,6 +20,25 @@
             </div>
         </div>
 
+        @if($b->payment_deadline)
+            <div class="mb-4 flex flex-col justify-between gap-2 rounded-xl border border-ink/10 bg-paper px-4 py-3 text-sm sm:flex-row sm:items-center">
+                <div>
+                    <span class="block text-xs text-ink/50">Batas waktu pelunasan</span>
+                    <span class="mt-0.5 block text-sm font-medium">{{ $b->payment_deadline->translatedFormat('d M Y, H:i') }} WIB</span>
+                </div>
+                @if($b->isRemainingPaymentOverdue())
+                    <p class="max-w-xs text-xs leading-relaxed text-berry">
+                        Batas waktu pelunasan sudah lewat. Booking tetap aktif; segera unggah bukti atau hubungi admin.
+                    </p>
+                @else
+                    <div class="sm:text-right">
+                        <span class="block text-xs text-ink/50">Sisa waktu</span>
+                        <span class="mt-0.5 block text-sm font-medium">{{ $b->payment_deadline->diffForHumans() }}</span>
+                    </div>
+                @endif
+            </div>
+        @endif
+
         <form action="{{ route('payments.store', $b->id) }}" method="POST" enctype="multipart/form-data" class="space-y-4"
             onsubmit="const btn = this.querySelector('button[type=submit]'); btn.disabled = true; btn.innerText = 'Mengunggah...';">
             @csrf

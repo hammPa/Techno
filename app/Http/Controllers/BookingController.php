@@ -6,6 +6,7 @@ use App\Models\Booking;
 use App\Models\Service;
 use App\Models\User;
 use App\Services\MuaAvailability;
+use App\Services\PaymentDeadline;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -87,6 +88,13 @@ class BookingController extends Controller
         $newStart = Carbon::parse("{$validated['booking_date']} {$validated['booking_time']}");
         $newEnd = (clone $newStart)->addMinutes($service->duration_minutes);
 
+        // Slot hari ini yang jam mulainya sudah lewat tidak boleh dipesan.
+        if ($newStart->lessThanOrEqualTo(now())) {
+            return back()->withInput()->withErrors([
+                'booking_time' => 'Jam mulai yang dipilih sudah lewat. Silakan pilih jam lain yang masih tersedia.',
+            ]);
+        }
+
         // ==============================================================
         // VALIDASI BARU: CEK APAKAH RIASAN SELESAI MELEWATI JAM TUTUP MUA
         // ==============================================================
@@ -144,7 +152,7 @@ class BookingController extends Controller
     /**
      * Konfirmasi awal dari MUA untuk menerima reservasi
      */
-    public function updateStatus(Request $request, Booking $booking)
+    public function updateStatus(Request $request, Booking $booking, PaymentDeadline $deadlines)
     {
         if ($booking->mua_id !== auth()->id()) {
             abort(403, 'Anda tidak memiliki akses untuk mengubah pesanan ini.');
@@ -171,9 +179,7 @@ class BookingController extends Controller
         $updateData = ['status' => $validated['status']];
 
         if ($validated['status'] === 'waiting_payment') {
-            // Berikan batas waktu bayar (misal: 2 jam sejak MUA menyetujui)
-            // Ganti addHours(2) ke addHours(24) jika ingin batas 1 hari
-            $updateData['payment_deadline'] = now()->addHours(2);
+            $updateData['payment_deadline'] = $deadlines->initial($booking);
         }
 
         $booking->update($updateData);

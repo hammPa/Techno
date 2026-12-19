@@ -259,7 +259,7 @@
                                             </span>
                                             <span class="inline-flex items-center gap-1">
                                                 <span class="size-2 rounded-sm bg-ink/10" aria-hidden="true"></span>
-                                                Terisi
+                                                Terisi / lewat
                                             </span>
                                         </div>
                                     </div>
@@ -430,9 +430,13 @@
                         button.dataset.time = slot.time;
                         button.dataset.available = slot.available ? '1' : '0';
                         button.disabled = !slot.available;
+                        const isPast = slot.reason === 'past';
+
                         button.title = slot.available
                             ? `Pilih jam mulai ${slot.time} WIB (perkiraan selesai ${slot.end_time} WIB)`
-                            : `Sudah terisi (${slot.time}–${slot.end_time} WIB)`;
+                            : (isPast
+                                ? `Waktu sudah lewat (${slot.time} WIB)`
+                                : `Sudah terisi (${slot.time}–${slot.end_time} WIB)`);
 
                         const timeLabel = document.createElement('span');
                         timeLabel.className = 'font-medium';
@@ -440,7 +444,7 @@
 
                         const metaLabel = document.createElement('span');
                         metaLabel.className = slot.available ? 'mt-0.5 text-[10px] opacity-60' : 'mt-0.5 text-[10px]';
-                        metaLabel.textContent = slot.available ? `s/d ${slot.end_time}` : 'Terisi';
+                        metaLabel.textContent = slot.available ? `s/d ${slot.end_time}` : (isPast ? 'Lewat' : 'Terisi');
 
                         button.append(timeLabel, metaLabel);
 

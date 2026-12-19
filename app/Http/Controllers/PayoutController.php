@@ -18,22 +18,25 @@ class PayoutController extends Controller
             abort(403);
         }
 
+        $minPayout = (float) config('commission.min_payout', 50000);
+
         $validated = $request->validate([
-            'amount' => ['required', 'numeric', 'min:50000'],
+            'amount' => ['required', 'numeric', 'min:'.$minPayout],
             'bank_name' => ['required', 'string', 'max:50'],
             'account_number' => ['required', 'string', 'max:50'],
             'account_holder' => ['required', 'string', 'max:100'],
         ], [
-            'amount.min' => 'Batas minimal penarikan adalah Rp 50.000.',
+            'amount.min' => 'Batas minimal penarikan adalah Rp '.number_format($minPayout, 0, ',', '.').'.',
         ]);
 
-        $result = DB::transaction(function () use ($user, $validated) {
+        $result = DB::transaction(function () use ($user, $validated, $minPayout) {
             // Kunci baris user agar dua pengajuan bersamaan tidak bisa melebihi saldo.
             $lockedUser = User::whereKey($user->id)->lockForUpdate()->firstOrFail();
             $availableBalance = $lockedUser->available_balance;
 
-            if ($availableBalance < 50000) {
-                return 'Saldo aktif Anda belum mencukupi batas minimal penarikan (Rp 50.000).';
+            if ($availableBalance < $minPayout) {
+                return 'Saldo aktif Anda belum mencukupi batas minimal penarikan (Rp '
+                    .number_format($minPayout, 0, ',', '.').').';
             }
 
             if ((float) $validated['amount'] > $availableBalance) {
@@ -112,14 +115,17 @@ class PayoutController extends Controller
             'admin_notes' => ['required', 'string', 'max:255'],
         ]);
 
-        if ($payout->status !== 'pending') {
+        $updated = Payout::whereKey($payout->id)
+            ->where('status', 'pending')
+            ->update([
+                'status' => 'rejected',
+                'admin_notes' => $request->admin_notes,
+                'updated_at' => now(),
+            ]);
+
+        if (! $updated) {
             return back()->withErrors(['error' => 'Permintaan penarikan ini sudah diproses sebelumnya.']);
         }
-
-        $payout->update([
-            'status' => 'rejected',
-            'admin_notes' => $request->admin_notes,
-        ]);
 
         return back()->with('success', 'Permintaan penarikan dana berhasil ditolak. Saldo dikembalikan ke akun MUA.');
     }
