@@ -20,4 +20,16 @@ return [
 
     'remaining_deadline_hours' => (int) env('PAYMENT_REMAINING_DEADLINE_HOURS', 24),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Nominal pembayaran minimal
+    |--------------------------------------------------------------------------
+    |
+    | Dipakai untuk validasi unggahan bukti transfer dan harga minimal paket
+    | layanan (DP 50% harus memenuhi nominal ini).
+    |
+    */
+
+    'min_payment_amount' => (int) env('MIN_PAYMENT_AMOUNT', 10000),
+
 ];

@@ -9,6 +9,7 @@ use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PayoutController;
 use App\Http\Controllers\ScheduleController;
+use App\Http\Controllers\SensitiveFileController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PageController;
 use App\Models\User;
@@ -68,6 +69,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // detail bookingan bisa dilihat semua
     Route::get('/bookings/{booking}', [BookingController::class, 'show'])->name('bookings.show');
+
+    // Berkas sensitif (KTP, bukti transfer, bukti payout) — hanya lewat route terautentikasi.
+    Route::get('/files/payments/{payment}', [SensitiveFileController::class, 'paymentProof'])
+        ->name('files.payment-proof');
+    Route::get('/files/payouts/{payout}', [SensitiveFileController::class, 'payoutProof'])
+        ->name('files.payout-proof');
+    Route::get('/files/id-cards/{muaProfile}', [SensitiveFileController::class, 'idCard'])
+        ->name('files.id-card');
 
     // KHUSUS MUA
     Route::middleware('role:mua')->group(function () {

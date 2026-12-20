@@ -65,7 +65,7 @@
                                     </form>
                                 </div>
                             @elseif($po->status === 'completed' && $po->proof_image)
-                                <a href="{{ Storage::url($po->proof_image) }}" target="_blank" rel="noopener"
+                                <a href="{{ route('files.payout-proof', $po) }}" target="_blank" rel="noopener"
                                    class="rounded-sm text-ink/65 underline decoration-ink/25 underline-offset-4 hover:text-ink hover:decoration-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40">
                                     Lihat bukti transfer
                                 </a>

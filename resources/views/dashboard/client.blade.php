@@ -1,3 +1,6 @@
+@php
+    $initialTab = in_array(request('tab'), ['marketplace', 'bookings'], true) ? request('tab') : 'marketplace';
+@endphp
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -29,7 +32,7 @@
         </div>
 
         <nav class="mt-6 flex-1 space-y-1" aria-label="Navigasi utama">
-            <button type="button" onclick="switchTab('marketplace')" id="btn-tab-marketplace" aria-current="page"
+            <button type="button" onclick="switchTab('marketplace')" id="btn-tab-marketplace" @if($initialTab === 'marketplace') aria-current="page" @endif
                 class="tab-btn side-link">
                 <svg class="size-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
@@ -38,7 +41,7 @@
             </button>
 
             <button type="button" onclick="switchTab('bookings')" id="btn-tab-bookings"
-                class="tab-btn side-link group">
+                class="tab-btn side-link group" @if($initialTab === 'bookings') aria-current="page" @endif>
                 <svg class="size-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                 </svg>
@@ -94,18 +97,18 @@
         @endif
 
         <!-- Isi Tab -->
-        <div id="content-marketplace" class="tab-content">
+        <div id="content-marketplace" class="tab-content {{ $initialTab === 'bookings' ? 'hidden' : '' }}">
             @include('partials.client.marketplace')
         </div>
 
-        <div id="content-bookings" class="tab-content hidden">
+        <div id="content-bookings" class="tab-content {{ $initialTab === 'bookings' ? '' : 'hidden' }}">
             @include('partials.client.bookings')
         </div>
     </main>
 
     <!-- Navigasi Bawah (Mobile) -->
     <nav aria-label="Navigasi utama" class="fixed inset-x-0 bottom-0 z-50 flex items-stretch border-t border-ink/10 bg-paper/95 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur md:hidden">
-        <button type="button" onclick="switchTab('marketplace')" id="btn-mobile-marketplace" aria-current="page"
+        <button type="button" onclick="switchTab('marketplace')" id="btn-mobile-marketplace" @if($initialTab === 'marketplace') aria-current="page" @endif
             class="mobile-tab-btn mobile-tab">
             <svg class="size-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
@@ -114,7 +117,7 @@
         </button>
 
         <button type="button" onclick="switchTab('bookings')" id="btn-mobile-bookings"
-            class="mobile-tab-btn mobile-tab">
+            class="mobile-tab-btn mobile-tab" @if($initialTab === 'bookings') aria-current="page" @endif>
             <svg class="size-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
             </svg>
@@ -157,7 +160,12 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             const hash = window.location.hash.replace('#', '');
-            if (validTabs.includes(hash)) switchTab(hash);
+            const requested = new URLSearchParams(window.location.search).get('tab');
+            const tab = validTabs.includes(hash)
+                ? hash
+                : (validTabs.includes(requested) ? requested : @js($initialTab));
+
+            switchTab(tab);
         });
     </script>
 

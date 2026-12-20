@@ -102,7 +102,7 @@
                         </td>
                         <td class="px-4 py-3">
                             @if($py->proof_image)
-                                <a href="{{ Storage::url($py->proof_image) }}" target="_blank" rel="noopener"
+                                <a href="{{ route('files.payout-proof', $py) }}" target="_blank" rel="noopener"
                                    class="rounded-sm text-ink/65 underline decoration-ink/25 underline-offset-4 hover:text-ink hover:decoration-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40">
                                     Lihat struk
                                 </a>

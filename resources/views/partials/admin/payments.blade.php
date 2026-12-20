@@ -47,8 +47,8 @@
                         </td>
                         <td class="px-4 py-3.5">
                             @if($pm->proof_image)
-                                <a href="{{ Storage::url($pm->proof_image) }}" target="_blank" rel="noopener" class="inline-block rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40">
-                                    <img src="{{ Storage::url($pm->proof_image) }}" alt="Bukti transfer {{ $pm->user->name }}" loading="lazy" class="size-12 rounded-lg border border-ink/10 object-cover" onerror="this.classList.add('hidden')">
+                                <a href="{{ route('files.payment-proof', $pm) }}" target="_blank" rel="noopener" class="inline-block rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40">
+                                    <img src="{{ route('files.payment-proof', $pm) }}" alt="Bukti transfer {{ $pm->user->name }}" loading="lazy" class="size-12 rounded-lg border border-ink/10 object-cover" onerror="this.classList.add('hidden')">
                                     <span class="mt-1 block text-xs text-ink/60 underline decoration-ink/25 underline-offset-4">Lihat foto</span>
                                 </a>
                             @else

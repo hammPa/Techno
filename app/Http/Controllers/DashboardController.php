@@ -10,6 +10,7 @@ use App\Models\Booking;
 use App\Models\Payment;
 use App\Models\Setting;
 use App\Services\MuaAvailability;
+use App\Services\SensitiveFileStorage;
 use Carbon\Carbon;
 use DateTimeImmutable;
 use Illuminate\Http\Request;
@@ -21,6 +22,10 @@ use Illuminate\Validation\Rules\Password;
 
 class DashboardController extends Controller
 {
+    public function __construct(private SensitiveFileStorage $files)
+    {
+    }
+
     public function index(Request $request)
     {
         $user = auth()->user();
@@ -360,21 +365,27 @@ class DashboardController extends Controller
             'id_card' => ['required', 'image', 'mimes:jpeg,png,jpg,webp', 'max:3072'],
         ]);
 
-        $profile = auth()->user()->muaProfile;
+        $profile = MuaProfile::firstOrCreate(
+            ['user_id' => auth()->id()],
+            [
+                'studio_name' => auth()->user()->name.' Artistry',
+                'city' => 'Padang',
+            ]
+        );
 
-        // Hapus file lama jika sebelumnya sudah ada berkas di storage
-        if ($profile->id_card_url && Storage::exists($profile->id_card_url)) {
-            Storage::delete($profile->id_card_url);
-        }
-
-        // Mengikuti default disk (Supabase) seperti storePortfolio
-        $path = $request->file('id_card')->store('id_cards');
+        // Simpan dulu berkas baru, baru hapus berkas lama agar data tidak hilang jika upload gagal.
+        $path = $this->files->store($request->file('id_card'), 'id_cards');
+        $oldPath = $profile->id_card_url;
 
         $profile->update([
             'id_card_url' => $path,
             'verification_status' => 'pending',
             'rejection_reason' => null,
         ]);
+
+        if ($oldPath && $oldPath !== $path) {
+            $this->files->delete($oldPath);
+        }
 
         return back()->with('success', 'Foto identitas berhasil dikirim dan sedang menunggu verifikasi admin.');
     }

@@ -127,6 +127,7 @@ class BookingController extends Controller
                 'client_id' => auth()->id(),
                 'mua_id' => $mua->id,
                 'service_id' => $service->id,
+                'duration_minutes' => $service->duration_minutes,
                 'booking_date' => $validated['booking_date'],
                 'booking_time' => $validated['booking_time'],
                 'location_address' => $validated['location_address'],
@@ -146,7 +147,9 @@ class BookingController extends Controller
             ]);
         }
 
-        return redirect()->route('dashboard')->with('success', 'Reservasi rias berhasil diajukan! Menunggu konfirmasi MUA.');
+        return redirect()
+            ->route('dashboard', ['tab' => 'bookings'])
+            ->with('success', 'Reservasi rias berhasil diajukan! Pantau statusnya di tab Reservasi saya.');
     }
 
     /**

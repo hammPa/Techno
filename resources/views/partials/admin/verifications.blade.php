@@ -34,7 +34,7 @@
                         </dl>
 
                         @if($prof->id_card_url)
-                            <a href="{{ Storage::url($prof->id_card_url) }}" target="_blank" rel="noopener noreferrer"
+                            <a href="{{ route('files.id-card', $prof) }}" target="_blank" rel="noopener noreferrer"
                                class="inline-block rounded-sm text-sm text-ink/60 underline decoration-ink/25 underline-offset-4 hover:text-ink hover:decoration-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40">
                                 Buka foto KTP (tab baru)
                             </a>

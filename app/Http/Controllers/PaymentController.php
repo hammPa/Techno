@@ -5,12 +5,16 @@ namespace App\Http\Controllers;
 use App\Models\Booking;
 use App\Models\Payment;
 use App\Services\PaymentDeadline;
+use App\Services\SensitiveFileStorage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 
 class PaymentController extends Controller
 {
+    public function __construct(private SensitiveFileStorage $files)
+    {
+    }
+
     /**
      * Klien mengunggah bukti transfer
      */
@@ -36,7 +40,7 @@ class PaymentController extends Controller
 
         $validated = $request->validate([
             'type' => 'required|in:dp,full',
-            'amount' => 'required|numeric|min:10000',
+            'amount' => 'required|numeric|min:'.(float) config('payment.min_payment_amount', 10000),
             'bank_name' => 'required|string|max:50',
             'sender_name' => 'required|string|max:100',
             'proof_image' => 'required|image|mimes:jpeg,png,jpg|max:3072',
@@ -69,7 +73,7 @@ class PaymentController extends Controller
             ]);
         }
 
-        $path = $request->file('proof_image')->store('payment_proofs');
+        $path = $this->files->store($request->file('proof_image'), 'payment_proofs');
 
         $error = DB::transaction(function () use ($booking, $validated, $path, $expectedAmount) {
             $lockedBooking = Booking::whereKey($booking->id)->lockForUpdate()->first();
@@ -103,9 +107,7 @@ class PaymentController extends Controller
         });
 
         if ($error !== null) {
-            if (Storage::exists($path)) {
-                Storage::delete($path);
-            }
+            $this->files->delete($path);
 
             return back()->withInput()->withErrors(['payment' => $error]);
         }
@@ -259,8 +261,8 @@ class PaymentController extends Controller
         }
 
         // Hapus file fisik bukti transfer yang ditolak setelah perubahan database tersimpan.
-        if ($proofToDelete && Storage::exists($proofToDelete)) {
-            Storage::delete($proofToDelete);
+        if ($proofToDelete) {
+            $this->files->delete($proofToDelete);
         }
 
         if ($bookingInactive) {

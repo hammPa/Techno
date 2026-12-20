@@ -110,8 +110,10 @@ class ClearTransactionsCommandTest extends TestCase
     public function test_can_also_clear_catalog_and_files(): void
     {
         Storage::fake();
-        Storage::put('payment_proofs/bukti.jpg', 'dummy');
-        Storage::put('payout_proofs/struk.jpg', 'dummy');
+        Storage::fake(config('filesystems.sensitive_disk'));
+
+        Storage::disk(config('filesystems.sensitive_disk'))->put('payment_proofs/bukti.jpg', 'dummy');
+        Storage::disk(config('filesystems.sensitive_disk'))->put('payout_proofs/struk.jpg', 'dummy');
 
         [$client, $mua] = $this->seedData();
 
@@ -126,8 +128,8 @@ class ClearTransactionsCommandTest extends TestCase
         $this->assertDatabaseCount('portfolios', 0);
         $this->assertDatabaseHas('users', ['id' => $client->id]);
         $this->assertDatabaseHas('users', ['id' => $mua->id]);
-        Storage::assertMissing('payment_proofs/bukti.jpg');
-        Storage::assertMissing('payout_proofs/struk.jpg');
+        Storage::disk(config('filesystems.sensitive_disk'))->assertMissing('payment_proofs/bukti.jpg');
+        Storage::disk(config('filesystems.sensitive_disk'))->assertMissing('payout_proofs/struk.jpg');
     }
 
     public function test_cancelled_when_not_confirmed(): void

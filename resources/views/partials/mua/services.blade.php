@@ -39,7 +39,8 @@
 
             <div>
                 <label for="svc-price" class="field-label">Harga (Rp)</label>
-                <input id="svc-price" type="number" name="price" required placeholder="350000" min="0" step="5000" class="field">
+                <input id="svc-price" type="number" name="price" required placeholder="350000" min="{{ 2 * (int) config('payment.min_payment_amount', 10000) }}" step="5000" class="field">
+                <p class="mt-1 text-xs text-ink/45">Minimal Rp {{ number_format(2 * (int) config('payment.min_payment_amount', 10000), 0, ',', '.') }} agar DP 50% memenuhi batas pembayaran.</p>
             </div>
         </div>
 

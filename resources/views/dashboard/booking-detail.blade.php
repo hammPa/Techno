@@ -185,8 +185,8 @@
                                     @if($payment->status === 'rejected' && $payment->admin_notes)
                                         <p class="mt-1 text-xs italic text-berry">Alasan: “{{ $payment->admin_notes }}”</p>
                                     @endif
-                                    @if($payment->proof_image)
-                                        <a href="{{ Storage::url($payment->proof_image) }}" target="_blank" rel="noopener"
+                                    @if($payment->proof_image && auth()->user()->role !== 'mua')
+                                        <a href="{{ route('files.payment-proof', $payment) }}" target="_blank" rel="noopener"
                                            class="mt-1 inline-block text-xs text-ink/60 underline decoration-ink/25 underline-offset-4 hover:text-ink">Lihat bukti transfer</a>
                                     @endif
                                 </div>
@@ -291,16 +291,20 @@
                                 @endif
 
                             @elseif($muaPanel === 'confirmed')
-                                {{-- Validasi kode 4 digit dari klien --}}
-                                <form action="{{ route('bookings.complete', $booking->id) }}" method="POST" class="space-y-3">
-                                    @csrf
-                                    <div>
-                                        <label for="completion-code" class="field-label">Kode 4 digit dari klien</label>
-                                        <input id="completion-code" type="text" name="completion_code" maxlength="4" inputmode="numeric" placeholder="0000" required
-                                            class="field text-center font-mono text-lg font-semibold tracking-[0.4em] placeholder:font-sans placeholder:font-normal placeholder:tracking-normal">
-                                    </div>
-                                    <button type="submit" class="btn-ink w-full">Selesaikan job</button>
-                                </form>
+                                @if($booking->payment_status === 'fully_paid')
+                                    {{-- Validasi kode 4 digit dari klien --}}
+                                    <form action="{{ route('bookings.complete', $booking->id) }}" method="POST" class="space-y-3">
+                                        @csrf
+                                        <div>
+                                            <label for="completion-code" class="field-label">Kode 4 digit dari klien</label>
+                                            <input id="completion-code" type="text" name="completion_code" maxlength="4" inputmode="numeric" placeholder="0000" required
+                                                class="field text-center font-mono text-lg font-semibold tracking-[0.4em] placeholder:font-sans placeholder:font-normal placeholder:tracking-normal">
+                                        </div>
+                                        <button type="submit" class="btn-ink w-full">Selesaikan job</button>
+                                    </form>
+                                @else
+                                    <p class="text-sm text-ink/65">Menunggu klien melunasi sisa pembayaran. Kode penyelesaian baru bisa dipakai setelah tagihan lunas.</p>
+                                @endif
 
                             @elseif($muaPanel === 'completed')
                                 <p class="text-sm font-medium text-leaf">Job selesai dan terverifikasi.</p>

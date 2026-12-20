@@ -17,6 +17,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Sensitive Files Disk
+    |--------------------------------------------------------------------------
+    |
+    | Berkas sensitif (foto KTP, bukti transfer pembayaran, dan bukti payout)
+    | TIDAK boleh memakai disk publik. Gunakan disk privat seperti "local"
+    | atau "supabase_private" (bucket privat) di production.
+    |
+    */
+
+    'sensitive_disk' => env('SENSITIVE_FILESYSTEM_DISK', 'local'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Filesystem Disks
     |--------------------------------------------------------------------------
     |
@@ -70,6 +83,23 @@ return [
             'url' => env('SUPABASE_URL'),
             'use_path_style_endpoint' => true,
             'throw' => false,
+        ],
+
+        /*
+         * Bucket privat untuk berkas sensitif. Bucket ini tidak boleh diatur
+         * sebagai public di Supabase. Berkas diakses lewat route terautentikasi
+         * (SensitiveFileController), bukan lewat URL publik.
+         */
+        'supabase_private' => [
+            'driver' => 's3',
+            'key' => env('SUPABASE_ACCESS_KEY_ID'),
+            'secret' => env('SUPABASE_SECRET_ACCESS_KEY'),
+            'region' => env('SUPABASE_DEFAULT_REGION', 'ap-southeast-1'),
+            'bucket' => env('SUPABASE_PRIVATE_BUCKET', env('SUPABASE_BUCKET', 'glowmua').'-private'),
+            'endpoint' => env('SUPABASE_ENDPOINT'),
+            'use_path_style_endpoint' => true,
+            'visibility' => 'private',
+            'throw' => true,
         ],
 
     ],

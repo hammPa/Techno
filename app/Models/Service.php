@@ -23,4 +23,10 @@ class Service extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    // Riwayat booking yang memakai paket ini.
+    public function bookings()
+    {
+        return $this->hasMany(Booking::class);
+    }
 }

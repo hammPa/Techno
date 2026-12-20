@@ -92,16 +92,20 @@
             </div>
 
         @elseif($bk->status === 'confirmed')
-            {{-- Validasi kode 4 digit dari klien --}}
-            <form action="{{ route('bookings.complete', $bk->id) }}" method="POST" class="flex items-center gap-2">
-                @csrf
-                <label for="completion-code-{{ $bk->id }}" class="sr-only">Kode 4 digit dari klien</label>
-                <input id="completion-code-{{ $bk->id }}" type="text" name="completion_code" maxlength="4" inputmode="numeric" placeholder="Kode 4 digit" required
-                    class="w-32 rounded-lg border border-ink/15 bg-white px-3 py-2.5 text-center font-mono text-sm font-semibold tracking-widest text-ink transition-colors placeholder:font-sans placeholder:font-normal placeholder:tracking-normal placeholder:text-ink/30 focus:border-ink/45 focus:outline-none focus:ring-4 focus:ring-ink/[0.05]">
-                <button type="submit" class="btn-ink whitespace-nowrap">
-                    Selesaikan job
-                </button>
-            </form>
+            @if($bk->payment_status === 'fully_paid')
+                {{-- Validasi kode 4 digit dari klien --}}
+                <form action="{{ route('bookings.complete', $bk->id) }}" method="POST" class="flex items-center gap-2">
+                    @csrf
+                    <label for="completion-code-{{ $bk->id }}" class="sr-only">Kode 4 digit dari klien</label>
+                    <input id="completion-code-{{ $bk->id }}" type="text" name="completion_code" maxlength="4" inputmode="numeric" placeholder="Kode 4 digit" required
+                        class="w-32 rounded-lg border border-ink/15 bg-white px-3 py-2.5 text-center font-mono text-sm font-semibold tracking-widest text-ink transition-colors placeholder:font-sans placeholder:font-normal placeholder:tracking-normal placeholder:text-ink/30 focus:border-ink/45 focus:outline-none focus:ring-4 focus:ring-ink/[0.05]">
+                    <button type="submit" class="btn-ink whitespace-nowrap">
+                        Selesaikan job
+                    </button>
+                </form>
+            @else
+                <p class="text-sm text-ink/60">Menunggu klien melunasi sisa pembayaran sebelum job dapat diselesaikan.</p>
+            @endif
 
         @elseif($bk->status === 'completed')
             <span class="text-sm font-medium text-leaf">Job selesai dan terverifikasi</span>

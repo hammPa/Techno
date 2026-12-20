@@ -101,21 +101,26 @@ class ClearTransactions extends Command
 
     private function deleteProofFiles(): void
     {
-        try {
-            $filesDeleted = 0;
+        $sensitiveDisk = (string) config('filesystems.sensitive_disk', 'local');
+        $disks = array_values(array_unique([$sensitiveDisk, (string) config('filesystems.default')]));
 
-            foreach (['payment_proofs', 'payout_proofs'] as $directory) {
-                $files = Storage::allFiles($directory);
+        foreach ($disks as $disk) {
+            try {
+                $filesDeleted = 0;
 
-                if ($files !== []) {
-                    Storage::delete($files);
-                    $filesDeleted += count($files);
+                foreach (['payment_proofs', 'payout_proofs'] as $directory) {
+                    $files = Storage::disk($disk)->allFiles($directory);
+
+                    if ($files !== []) {
+                        Storage::disk($disk)->delete($files);
+                        $filesDeleted += count($files);
+                    }
                 }
-            }
 
-            $this->info("File bukti transfer dihapus: {$filesDeleted} file.");
-        } catch (\Throwable $e) {
-            $this->warn('Gagal menghapus sebagian/semua file bukti transfer: ' . $e->getMessage());
+                $this->info("File bukti transfer di disk {$disk} dihapus: {$filesDeleted} file.");
+            } catch (\Throwable $e) {
+                $this->warn("Gagal menghapus sebagian/semua file bukti transfer di disk {$disk}: " . $e->getMessage());
+            }
         }
     }
 }

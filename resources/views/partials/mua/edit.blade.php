@@ -80,7 +80,8 @@
 
                 <div>
                     <label for="price" class="field-label">Harga (Rp)</label>
-                    <input id="price" type="number" name="price" value="{{ old('price', (int) $service->price) }}" min="0" step="5000" required placeholder="350000" class="field">
+                    <input id="price" type="number" name="price" value="{{ old('price', (int) $service->price) }}" min="{{ 2 * (int) config('payment.min_payment_amount', 10000) }}" step="5000" required placeholder="350000" class="field">
+                    <p class="mt-1 text-xs text-ink/45">Minimal Rp {{ number_format(2 * (int) config('payment.min_payment_amount', 10000), 0, ',', '.') }} agar DP 50% memenuhi batas pembayaran.</p>
                 </div>
 
                 <div>

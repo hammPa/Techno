@@ -72,7 +72,9 @@ class MuaAvailability
             $start = Carbon::parse(
                 $dateString . ' ' . Carbon::parse($booking->booking_time)->format('H:i')
             );
-            $duration = max(1, (int) ($booking->service?->duration_minutes ?? 120));
+            // Gunakan snapshot durasi saat booking dibuat agar perubahan durasi
+            // paket tidak menggeser slot booking yang sudah ada.
+            $duration = max(1, (int) ($booking->duration_minutes ?? $booking->service?->duration_minutes ?? 120));
 
             $intervals[] = [
                 'start' => $start,

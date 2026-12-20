@@ -4,11 +4,16 @@ namespace App\Http\Controllers;
 
 use App\Models\Payout;
 use App\Models\User;
+use App\Services\SensitiveFileStorage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class PayoutController extends Controller
 {
+    public function __construct(private SensitiveFileStorage $files)
+    {
+    }
+
     // MUA mengajukan penarikan saldo
     public function store(Request $request)
     {
@@ -73,31 +78,26 @@ class PayoutController extends Controller
             'proof_image' => ['required', 'image', 'mimes:jpeg,png,jpg', 'max:3072'],
         ]);
 
-        $alreadyProcessed = DB::transaction(function () use ($payout) {
+        $path = $this->files->store($request->file('proof_image'), 'payout_proofs');
+
+        $updated = DB::transaction(function () use ($payout, $path) {
             $locked = Payout::whereKey($payout->id)->lockForUpdate()->firstOrFail();
 
             if ($locked->status !== 'pending') {
-                return true;
+                return false;
             }
 
-            return false;
-        });
-
-        if ($alreadyProcessed) {
-            return back()->withErrors(['error' => 'Permintaan penarikan ini sudah diproses sebelumnya.']);
-        }
-
-        $path = $request->file('proof_image')->store('payout_proofs');
-
-        $updated = Payout::whereKey($payout->id)
-            ->where('status', 'pending')
-            ->update([
+            $locked->update([
                 'status' => 'completed',
                 'proof_image' => $path,
-                'updated_at' => now(),
             ]);
 
+            return true;
+        });
+
         if (! $updated) {
+            $this->files->delete($path);
+
             return back()->withErrors(['error' => 'Permintaan penarikan ini sudah diproses sebelumnya.']);
         }
 
