@@ -2,14 +2,14 @@
     <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-ink/10 p-5 sm:p-6">
         <div>
             <h2 class="font-display text-xl font-normal tracking-tight sm:text-2xl">Mitra makeup artist</h2>
-            <p class="mt-1 text-sm leading-relaxed text-ink/60">Total mitra yang terdaftar dan membuka booking jasa.</p>
+            <p class="mt-1 text-sm leading-relaxed text-ink/70">Total mitra yang terdaftar dan membuka booking jasa.</p>
         </div>
-        <span class="shrink-0 rounded-full border border-ink/10 bg-paper px-3 py-1 text-xs font-medium text-ink/55">{{ $muaUsers->count() }} mitra</span>
+        <span class="shrink-0 rounded-full border border-ink/10 bg-paper px-3 py-1 text-xs font-medium text-ink/70">{{ $muaUsers->count() }} mitra</span>
     </div>
 
     <div class="overflow-x-auto">
         <table class="w-full text-left text-sm">
-            <thead class="border-b border-ink/10 bg-paper text-xs text-ink/55">
+            <thead class="border-b border-ink/10 bg-paper text-xs text-ink/70">
                 <tr>
                     <th scope="col" class="px-4 py-3 font-medium">Artisan / studio</th>
                     <th scope="col" class="px-4 py-3 font-medium">Kontak &amp; domisili</th>
@@ -24,9 +24,9 @@
                     <tr class="align-top transition-colors hover:bg-paper/50">
                         <td class="px-4 py-3.5">
                             <span class="block font-medium">{{ $mua->muaProfile->studio_name ?? $mua->name }}</span>
-                            <span class="mt-0.5 block text-xs text-ink/55">{{ $mua->email }}</span>
+                            <span class="mt-0.5 block text-xs text-ink/70">{{ $mua->email }}</span>
                             @if($mua->muaProfile && $mua->muaProfile->bio)
-                                <span class="mt-0.5 line-clamp-1 block max-w-xs text-xs text-ink/55">{{ $mua->muaProfile->bio }}</span>
+                                <span class="mt-0.5 line-clamp-1 block max-w-xs text-xs text-ink/70">{{ $mua->muaProfile->bio }}</span>
                             @endif
                         </td>
                         <td class="px-4 py-3.5">
@@ -34,9 +34,9 @@
                                 <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $mua->phone) }}" target="_blank" rel="noopener"
                                    class="rounded-sm underline decoration-ink/25 underline-offset-4 hover:decoration-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40">{{ $mua->phone }}</a>
                             @else
-                                <span class="text-ink/35">&ndash;</span>
+                                <span class="text-ink/65">&ndash;</span>
                             @endif
-                            <span class="mt-0.5 block text-xs text-ink/55">{{ $mua->muaProfile->city ?? 'Belum atur kota' }}</span>
+                            <span class="mt-0.5 block text-xs text-ink/70">{{ $mua->muaProfile->city ?? 'Belum atur kota' }}</span>
                         </td>
                         <td class="px-4 py-3.5">{{ $mua->services->count() }} paket</td>
                         <td class="px-4 py-3.5 font-medium">{{ $mua->mua_bookings_count }} order</td>
@@ -46,14 +46,14 @@
                                 <a href="https://instagram.com/{{ $ig }}" target="_blank" rel="noopener"
                                    class="rounded-sm underline decoration-ink/25 underline-offset-4 hover:decoration-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40">&#64;{{ $ig }}</a>
                             @else
-                                <span class="text-ink/35">&ndash;</span>
+                                <span class="text-ink/65">&ndash;</span>
                             @endif
                         </td>
-                        <td class="whitespace-nowrap px-4 py-3.5 text-ink/55">{{ $mua->created_at->format('d M Y') }}</td>
+                        <td class="whitespace-nowrap px-4 py-3.5 text-ink/70">{{ $mua->created_at->format('d M Y') }}</td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6" class="py-14 text-center text-ink/55">Belum ada mitra MUA yang mendaftar.</td>
+                        <td colspan="6" class="py-14 text-center text-ink/70">Belum ada mitra MUA yang mendaftar.</td>
                     </tr>
                 @endforelse
             </tbody>

@@ -1,7 +1,7 @@
 <section class="panel p-6 sm:p-7">
     <div class="mb-5">
         <h2 class="font-display text-2xl font-normal tracking-tight">Jadwal &amp; jam operasional</h2>
-        <p class="mt-1 text-sm leading-relaxed text-ink/60">Tentukan hari aktif dan jam kerja agar pesanan klien tidak bertabrakan atau masuk di luar jam buka.</p>
+        <p class="mt-1 text-sm leading-relaxed text-ink/70">Tentukan hari aktif dan jam kerja agar pesanan klien tidak bertabrakan atau masuk di luar jam buka.</p>
     </div>
 
     <form action="{{ route('mua.schedules.update') }}" method="POST" class="space-y-5">
@@ -37,22 +37,22 @@
                     <!-- Jam operasional -->
                     <div class="flex items-center gap-3 transition-opacity sm:justify-end" id="time-inputs-{{ $dayIndex }}">
                         <label class="flex items-center gap-2">
-                            <span class="text-xs text-ink/50">Buka</span>
+                            <span class="text-xs text-ink/65">Buka</span>
                             <input type="time"
                                    name="schedules[{{ $dayIndex }}][start_time]"
                                    value="{{ $startTime }}"
-                                   class="rounded-lg border border-ink/15 bg-white px-2.5 py-1.5 text-sm text-ink transition-colors focus:border-ink/45 focus:outline-none focus:ring-4 focus:ring-ink/[0.05]"
+                                   class="rounded-lg border border-ink/15 bg-white px-2.5 py-1.5 text-sm text-ink transition-colors focus:border-ink/55 focus:outline-none focus:ring-4 focus:ring-berry/10"
                                    required>
                         </label>
 
                         <span class="text-ink/30" aria-hidden="true">&ndash;</span>
 
                         <label class="flex items-center gap-2">
-                            <span class="text-xs text-ink/50">Tutup</span>
+                            <span class="text-xs text-ink/65">Tutup</span>
                             <input type="time"
                                    name="schedules[{{ $dayIndex }}][end_time]"
                                    value="{{ $endTime }}"
-                                   class="rounded-lg border border-ink/15 bg-white px-2.5 py-1.5 text-sm text-ink transition-colors focus:border-ink/45 focus:outline-none focus:ring-4 focus:ring-ink/[0.05]"
+                                   class="rounded-lg border border-ink/15 bg-white px-2.5 py-1.5 text-sm text-ink transition-colors focus:border-ink/55 focus:outline-none focus:ring-4 focus:ring-berry/10"
                                    required>
                         </label>
                     </div>

@@ -8,7 +8,7 @@
 @elseif($b->status === 'completed')
     <span class="rounded-md bg-ink px-2.5 py-1 text-xs font-medium text-paper">Selesai</span>
 @else
-    <span class="rounded-md border border-ink/15 px-2.5 py-1 text-xs font-medium text-ink/55">Dibatalkan</span>
+    <span class="rounded-md border border-ink/15 px-2.5 py-1 text-xs font-medium text-ink/70">Dibatalkan</span>
 @endif
 
 @php
@@ -20,5 +20,5 @@
     ];
 @endphp
 @if(isset($paymentLabels[$b->payment_status]))
-    <span class="rounded-md border border-ink/15 px-2.5 py-1 text-xs font-medium text-ink/60">{{ $paymentLabels[$b->payment_status] }}</span>
+    <span class="rounded-md border border-ink/15 px-2.5 py-1 text-xs font-medium text-ink/70">{{ $paymentLabels[$b->payment_status] }}</span>
 @endif

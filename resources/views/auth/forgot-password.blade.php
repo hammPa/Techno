@@ -15,7 +15,7 @@
 
         <div class="mt-8 mb-6">
             <h1 class="font-display text-3xl font-normal tracking-tight">Lupa password?</h1>
-            <p class="mt-2.5 text-sm leading-relaxed text-ink/60">
+            <p class="mt-2.5 text-sm leading-relaxed text-ink/70">
                 Masukkan alamat email yang terdaftar. Kami akan mengirimkan tautan untuk membuat kata sandi baru.
             </p>
         </div>
@@ -37,7 +37,7 @@
             <div>
                 <label for="email" class="mb-1.5 block text-sm font-medium text-ink/75">Alamat email</label>
                 <input id="email" type="email" name="email" value="{{ old('email') }}" required placeholder="nama@email.com"
-                    class="w-full rounded-lg border border-ink/15 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink/35 transition-colors focus:border-ink/40 focus:outline-none focus:ring-4 focus:ring-ink/[0.05]">
+                    class="w-full rounded-lg border border-ink/15 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink/65 transition-colors focus:border-ink/55 focus:outline-none focus:ring-4 focus:ring-berry/10">
             </div>
 
             <button type="submit"
@@ -46,7 +46,7 @@
             </button>
         </form>
 
-        <p class="mt-6 border-t border-ink/10 pt-6 text-center text-sm text-ink/55">
+        <p class="mt-6 border-t border-ink/10 pt-6 text-center text-sm text-ink/70">
             Ingat kata sandi Anda?
             <a href="{{ route('login') }}" class="ml-1 font-medium text-ink underline decoration-ink/30 underline-offset-4 transition-colors hover:text-berry hover:decoration-berry">Kembali masuk</a>
         </p>

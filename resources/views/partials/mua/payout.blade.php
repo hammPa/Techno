@@ -12,25 +12,25 @@
     <div class="mb-5 flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline">
         <div>
             <h2 class="font-display text-2xl font-normal tracking-tight">Saldo &amp; penarikan</h2>
-            <p class="mt-1 text-sm leading-relaxed text-ink/60">Tarik pendapatan jasa rias ke rekening bank pribadi Anda.</p>
+            <p class="mt-1 text-sm leading-relaxed text-ink/70">Tarik pendapatan jasa rias ke rekening bank pribadi Anda.</p>
         </div>
         <div class="sm:text-right">
-            <span class="block text-xs text-ink/50">Saldo dapat ditarik</span>
+            <span class="block text-xs text-ink/65">Saldo dapat ditarik</span>
             <span class="mt-1 block font-display text-2xl leading-none tracking-tight">Rp {{ number_format($user->available_balance, 0, ',', '.') }}</span>
         </div>
     </div>
 
     <div class="mb-5 grid grid-cols-1 gap-3 rounded-xl border border-ink/10 bg-paper/60 p-4 sm:grid-cols-3">
         <div>
-            <span class="block text-xs text-ink/50">Pendapatan kotor</span>
+            <span class="block text-xs text-ink/65">Pendapatan kotor</span>
             <span class="mt-0.5 block text-sm font-medium">Rp {{ number_format($user->gross_earnings, 0, ',', '.') }}</span>
         </div>
         <div>
-            <span class="block text-xs text-ink/50">Komisi platform ({{ rtrim(rtrim(number_format(config('commission.default_rate', 5), 2, ',', '.'), '0'), ',') }}%)</span>
+            <span class="block text-xs text-ink/65">Komisi platform ({{ rtrim(rtrim(number_format(config('commission.default_rate', 5), 2, ',', '.'), '0'), ',') }}%)</span>
             <span class="mt-0.5 block text-sm font-medium">- Rp {{ number_format($user->platform_fees, 0, ',', '.') }}</span>
         </div>
         <div>
-            <span class="block text-xs text-ink/50">Pendapatan bersih</span>
+            <span class="block text-xs text-ink/65">Pendapatan bersih</span>
             <span class="mt-0.5 block text-sm font-medium">Rp {{ number_format(max(0, $user->gross_earnings - $user->platform_fees), 0, ',', '.') }}</span>
         </div>
     </div>
@@ -62,7 +62,7 @@
 
         <div class="flex flex-wrap items-center justify-end gap-4">
             @unless($canWithdraw)
-                <p class="text-xs text-ink/55">Saldo minimal Rp {{ number_format($minPayout, 0, ',', '.') }} untuk mengajukan penarikan.</p>
+                <p class="text-xs text-ink/70">Saldo minimal Rp {{ number_format($minPayout, 0, ',', '.') }} untuk mengajukan penarikan.</p>
             @endunless
             <button type="submit" @disabled(! $canWithdraw)
                 class="btn-ink disabled:cursor-not-allowed disabled:opacity-40">
@@ -75,7 +75,7 @@
     <h3 class="mb-3 font-display text-xl font-normal tracking-tight">Riwayat penarikan</h3>
     <div class="overflow-x-auto rounded-xl border border-ink/10">
         <table class="w-full text-left text-sm">
-            <thead class="border-b border-ink/10 bg-paper text-xs text-ink/55">
+            <thead class="border-b border-ink/10 bg-paper text-xs text-ink/70">
                 <tr>
                     <th scope="col" class="px-4 py-3 font-medium">Tanggal</th>
                     <th scope="col" class="px-4 py-3 font-medium">Nominal</th>
@@ -86,18 +86,18 @@
             </thead>
             <tbody class="divide-y divide-ink/10">
                 @forelse($myPayouts as $py)
-                    @php [$statusText, $statusClass] = $statusLabels[$py->status] ?? [$py->status, 'bg-ink/[0.06] text-ink/60']; @endphp
+                    @php [$statusText, $statusClass] = $statusLabels[$py->status] ?? [$py->status, 'bg-ink/[0.06] text-ink/70']; @endphp
                     <tr>
-                        <td class="whitespace-nowrap px-4 py-3 text-ink/55">{{ $py->created_at->format('d M Y H:i') }}</td>
+                        <td class="whitespace-nowrap px-4 py-3 text-ink/70">{{ $py->created_at->format('d M Y H:i') }}</td>
                         <td class="whitespace-nowrap px-4 py-3 font-medium">Rp {{ number_format($py->amount, 0, ',', '.') }}</td>
                         <td class="px-4 py-3">
                             <span class="block">{{ $py->bank_name }} &ndash; {{ $py->account_number }}</span>
-                            <span class="block text-xs text-ink/50">a/n {{ $py->account_holder }}</span>
+                            <span class="block text-xs text-ink/65">a/n {{ $py->account_holder }}</span>
                         </td>
                         <td class="px-4 py-3">
                             <span class="inline-block rounded-md px-2 py-1 text-xs font-medium {{ $statusClass }}">{{ $statusText }}</span>
                             @if($py->status === 'rejected' && $py->admin_notes)
-                                <span class="mt-1 block text-xs text-ink/55">{{ $py->admin_notes }}</span>
+                                <span class="mt-1 block text-xs text-ink/70">{{ $py->admin_notes }}</span>
                             @endif
                         </td>
                         <td class="px-4 py-3">
@@ -107,13 +107,13 @@
                                     Lihat struk
                                 </a>
                             @else
-                                <span class="text-ink/35">&ndash;</span>
+                                <span class="text-ink/65">&ndash;</span>
                             @endif
                         </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" class="py-12 text-center text-ink/55">Belum ada pengajuan penarikan dana.</td>
+                        <td colspan="5" class="py-12 text-center text-ink/70">Belum ada pengajuan penarikan dana.</td>
                     </tr>
                 @endforelse
             </tbody>

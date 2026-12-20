@@ -12,9 +12,9 @@
     <div class="mb-5 flex items-baseline justify-between gap-4">
         <div>
             <h2 class="font-display text-2xl font-normal tracking-tight">Paket rias</h2>
-            <p class="mt-1 text-sm leading-relaxed text-ink/60">Paket yang tampil dan bisa dipesan oleh calon klien.</p>
+            <p class="mt-1 text-sm leading-relaxed text-ink/70">Paket yang tampil dan bisa dipesan oleh calon klien.</p>
         </div>
-        <span class="shrink-0 text-sm text-ink/50">{{ $services->count() }} paket</span>
+        <span class="shrink-0 text-sm text-ink/65">{{ $services->count() }} paket</span>
     </div>
 
     <!-- Form tambah paket -->
@@ -40,7 +40,7 @@
             <div>
                 <label for="svc-price" class="field-label">Harga (Rp)</label>
                 <input id="svc-price" type="number" name="price" required placeholder="350000" min="{{ 2 * (int) config('payment.min_payment_amount', 10000) }}" step="5000" class="field">
-                <p class="mt-1 text-xs text-ink/45">Minimal Rp {{ number_format(2 * (int) config('payment.min_payment_amount', 10000), 0, ',', '.') }} agar DP 50% memenuhi batas pembayaran.</p>
+                <p class="mt-1 text-xs text-ink/65">Minimal Rp {{ number_format(2 * (int) config('payment.min_payment_amount', 10000), 0, ',', '.') }} agar DP 50% memenuhi batas pembayaran.</p>
             </div>
         </div>
 
@@ -70,12 +70,12 @@
                 <div class="min-w-0">
                     <div class="flex flex-wrap items-center gap-2">
                         <h3 class="text-sm font-medium">{{ $item->title }}</h3>
-                        <span class="rounded-md bg-ink/[0.06] px-2 py-0.5 text-xs text-ink/60">
+                        <span class="rounded-md bg-ink/[0.06] px-2 py-0.5 text-xs text-ink/70">
                             {{ $categoryLabels[$item->category] ?? $item->category }}
                         </span>
                     </div>
                     <p class="mt-1 text-sm leading-relaxed text-ink/65">{{ $item->description ?? 'Tidak ada keterangan tambahan.' }}</p>
-                    <p class="mt-1 text-xs text-ink/45">Durasi {{ $item->duration_minutes }} menit</p>
+                    <p class="mt-1 text-xs text-ink/65">Durasi {{ $item->duration_minutes }} menit</p>
                 </div>
 
                 <div class="flex shrink-0 items-center justify-between gap-4 sm:justify-end">
@@ -83,7 +83,7 @@
 
                     <div class="flex items-center gap-3 text-sm">
                         <a href="{{ route('services.edit', $item->id) }}"
-                           class="rounded-sm text-ink/60 underline decoration-ink/25 underline-offset-4 hover:text-ink hover:decoration-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40">
+                           class="rounded-sm text-ink/70 underline decoration-ink/25 underline-offset-4 hover:text-ink hover:decoration-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40">
                             Edit
                         </a>
 
@@ -100,7 +100,7 @@
             </article>
         @empty
             <div class="px-6 py-12 text-center">
-                <p class="text-sm text-ink/55">Belum ada paket rias. Buat paket pertama lewat form di atas.</p>
+                <p class="text-sm text-ink/70">Belum ada paket rias. Buat paket pertama lewat form di atas.</p>
             </div>
         @endforelse
     </div>

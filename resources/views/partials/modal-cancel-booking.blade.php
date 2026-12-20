@@ -5,10 +5,10 @@
         <div class="mb-5 flex items-start justify-between gap-4">
             <div>
                 <h3 id="cancelModalTitle" class="font-display text-2xl font-normal tracking-tight">Batalkan reservasi</h3>
-                <p class="mt-1 text-sm leading-relaxed text-ink/60">Alasan ini dicatat di riwayat reservasi.</p>
+                <p class="mt-1 text-sm leading-relaxed text-ink/70">Alasan ini dicatat di riwayat reservasi.</p>
             </div>
             <button type="button" onclick="closeCancelModal()" aria-label="Tutup"
-                class="shrink-0 rounded-lg p-1 text-ink/45 transition-colors hover:bg-ink/[0.05] hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40">
+                class="shrink-0 rounded-lg p-1 text-ink/65 transition-colors hover:bg-ink/[0.05] hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40">
                 <svg class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                 </svg>

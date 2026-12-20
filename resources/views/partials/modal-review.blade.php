@@ -5,10 +5,10 @@
         <div class="mb-5 flex items-start justify-between gap-4">
             <div class="min-w-0">
                 <h3 id="reviewModalTitle" class="font-display text-2xl font-normal tracking-tight">Beri ulasan</h3>
-                <p id="reviewSubtitle" class="mt-1 truncate text-sm text-ink/60"></p>
+                <p id="reviewSubtitle" class="mt-1 truncate text-sm text-ink/70"></p>
             </div>
             <button type="button" onclick="closeReviewModal()" aria-label="Tutup"
-                class="shrink-0 rounded-lg p-1 text-ink/45 transition-colors hover:bg-ink/[0.05] hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40">
+                class="shrink-0 rounded-lg p-1 text-ink/65 transition-colors hover:bg-ink/[0.05] hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40">
                 <svg class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                 </svg>
@@ -37,7 +37,7 @@
             <!-- Komentar -->
             <div>
                 <label for="comment" class="field-label">
-                    Ceritakan pengalaman Anda <span class="font-normal text-ink/45">(opsional)</span>
+                    Ceritakan pengalaman Anda <span class="font-normal text-ink/65">(opsional)</span>
                 </label>
                 <textarea name="comment" id="comment" rows="3"
                     placeholder="Hasil makeup tahan lama, MUA ramah dan tepat waktu"

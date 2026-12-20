@@ -44,7 +44,7 @@
     }
 
     .field {
-        @apply w-full rounded-lg border border-ink/15 bg-white px-3.5 py-2.5 text-sm text-ink transition-colors placeholder:text-ink/35 focus:border-ink/45 focus:outline-none focus:ring-4 focus:ring-ink/[0.05];
+        @apply w-full rounded-lg border border-ink/15 bg-white px-3.5 py-2.5 text-sm text-ink transition-colors placeholder:text-ink/55 focus:border-ink/55 focus:outline-none focus:ring-4 focus:ring-berry/10;
     }
 
     .field-label {
@@ -56,15 +56,15 @@
     }
 
     .btn-outline {
-        @apply inline-flex items-center justify-center gap-2 rounded-lg border border-ink/20 bg-white px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40;
+        @apply inline-flex items-center justify-center gap-2 rounded-lg border border-ink/20 bg-white px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-ink hover:bg-paper focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40 focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
     }
 
     .btn-quiet {
-        @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium text-ink/65 transition-colors hover:bg-ink/[0.05] hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40;
+        @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium text-ink/70 transition-colors hover:bg-ink/[0.05] hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40 focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
     }
 
     .side-link {
-        @apply flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-paper/65 transition-colors hover:bg-paper/10 hover:text-paper focus:outline-none focus-visible:ring-2 focus-visible:ring-paper/50;
+        @apply flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-paper/70 transition-colors hover:bg-paper/10 hover:text-paper focus:outline-none focus-visible:ring-2 focus-visible:ring-paper/50;
     }
 
     .side-link[aria-current="page"] {
@@ -72,7 +72,7 @@
     }
 
     .mobile-tab {
-        @apply flex flex-1 flex-col items-center gap-1 py-1.5 text-ink/50 transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40;
+        @apply flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-1 px-0.5 py-2 text-ink/65 transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40;
     }
 
     .mobile-tab[aria-current="page"] {

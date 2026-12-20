@@ -10,12 +10,12 @@
         <div class="mb-5 flex flex-col justify-between gap-3 border-b border-ink/10 pb-4 sm:flex-row sm:items-start">
             <div>
                 <h5 class="font-display text-xl font-normal tracking-tight">DP telah diverifikasi</h5>
-                <p class="mt-1 max-w-lg text-sm leading-relaxed text-ink/60">
+                <p class="mt-1 max-w-lg text-sm leading-relaxed text-ink/70">
                     Transfer sisa pelunasan agar kode penyelesaian terbit.
                 </p>
             </div>
             <div class="sm:text-right">
-                <span class="block text-xs text-ink/50">Sisa tagihan</span>
+                <span class="block text-xs text-ink/65">Sisa tagihan</span>
                 <span class="mt-1 block font-display text-2xl leading-none tracking-tight">Rp {{ number_format($remaining, 0, ',', '.') }}</span>
             </div>
         </div>
@@ -23,7 +23,7 @@
         @if($b->payment_deadline)
             <div class="mb-4 flex flex-col justify-between gap-2 rounded-xl border border-ink/10 bg-paper px-4 py-3 text-sm sm:flex-row sm:items-center">
                 <div>
-                    <span class="block text-xs text-ink/50">Batas waktu pelunasan</span>
+                    <span class="block text-xs text-ink/65">Batas waktu pelunasan</span>
                     <span class="mt-0.5 block text-sm font-medium">{{ $b->payment_deadline->translatedFormat('d M Y, H:i') }} WIB</span>
                 </div>
                 @if($b->isRemainingPaymentOverdue())
@@ -32,7 +32,7 @@
                     </p>
                 @else
                     <div class="sm:text-right">
-                        <span class="block text-xs text-ink/50">Sisa waktu</span>
+                        <span class="block text-xs text-ink/65">Sisa waktu</span>
                         <span class="mt-0.5 block text-sm font-medium">{{ $b->payment_deadline->diffForHumans() }}</span>
                     </div>
                 @endif

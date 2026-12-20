@@ -19,22 +19,22 @@
             </div>
 
             <a href="{{ route('bookings.show', $b->id) }}"
-                class="mt-2.5 inline-block rounded-sm text-xs font-medium text-ink/60 underline decoration-ink/25 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40">
+                class="mt-2.5 inline-block rounded-sm text-xs font-medium text-ink/70 underline decoration-ink/25 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40">
                 Lihat detail pesanan
             </a>
 
             <dl class="mt-4 grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-[auto_1fr]">
-                <dt class="text-ink/45">MUA</dt>
+                <dt class="text-ink/65">MUA</dt>
                 <dd class="font-medium">{{ $b->mua->muaProfile->studio_name ?? $b->mua->name }}</dd>
 
-                <dt class="text-ink/45">Tanggal booking</dt>
+                <dt class="text-ink/65">Tanggal booking</dt>
                 <dd>{{ \Carbon\Carbon::parse($b->booking_date)->format('d-m-Y') }}, pukul {{ date('H:i', strtotime($b->booking_time)) }} WIB</dd>
 
-                <dt class="text-ink/45">Alamat</dt>
+                <dt class="text-ink/65">Alamat</dt>
                 <dd>{{ $b->location_address }}</dd>
 
                 @if($b->notes)
-                    <dt class="text-ink/45">Catatan</dt>
+                    <dt class="text-ink/65">Catatan</dt>
                     <dd class="text-ink/75 italic">“{{ $b->notes }}”</dd>
                 @endif
             </dl>
@@ -48,7 +48,7 @@
 
         <div class="flex shrink-0 flex-row items-end justify-between gap-3 sm:flex-col">
             <div class="sm:text-right">
-                <span class="block text-xs text-ink/50">Total biaya</span>
+                <span class="block text-xs text-ink/65">Total biaya</span>
                 <span class="mt-1 block font-display text-[1.75rem] leading-none tracking-tight">Rp {{ number_format($b->total_price, 0, ',', '.') }}</span>
             </div>
 

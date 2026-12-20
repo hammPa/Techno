@@ -10,7 +10,7 @@
     <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-ink/10 p-5 sm:p-6">
         <div>
             <h2 class="font-display text-xl font-normal tracking-tight sm:text-2xl">Pengaturan platform</h2>
-            <p class="mt-1 text-sm leading-relaxed text-ink/60">Rekening resmi yang ditampilkan kepada klien saat melakukan transfer pembayaran.</p>
+            <p class="mt-1 text-sm leading-relaxed text-ink/70">Rekening resmi yang ditampilkan kepada klien saat melakukan transfer pembayaran.</p>
         </div>
     </div>
 
@@ -44,7 +44,7 @@
                 <button type="submit" class="btn-ink">Simpan pengaturan</button>
             </div>
         </div>
-        <p class="text-xs leading-relaxed text-ink/50">Kosongkan semua kolom pada baris yang tidak dipakai. Baris dengan data sebagian harus dilengkapi.</p>
+        <p class="text-xs leading-relaxed text-ink/65">Kosongkan semua kolom pada baris yang tidak dipakai. Baris dengan data sebagian harus dilengkapi.</p>
     </form>
 </section>
 

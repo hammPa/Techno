@@ -19,13 +19,13 @@
                     @for($i = 1; $i <= 5; $i++)
                         <span class="{{ $i <= $b->review->rating ? 'text-ink' : 'text-ink/20' }}">★</span>
                     @endfor
-                    <span class="ml-1.5 text-xs text-ink/60">{{ $b->review->rating }}.0 / 5.0</span>
+                    <span class="ml-1.5 text-xs text-ink/70">{{ $b->review->rating }}.0 / 5.0</span>
                 </div>
                 @if($b->review->comment)
                     <p class="mt-1.5 text-sm text-ink/75 italic">“{{ $b->review->comment }}”</p>
                 @endif
             </div>
-            <span class="text-xs text-ink/45">Diulas pada {{ $b->review->created_at->format('d-m-Y') }}</span>
+            <span class="text-xs text-ink/65">Diulas pada {{ $b->review->created_at->format('d-m-Y') }}</span>
         </div>
     @endif
 </div>

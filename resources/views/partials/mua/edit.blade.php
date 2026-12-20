@@ -38,7 +38,7 @@
 
         <div class="mb-8">
             <h1 class="font-display text-3xl font-normal leading-tight tracking-tight lg:text-[2.5rem]">Edit paket rias</h1>
-            <p class="mt-2 max-w-xl text-sm leading-relaxed text-ink/60">Sesuaikan tarif, durasi kerja, atau fasilitas layanan Anda.</p>
+            <p class="mt-2 max-w-xl text-sm leading-relaxed text-ink/70">Sesuaikan tarif, durasi kerja, atau fasilitas layanan Anda.</p>
         </div>
 
         @if($errors->any())
@@ -81,7 +81,7 @@
                 <div>
                     <label for="price" class="field-label">Harga (Rp)</label>
                     <input id="price" type="number" name="price" value="{{ old('price', (int) $service->price) }}" min="{{ 2 * (int) config('payment.min_payment_amount', 10000) }}" step="5000" required placeholder="350000" class="field">
-                    <p class="mt-1 text-xs text-ink/45">Minimal Rp {{ number_format(2 * (int) config('payment.min_payment_amount', 10000), 0, ',', '.') }} agar DP 50% memenuhi batas pembayaran.</p>
+                    <p class="mt-1 text-xs text-ink/65">Minimal Rp {{ number_format(2 * (int) config('payment.min_payment_amount', 10000), 0, ',', '.') }} agar DP 50% memenuhi batas pembayaran.</p>
                 </div>
 
                 <div>

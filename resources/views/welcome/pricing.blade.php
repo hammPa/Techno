@@ -1,15 +1,15 @@
 @php
     $commissionRate = (float) config('commission.default_rate', 5);
 @endphp
-<section id="pricing" class="scroll-mt-20 bg-paper py-20 sm:py-24">
+<section id="pricing" class="scroll-mt-24 border-y border-ink/10 bg-white py-20 sm:py-24">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
 
         {{-- Heading --}}
         <div class="mb-12 grid gap-5 sm:mb-14 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
-            <h2 class="max-w-2xl font-display text-3xl font-normal leading-[1.1] tracking-tight text-ink sm:text-4xl">
+            <h2 class="max-w-2xl text-balance font-display text-3xl font-normal leading-[1.1] tracking-tight text-ink sm:text-4xl">
                 Sederhana, transparan, tanpa biaya tersembunyi.
             </h2>
-            <p class="max-w-md text-[15px] leading-relaxed text-ink/60">
+            <p class="max-w-md text-[15px] leading-relaxed text-ink/70">
                 Gratis untuk klien. Untuk MUA, tanpa biaya pendaftaran dan hanya
                 komisi {{ $commissionRate }}% saat booking selesai.
             </p>
@@ -19,13 +19,13 @@
         <div class="mx-auto grid max-w-4xl gap-5 lg:grid-cols-2 lg:items-stretch">
 
             {{-- Client --}}
-            <div class="flex flex-col rounded-2xl border border-ink/10 bg-white p-7 sm:p-8">
+            <div class="flex flex-col rounded-2xl border border-ink/10 bg-paper p-7 sm:p-8">
 
                 <div class="mb-6">
                     <h3 class="font-display text-2xl font-normal tracking-tight text-ink">
-                        Client
+                        Klien
                     </h3>
-                    <p class="mt-2 text-sm leading-6 text-ink/55">
+                    <p class="mt-2 text-sm leading-6 text-ink/70">
                         Untuk kamu yang ingin menemukan dan memesan jasa makeup artist.
                     </p>
                 </div>
@@ -34,11 +34,11 @@
                     <div class="flex items-baseline gap-2">
                         <span class="font-display text-4xl font-normal tracking-tight text-ink">Gratis</span>
                     </div>
-                    <p class="mt-1.5 text-xs text-ink/50">Selamanya, tanpa langganan.</p>
+                    <p class="mt-1.5 text-xs text-ink/65">Selamanya, tanpa langganan.</p>
                 </div>
 
                 <div class="mb-8 flex flex-1 flex-col gap-3">
-                    <p class="text-xs font-medium text-ink/45">
+                    <p class="text-xs font-medium text-ink/65">
                         Yang kamu dapatkan
                     </p>
 
@@ -90,13 +90,13 @@
                     </p>
 
                     <div class="mt-5 rounded-xl border border-paper/10 bg-white/[0.05] p-4">
-                        <p class="text-xs text-paper/55">Komisi per booking selesai</p>
+                        <p class="text-xs text-paper/65">Komisi per booking selesai</p>
                         <p class="mt-1 font-display text-2xl font-normal text-paper">{{ $commissionRate }}%</p>
                     </div>
                 </div>
 
                 <div class="mb-8 flex flex-1 flex-col gap-3">
-                    <p class="text-xs font-medium text-paper/45">
+                    <p class="text-xs font-medium text-paper/65">
                         Fitur untuk MUA
                     </p>
 
@@ -131,28 +131,12 @@
             <h3 class="font-display text-lg font-medium tracking-tight text-ink">
                 Bagaimana sistem komisi bekerja?
             </h3>
-            <p class="max-w-2xl text-sm leading-7 text-ink/60">
+            <p class="max-w-2xl text-sm leading-7 text-ink/70">
                 Komisi hanya dikenakan pada booking yang telah berhasil diselesaikan.
                 Tidak ada biaya pendaftaran, biaya bulanan, ataupun potongan ketika
                 MUA belum mendapatkan pesanan. Komisi yang berlaku saat ini adalah {{ $commissionRate }}%
                 dari nilai booking selesai.
             </p>
-        </div>
-
-        {{-- Bottom CTA --}}
-        <div class="mt-14 flex flex-col items-start justify-between gap-5 border-t border-ink/10 pt-8 sm:flex-row sm:items-center">
-            <div>
-                <p class="font-display text-2xl font-normal tracking-tight text-ink">
-                    Bisnis makeup-mu layak berkembang.
-                </p>
-                <p class="mt-1 text-sm text-ink/55">
-                    Mulai perjalananmu bersama TemuMUA hari ini.
-                </p>
-            </div>
-            <a href="{{ route('register') }}"
-               class="inline-flex shrink-0 items-center rounded-lg bg-ink px-6 py-3 text-sm font-medium text-paper transition-colors hover:bg-berry focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper">
-                Bergabung Sekarang
-            </a>
         </div>
 
     </div>

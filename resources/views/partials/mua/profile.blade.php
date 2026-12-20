@@ -9,7 +9,7 @@
     <section class="panel p-6 sm:p-7">
         <div class="mb-5">
             <h2 class="font-display text-2xl font-normal tracking-tight">Profil studio</h2>
-            <p class="mt-1 text-sm leading-relaxed text-ink/60">Informasi ini tampil di halaman Anda untuk calon klien.</p>
+            <p class="mt-1 text-sm leading-relaxed text-ink/70">Informasi ini tampil di halaman Anda untuk calon klien.</p>
         </div>
 
         <form action="{{ route('mua.profile.update') }}" method="POST" class="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -58,7 +58,7 @@
         <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
                 <h2 class="font-display text-2xl font-normal tracking-tight">Akun</h2>
-                <p class="mt-1 text-sm leading-relaxed text-ink/60">Keluar dari akun TemuMUA Anda. Anda bisa masuk kembali kapan saja.</p>
+                <p class="mt-1 text-sm leading-relaxed text-ink/70">Keluar dari akun TemuMUA Anda. Anda bisa masuk kembali kapan saja.</p>
             </div>
             <form action="{{ route('logout') }}" method="POST" class="shrink-0">
                 @csrf

@@ -7,7 +7,7 @@
         'cancelled'        => ['Dibatalkan',          'bg-blush text-berry'],
     ];
     $paymentStatusLabels = [
-        'unpaid'               => ['Belum bayar',          'bg-ink/[0.06] text-ink/60'],
+        'unpaid'               => ['Belum bayar',          'bg-ink/[0.06] text-ink/70'],
         'waiting_verification' => ['Menunggu verifikasi',  'bg-wheat text-wheat-ink'],
         'dp_paid'              => ['DP lunas',             'bg-sage text-leaf'],
         'fully_paid'           => ['Lunas',                'bg-sage text-leaf'],
@@ -19,9 +19,9 @@
     <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-ink/10 p-5 sm:p-6">
         <div>
             <h2 class="font-display text-xl font-normal tracking-tight sm:text-2xl">Monitoring booking</h2>
-            <p class="mt-1 text-sm leading-relaxed text-ink/60">Pantau seluruh reservasi klien dan MUA. Mode baca-saja untuk membantu penanganan sengketa.</p>
+            <p class="mt-1 text-sm leading-relaxed text-ink/70">Pantau seluruh reservasi klien dan MUA. Mode baca-saja untuk membantu penanganan sengketa.</p>
         </div>
-        <span class="shrink-0 rounded-full border border-ink/10 bg-paper px-3 py-1 text-xs font-medium text-ink/55">{{ $bookings->total() }} reservasi</span>
+        <span class="shrink-0 rounded-full border border-ink/10 bg-paper px-3 py-1 text-xs font-medium text-ink/70">{{ $bookings->total() }} reservasi</span>
     </div>
 
     <form method="GET" action="{{ route('dashboard') }}" class="flex flex-wrap items-end gap-3 border-b border-ink/10 bg-paper/60 p-5 sm:px-6">
@@ -56,7 +56,7 @@
 
     <div class="overflow-x-auto">
         <table class="w-full text-left text-sm">
-            <thead class="border-b border-ink/10 bg-paper text-xs text-ink/55">
+            <thead class="border-b border-ink/10 bg-paper text-xs text-ink/70">
                 <tr>
                     <th scope="col" class="px-4 py-3 font-medium">Invoice &amp; tanggal</th>
                     <th scope="col" class="px-4 py-3 font-medium">Klien</th>
@@ -71,25 +71,25 @@
             <tbody class="divide-y divide-ink/10">
                 @forelse($bookings as $booking)
                     @php
-                        [$stText, $stClass] = $bookingStatusLabels[$booking->status] ?? [$booking->status, 'bg-ink/[0.06] text-ink/60'];
-                        [$payText, $payClass] = $paymentStatusLabels[$booking->payment_status] ?? [$booking->payment_status, 'bg-ink/[0.06] text-ink/60'];
+                        [$stText, $stClass] = $bookingStatusLabels[$booking->status] ?? [$booking->status, 'bg-ink/[0.06] text-ink/70'];
+                        [$payText, $payClass] = $paymentStatusLabels[$booking->payment_status] ?? [$booking->payment_status, 'bg-ink/[0.06] text-ink/70'];
                     @endphp
                     <tr class="align-top transition-colors hover:bg-paper/50">
                         <td class="whitespace-nowrap px-4 py-3.5">
-                            <span class="block font-mono text-xs text-ink/55">#GM-{{ str_pad($booking->id, 5, '0', STR_PAD_LEFT) }}</span>
-                            <span class="mt-0.5 block text-xs text-ink/55">{{ $booking->created_at->format('d M Y H:i') }}</span>
+                            <span class="block font-mono text-xs text-ink/70">#GM-{{ str_pad($booking->id, 5, '0', STR_PAD_LEFT) }}</span>
+                            <span class="mt-0.5 block text-xs text-ink/70">{{ $booking->created_at->format('d M Y H:i') }}</span>
                         </td>
                         <td class="px-4 py-3.5">
                             <span class="block font-medium">{{ $booking->client->name ?? '-' }}</span>
-                            <span class="mt-0.5 block text-xs text-ink/55">{{ $booking->client->email ?? '' }}</span>
+                            <span class="mt-0.5 block text-xs text-ink/70">{{ $booking->client->email ?? '' }}</span>
                         </td>
                         <td class="px-4 py-3.5">
                             <span class="block font-medium">{{ $booking->mua->muaProfile->studio_name ?? $booking->mua->name ?? '-' }}</span>
-                            <span class="mt-0.5 block text-xs text-ink/55">{{ $booking->service->title ?? '-' }}</span>
+                            <span class="mt-0.5 block text-xs text-ink/70">{{ $booking->service->title ?? '-' }}</span>
                         </td>
                         <td class="whitespace-nowrap px-4 py-3.5">
                             <span class="block">{{ $booking->booking_date->translatedFormat('d M Y') }}</span>
-                            <span class="mt-0.5 block text-xs text-ink/55">{{ substr((string) $booking->booking_time, 0, 5) }} WIB</span>
+                            <span class="mt-0.5 block text-xs text-ink/70">{{ substr((string) $booking->booking_time, 0, 5) }} WIB</span>
                         </td>
                         <td class="px-4 py-3.5">
                             <span class="inline-block whitespace-nowrap rounded-md px-2 py-1 text-xs font-medium {{ $stClass }}">{{ $stText }}</span>
@@ -104,7 +104,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="8" class="py-12 text-center text-ink/55">Tidak ada booking yang sesuai dengan filter.</td>
+                        <td colspan="8" class="py-12 text-center text-ink/70">Tidak ada booking yang sesuai dengan filter.</td>
                     </tr>
                 @endforelse
             </tbody>

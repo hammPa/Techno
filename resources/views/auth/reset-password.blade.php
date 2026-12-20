@@ -15,7 +15,7 @@
 
         <div class="mt-8 mb-6">
             <h1 class="font-display text-3xl font-normal tracking-tight">Atur ulang password</h1>
-            <p class="mt-2.5 text-sm text-ink/60">Silakan buat kata sandi baru untuk akun Anda.</p>
+            <p class="mt-2.5 text-sm text-ink/70">Silakan buat kata sandi baru untuk akun Anda.</p>
         </div>
 
         @if ($errors->any())
@@ -31,19 +31,19 @@
             <div>
                 <label for="email" class="mb-1.5 block text-sm font-medium text-ink/75">Email</label>
                 <input id="email" type="email" name="email" value="{{ old('email', $email) }}" required readonly
-                    class="w-full cursor-not-allowed rounded-lg border border-ink/10 bg-paper px-3.5 py-2.5 text-sm text-ink/55">
+                    class="w-full cursor-not-allowed rounded-lg border border-ink/10 bg-paper px-3.5 py-2.5 text-sm text-ink/70">
             </div>
 
             <div>
                 <label for="password" class="mb-1.5 block text-sm font-medium text-ink/75">Password baru</label>
                 <input id="password" type="password" name="password" required placeholder="Minimal 8 karakter"
-                    class="w-full rounded-lg border border-ink/15 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink/35 transition-colors focus:border-ink/40 focus:outline-none focus:ring-4 focus:ring-ink/[0.05]">
+                    class="w-full rounded-lg border border-ink/15 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink/65 transition-colors focus:border-ink/55 focus:outline-none focus:ring-4 focus:ring-berry/10">
             </div>
 
             <div>
                 <label for="password_confirmation" class="mb-1.5 block text-sm font-medium text-ink/75">Konfirmasi password baru</label>
                 <input id="password_confirmation" type="password" name="password_confirmation" required placeholder="Ulangi password baru"
-                    class="w-full rounded-lg border border-ink/15 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink/35 transition-colors focus:border-ink/40 focus:outline-none focus:ring-4 focus:ring-ink/[0.05]">
+                    class="w-full rounded-lg border border-ink/15 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink/65 transition-colors focus:border-ink/55 focus:outline-none focus:ring-4 focus:ring-berry/10">
             </div>
 
             <button type="submit"

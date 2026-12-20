@@ -20,15 +20,14 @@
     <header class="border-b border-ink/10 bg-paper">
         <div class="mx-auto flex h-16 max-w-4xl items-center justify-between px-4 sm:px-6">
             <a href="{{ route('home') }}" class="font-display text-2xl font-medium tracking-tight">TemuMUA</a>
-            <a href="{{ route('home') }}" class="text-sm text-ink/60 underline decoration-ink/25 underline-offset-4 hover:text-ink">Kembali ke beranda</a>
+            <a href="{{ route('home') }}" class="text-sm text-ink/70 underline decoration-ink/25 underline-offset-4 hover:text-ink">Kembali ke beranda</a>
         </div>
     </header>
 
     <main class="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:py-14">
-        <p class="text-xs font-medium uppercase tracking-wider text-ink/45">Legal</p>
-        <h1 class="mt-2 font-display text-4xl font-normal tracking-tight">Syarat &amp; Ketentuan</h1>
-        <p class="mt-3 text-sm text-ink/55">
-            Terakhir diperbarui: {{ config('legal.effective_date') }} · Versi {{ config('legal.version') }}
+        <h1 class="font-display text-4xl font-normal tracking-tight">Syarat &amp; Ketentuan</h1>
+        <p class="mt-3 text-sm text-ink/70">
+            Terakhir diperbarui {{ config('legal.effective_date') }}, Versi {{ config('legal.version') }}.
         </p>
 
         <div class="mt-8 space-y-8 rounded-2xl border border-ink/10 bg-white p-6 text-sm leading-relaxed text-ink/75 sm:p-8">

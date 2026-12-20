@@ -23,9 +23,15 @@
                 <p class="text-sm leading-relaxed text-paper/65 lg:text-[15px]">
                     Akses jadwal booking, portofolio, dan layanan makeup profesional dalam satu platform.
                 </p>
+                <div class="flex items-center gap-1.5 pt-1" aria-hidden="true">
+                    <span class="size-2.5 rounded-full bg-[#c77f9b]"></span>
+                    <span class="size-2.5 rounded-full bg-[#e0b45f]"></span>
+                    <span class="size-2.5 rounded-full bg-[#e59a83]"></span>
+                    <span class="size-2.5 rounded-full bg-[#87b79d]"></span>
+                </div>
             </div>
 
-            <p class="text-xs text-paper/45 lg:text-sm">&copy; 2026 TemuMUA</p>
+            <p class="text-xs text-paper/65 lg:text-sm">&copy; 2026 TemuMUA</p>
         </div>
 
         <!-- Sisi kanan (form) -->
@@ -37,7 +43,7 @@
 
                 <div class="mb-7 text-center md:text-left">
                     <h1 class="font-display text-3xl font-normal tracking-tight">Selamat datang</h1>
-                    <p class="mt-2 text-sm text-ink/60">Masuk untuk melihat agenda reservasi MUA.</p>
+                    <p class="mt-2 text-sm text-ink/70">Masuk untuk melihat agenda reservasi MUA.</p>
                 </div>
 
                 @if ($errors->any())
@@ -58,22 +64,22 @@
                     <!-- Email -->
                     <div>
                         <label for="email" class="mb-1.5 block text-sm font-medium text-ink/75">Email</label>
-                        <div class="flex items-center gap-3 rounded-lg border border-ink/15 bg-white px-3.5 transition-colors focus-within:border-ink/40 focus-within:ring-4 focus-within:ring-ink/[0.05]">
-                            <svg class="size-5 shrink-0 text-ink/35" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        <div class="flex items-center gap-3 rounded-lg border border-ink/15 bg-white px-3.5 transition-colors focus-within:border-ink/55 focus-within:ring-4 focus-within:ring-berry/10">
+                            <svg class="size-5 shrink-0 text-ink/65" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                             <input id="email" type="email" name="email" value="{{ old('email') }}" required autocomplete="email" placeholder="nama@email.com"
-                                class="min-w-0 flex-1 border-0 bg-transparent py-2.5 text-sm text-ink placeholder:text-ink/35 focus:outline-none focus:ring-0">
+                                class="min-w-0 flex-1 border-0 bg-transparent py-2.5 text-sm text-ink placeholder:text-ink/65 focus:outline-none focus:ring-0">
                         </div>
                     </div>
 
                     <!-- Password -->
                     <div>
                         <label for="password" class="mb-1.5 block text-sm font-medium text-ink/75">Password</label>
-                        <div class="flex items-center gap-3 rounded-lg border border-ink/15 bg-white px-3.5 transition-colors focus-within:border-ink/40 focus-within:ring-4 focus-within:ring-ink/[0.05]">
-                            <svg class="size-5 shrink-0 text-ink/35" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                        <div class="flex items-center gap-3 rounded-lg border border-ink/15 bg-white px-3.5 transition-colors focus-within:border-ink/55 focus-within:ring-4 focus-within:ring-berry/10">
+                            <svg class="size-5 shrink-0 text-ink/65" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
                             <input id="password" type="password" name="password" required autocomplete="current-password" placeholder="Password Anda"
-                                class="min-w-0 flex-1 border-0 bg-transparent py-2.5 text-sm text-ink placeholder:text-ink/35 focus:outline-none focus:ring-0">
+                                class="min-w-0 flex-1 border-0 bg-transparent py-2.5 text-sm text-ink placeholder:text-ink/65 focus:outline-none focus:ring-0">
                             <button type="button" id="togglePassword" aria-label="Tampilkan password"
-                                class="shrink-0 rounded-md p-1 text-ink/35 transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50">
+                                class="shrink-0 rounded-md p-1 text-ink/65 transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50">
                                 <svg class="size-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                             </button>
                         </div>
@@ -84,7 +90,7 @@
                             <input id="remember" name="remember" type="checkbox" class="size-4 rounded border-ink/30 accent-berry focus:ring-2 focus:ring-berry/40">
                             <span class="text-sm text-ink/65">Ingat perangkat ini</span>
                         </label>
-                        <a href="{{ route('password.request') }}" class="rounded-sm text-sm text-ink/55 underline decoration-ink/25 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50">Lupa password?</a>
+                        <a href="{{ route('password.request') }}" class="rounded-sm text-sm text-ink/70 underline decoration-ink/25 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50">Lupa password?</a>
                     </div>
 
                     <button type="submit"
@@ -93,7 +99,7 @@
                     </button>
                 </form>
 
-                <p class="mt-7 border-t border-ink/10 pt-6 text-center text-sm text-ink/55">
+                <p class="mt-7 border-t border-ink/10 pt-6 text-center text-sm text-ink/70">
                     Belum punya akun?
                     <a href="{{ route('register') }}" class="ml-1 rounded-sm font-medium text-ink underline decoration-ink/30 underline-offset-4 transition-colors hover:text-berry hover:decoration-berry focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50">Daftar sekarang</a>
                 </p>

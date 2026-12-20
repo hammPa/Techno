@@ -36,7 +36,7 @@
                 <span class="rounded-md bg-paper/10 px-2 py-0.5 text-xs font-medium text-paper/65">Admin</span>
             </div>
             <div class="flex items-center gap-4">
-                <span class="hidden text-sm text-paper/50 sm:inline">{{ $user->email }}</span>
+                <span class="hidden text-sm text-paper/65 sm:inline">{{ $user->email }}</span>
                 <form action="{{ route('logout') }}" method="POST">
                     @csrf
                     <button type="submit"
@@ -51,7 +51,7 @@
     <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
         <div class="mb-8">
             <h1 class="font-display text-3xl font-normal leading-tight tracking-tight lg:text-[2.5rem]">Dashboard administrator</h1>
-            <p class="mt-2 max-w-xl text-sm leading-relaxed text-ink/60">Kelola konfirmasi pembayaran, pantau mitra MUA, dan data pengguna terdaftar.</p>
+            <p class="mt-2 max-w-xl text-sm leading-relaxed text-ink/70">Kelola konfirmasi pembayaran, pantau mitra MUA, dan data pengguna terdaftar.</p>
         </div>
 
         @if(session('success'))
@@ -66,24 +66,22 @@
             </div>
         @endif
 
-        <!-- Kartu statistik (sekaligus pindah tab) -->
-        <div class="mb-8 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-ink/10 bg-ink/10 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
+        <!-- Ringkasan angka -->
+        <div class="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7">
             @foreach($tabs as $key => [$cardLabel, $cardValue])
-                <button type="button" onclick="switchTab('{{ $key }}')" id="card-{{ $key }}"
-                    class="tab-card p-5 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-berry/50
-                           {{ $key === $firstTab ? 'bg-ink text-paper' : 'bg-white text-ink hover:bg-paper' }}">
-                    <span class="block text-xs opacity-60">{{ $cardLabel }}</span>
-                    <span class="mt-1.5 block font-display text-2xl leading-none">{{ $cardValue }}</span>
-                </button>
+                <div class="rounded-2xl border border-ink/10 bg-white p-4 sm:p-5">
+                    <span class="block text-xs text-ink/65">{{ $cardLabel }}</span>
+                    <span class="mt-1.5 block font-display text-lg leading-tight tracking-tight text-ink sm:text-xl">{{ $cardValue }}</span>
+                </div>
             @endforeach
         </div>
 
-        <!-- Tab -->
+        <!-- Tab navigasi -->
         <div class="mb-6 flex items-center gap-6 overflow-x-auto border-b border-ink/10" role="tablist">
             @foreach($tabs as $key => [, , $tabLabel])
-                <button type="button" role="tab" onclick="switchTab('{{ $key }}')" id="btn-{{ $key }}" aria-selected="{{ $key === $firstTab ? 'true' : 'false' }}"
+                <button type="button" role="tab" onclick="switchTab('{{ $key }}')" id="btn-{{ $key }}" aria-selected="{{ $key === $firstTab ? 'true' : 'false' }}" aria-controls="content-{{ $key }}"
                     class="tab-btn -mb-px whitespace-nowrap border-b-2 px-0.5 pb-3 pt-1 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40
-                           {{ $key === $firstTab ? 'border-ink text-ink' : 'border-transparent text-ink/50 hover:text-ink' }}">
+                           {{ $key === $firstTab ? 'border-ink text-ink' : 'border-transparent text-ink/70 hover:text-ink' }}">
                     {{ $tabLabel }}
                 </button>
             @endforeach
@@ -103,7 +101,7 @@
         class="fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto bg-ink/50 p-4">
         <div class="w-full max-w-sm rounded-2xl border border-ink/10 bg-white p-6">
             <h3 id="reject-title" class="font-display text-2xl font-normal tracking-tight">Tolak verifikasi KTP</h3>
-            <p id="reject-mua-name" class="mb-5 mt-1 text-sm text-ink/60"></p>
+            <p id="reject-mua-name" class="mb-5 mt-1 text-sm text-ink/70"></p>
 
             <form id="form-reject-mua" method="POST" class="space-y-4">
                 @csrf
@@ -129,9 +127,7 @@
 
     <script>
         const BTN_ON   = ['border-ink', 'text-ink'];
-        const BTN_OFF  = ['border-transparent', 'text-ink/50', 'hover:text-ink'];
-        const CARD_ON  = ['bg-ink', 'text-paper'];
-        const CARD_OFF = ['bg-white', 'text-ink', 'hover:bg-paper'];
+        const BTN_OFF  = ['border-transparent', 'text-ink/70', 'hover:text-ink'];
 
         function switchTab(target) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
@@ -143,12 +139,6 @@
                 btn.classList.remove(...(on ? BTN_OFF : BTN_ON));
                 btn.classList.add(...(on ? BTN_ON : BTN_OFF));
                 btn.setAttribute('aria-selected', on ? 'true' : 'false');
-            });
-
-            document.querySelectorAll('.tab-card').forEach(card => {
-                const on = card.id === `card-${target}`;
-                card.classList.remove(...(on ? CARD_OFF : CARD_ON));
-                card.classList.add(...(on ? CARD_ON : CARD_OFF));
             });
         }
 

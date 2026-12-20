@@ -10,7 +10,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 @php
-    $inputClass = 'w-full min-w-0 rounded-lg border border-ink/15 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink/35 transition-colors focus:border-ink/40 focus:outline-none focus:ring-4 focus:ring-ink/[0.05]';
+    $inputClass = 'w-full min-w-0 rounded-lg border border-ink/15 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink/65 transition-colors focus:border-ink/55 focus:outline-none focus:ring-4 focus:ring-berry/10';
     $labelClass = 'mb-1.5 block text-sm font-medium text-ink/75';
     $roleClass  = 'flex cursor-pointer items-center justify-center rounded-lg border border-ink/15 bg-white px-3 py-2.5 text-sm font-medium text-ink/65 transition-colors hover:border-ink/35 hover:text-ink has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-paper has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-berry/50';
 @endphp
@@ -23,19 +23,25 @@
 
             <div class="space-y-5">
                 <h2 class="font-display text-3xl font-normal leading-[1.15] tracking-tight lg:text-[2.3rem]">
-                    Kelola booking riasanmu dengan mudah.
+                    Satu akun untuk mencari MUA atau menawarkan jasa rias.
                 </h2>
                 <ul class="space-y-3 text-sm text-paper/70 lg:text-[15px]">
-                    @foreach(['Jadwal teratur tanpa double-booking', 'Transparansi harga paket rias', 'Notifikasi langsung ke calon klien'] as $point)
+                    @foreach(['Profil MUA terverifikasi', 'Booking dan jadwal yang rapi', 'Pembayaran dipantau admin'] as $point)
                         <li class="flex items-start gap-2.5">
                             <svg class="mt-0.5 size-4 shrink-0 text-paper/60" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                             <span>{{ $point }}</span>
                         </li>
                     @endforeach
                 </ul>
+                <div class="flex items-center gap-1.5 pt-1" aria-hidden="true">
+                    <span class="size-2.5 rounded-full bg-[#c77f9b]"></span>
+                    <span class="size-2.5 rounded-full bg-[#e0b45f]"></span>
+                    <span class="size-2.5 rounded-full bg-[#e59a83]"></span>
+                    <span class="size-2.5 rounded-full bg-[#87b79d]"></span>
+                </div>
             </div>
 
-            <p class="text-xs text-paper/45 lg:text-sm">&copy; 2026 TemuMUA</p>
+            <p class="text-xs text-paper/65 lg:text-sm">&copy; 2026 TemuMUA</p>
         </div>
 
         <!-- Sisi kanan (form) -->
@@ -46,7 +52,7 @@
 
                 <div class="mb-6 text-center md:text-left">
                     <h1 class="font-display text-3xl font-normal tracking-tight">Buat akun</h1>
-                    <p class="mt-2 text-sm text-ink/60">Daftar gratis sebagai klien atau makeup artist.</p>
+                    <p class="mt-2 text-sm text-ink/70">Daftar gratis sebagai klien atau makeup artist.</p>
                 </div>
 
                 @if ($errors->any())
@@ -117,7 +123,7 @@
                     </button>
                 </form>
 
-                <p class="mt-6 border-t border-ink/10 pt-6 text-center text-sm text-ink/55">
+                <p class="mt-6 border-t border-ink/10 pt-6 text-center text-sm text-ink/70">
                     Sudah punya akun?
                     <a href="{{ route('login') }}" class="ml-1 rounded-sm font-medium text-ink underline decoration-ink/30 underline-offset-4 transition-colors hover:text-berry hover:decoration-berry focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50">Masuk</a>
                 </p>

@@ -13,7 +13,7 @@
     <div class="mx-auto max-w-6xl">
 
         <a href="{{ auth()->check() ? route('dashboard') : route('home') }}"
-            class="inline-flex items-center gap-2 rounded-sm text-sm text-ink/60 transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40">
+            class="inline-flex items-center gap-2 rounded-sm text-sm text-ink/70 transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40">
             <span aria-hidden="true">←</span>
             {{ auth()->check() ? 'Kembali ke marketplace' : 'Kembali ke beranda' }}
         </a>
@@ -37,13 +37,21 @@
                 </div>
                 <div class="min-w-0">
                     <h1 class="font-display text-3xl font-normal leading-tight tracking-tight sm:text-4xl">{{ $mua->muaProfile->studio_name ?? $mua->name }}</h1>
-                    <p class="mt-1 text-sm text-ink/60">{{ $mua->muaProfile->city ?? 'Padang' }} · Artisan: {{ $mua->name }}</p>
+                    <p class="mt-1 text-sm text-ink/70">{{ $mua->muaProfile->city ?? 'Padang' }} · Artisan: {{ $mua->name }}</p>
 
                     <!-- Rating ringkas -->
-                    <div class="mt-2 flex items-center gap-1.5 text-sm">
-                        <span aria-hidden="true">★</span>
-                        <span class="font-medium">{{ $averageRating > 0 ? $averageRating : 'Baru' }}</span>
-                        <span class="text-ink/50">({{ $totalReviews }} ulasan)</span>
+                    <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm">
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="text-berry" aria-hidden="true">★</span>
+                            <span class="font-medium">{{ $averageRating > 0 ? $averageRating : 'Baru' }}</span>
+                            <span class="text-ink/65">({{ $totalReviews }} ulasan)</span>
+                        </span>
+                        @if(optional($mua->muaProfile)->verification_status === 'verified')
+                            <span class="inline-flex items-center gap-1 rounded-full bg-sage px-2 py-0.5 text-xs font-medium text-leaf">
+                                <svg class="size-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                Terverifikasi
+                            </span>
+                        @endif
                     </div>
 
                     @if($mua->muaProfile && $mua->muaProfile->instagram_username)
@@ -104,10 +112,10 @@
                                 $sTime = $sch ? \Carbon\Carbon::parse($sch->start_time)->format('H:i') : '08:00';
                                 $eTime = $sch ? \Carbon\Carbon::parse($sch->end_time)->format('H:i') : '17:00';
                             @endphp
-                            <div class="rounded-lg border px-2 py-3 text-center {{ $isOpen ? 'border-ink/10 bg-paper' : 'border-transparent bg-ink/[0.05] text-ink/45' }}">
+                            <div class="rounded-lg border px-2 py-3 text-center {{ $isOpen ? 'border-ink/10 bg-paper' : 'border-transparent bg-ink/[0.05] text-ink/65' }}">
                                 <span class="block text-xs font-medium">{{ $dLabel }}</span>
                                 @if($isOpen)
-                                    <span class="mt-1 block whitespace-nowrap text-xs text-ink/60">{{ $sTime }}–{{ $eTime }}</span>
+                                    <span class="mt-1 block whitespace-nowrap text-xs text-ink/70">{{ $sTime }}–{{ $eTime }}</span>
                                 @else
                                     <span class="mt-1 block text-xs">Libur</span>
                                 @endif
@@ -129,14 +137,14 @@
                                     <img src="{{ $imgSrc }}" alt="{{ $porto->title }}" loading="lazy"
                                         class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                                         onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');">
-                                    <div class="hidden h-full w-full items-center justify-center font-display text-3xl text-ink/35" aria-hidden="true">
+                                    <div class="hidden h-full w-full items-center justify-center bg-gradient-to-br from-blush via-paper to-wheat/70 font-display text-3xl text-berry/70" aria-hidden="true">
                                         {{ strtoupper(substr($porto->title, 0, 1)) }}
                                     </div>
                                 </div>
-                                <figcaption class="mt-2 truncate text-xs text-ink/60">{{ $porto->title }}</figcaption>
+                                <figcaption class="mt-2 truncate text-xs text-ink/70">{{ $porto->title }}</figcaption>
                             </figure>
                         @empty
-                            <p class="col-span-full rounded-lg border border-dashed border-ink/20 py-10 text-center text-sm text-ink/55">
+                            <p class="col-span-full rounded-lg border border-dashed border-ink/20 py-10 text-center text-sm text-ink/70">
                                 MUA ini belum mengunggah foto portofolio.
                             </p>
                         @endforelse
@@ -152,10 +160,10 @@
                                 <div class="min-w-0">
                                     <div class="flex flex-wrap items-center gap-2">
                                         <h3 class="text-base font-medium">{{ $srv->title }}</h3>
-                                        <span class="rounded-md bg-ink/[0.06] px-2 py-0.5 text-xs font-medium text-ink/60">{{ $categoryLabels[$srv->category] ?? $srv->category }}</span>
+                                        <span class="rounded-md bg-ink/[0.06] px-2 py-0.5 text-xs font-medium text-ink/70">{{ $categoryLabels[$srv->category] ?? $srv->category }}</span>
                                     </div>
                                     <p class="mt-1.5 text-sm leading-relaxed text-ink/65">{{ $srv->description ?? 'Sudah termasuk hairdo/hijab do dan bulu mata.' }}</p>
-                                    <span class="mt-1.5 block text-xs text-ink/50">Durasi: {{ $srv->duration_minutes }} menit</span>
+                                    <span class="mt-1.5 block text-xs text-ink/65">Durasi: {{ $srv->duration_minutes }} menit</span>
                                 </div>
                                 <div class="shrink-0 sm:text-right">
                                     <span class="block font-display text-2xl leading-tight">Rp {{ number_format($srv->price, 0, ',', '.') }}</span>
@@ -166,7 +174,7 @@
                                 </div>
                             </article>
                         @empty
-                            <p class="py-10 text-center text-sm text-ink/60">Belum ada paket tarif yang terdaftar.</p>
+                            <p class="py-10 text-center text-sm text-ink/70">Belum ada paket tarif yang terdaftar.</p>
                         @endforelse
                     </div>
                 </section>
@@ -175,7 +183,7 @@
                 <section class="panel p-6 sm:p-7">
                     <div class="mb-2 flex items-baseline justify-between gap-4">
                         <h2 class="font-display text-2xl font-normal tracking-tight">Ulasan dari klien</h2>
-                        <span class="text-sm text-ink/50">{{ $totalReviews }} ulasan</span>
+                        <span class="text-sm text-ink/65">{{ $totalReviews }} ulasan</span>
                     </div>
 
                     @forelse ($mua->muaReviews as $rev)
@@ -186,16 +194,16 @@
                                     @for($i = 1; $i <= 5; $i++)
                                         <span class="{{ $i <= $rev->rating ? 'text-ink' : 'text-ink/20' }}">★</span>
                                     @endfor
-                                    <span class="ml-1 text-xs text-ink/60">{{ $rev->rating }}.0</span>
+                                    <span class="ml-1 text-xs text-ink/70">{{ $rev->rating }}.0</span>
                                 </div>
                             </div>
                             @if($rev->comment)
                                 <p class="mt-2 text-sm italic leading-relaxed text-ink/75">“{{ $rev->comment }}”</p>
                             @endif
-                            <span class="mt-2 block text-xs text-ink/45">{{ $rev->created_at->diffForHumans() }}</span>
+                            <span class="mt-2 block text-xs text-ink/65">{{ $rev->created_at->diffForHumans() }}</span>
                         </article>
                     @empty
-                        <p class="py-10 text-center text-sm text-ink/60">Belum ada ulasan untuk MUA ini.</p>
+                        <p class="py-10 text-center text-sm text-ink/70">Belum ada ulasan untuk MUA ini.</p>
                     @endforelse
                 </section>
             </div>
@@ -203,7 +211,7 @@
             <!-- Form reservasi (menempel di desktop) -->
             <aside id="reservasi" class="panel scroll-mt-6 p-6 sm:p-7 lg:sticky lg:top-6">
                 <h2 class="font-display text-2xl font-normal tracking-tight">Reservasi jadwal rias</h2>
-                <p class="mb-6 mt-1.5 text-sm leading-relaxed text-ink/60">Tentukan jadwal rias dan lokasi acara Anda.</p>
+                <p class="mb-6 mt-1.5 text-sm leading-relaxed text-ink/70">Tentukan jadwal rias dan lokasi acara Anda.</p>
 
                 @auth
                     @if(auth()->user()->role === 'client')
@@ -226,7 +234,7 @@
                                 <div>
                                     <label for="booking_date" class="field-label">Tanggal acara</label>
                                     <input type="date" name="booking_date" id="booking_date" min="{{ date('Y-m-d') }}" value="{{ $selectedDate }}" required class="field">
-                                    <span id="date-helper" class="mt-1.5 block text-xs {{ $initialAvailability && $initialAvailability['is_open'] ? 'font-medium text-leaf' : 'text-ink/55' }}">
+                                    <span id="date-helper" class="mt-1.5 block text-xs {{ $initialAvailability && $initialAvailability['is_open'] ? 'font-medium text-leaf' : 'text-ink/70' }}">
                                         @if($initialAvailability && $initialAvailability['is_open'])
                                             MUA buka pukul {{ $initialAvailability['open_time'] }}–{{ $initialAvailability['close_time'] }} WIB pada hari {{ $initialAvailability['day_label'] }}.
                                         @elseif($selectedDate !== '')
@@ -242,7 +250,7 @@
                                     <input type="hidden" name="booking_time" id="booking_time" value="{{ old('booking_time') }}">
 
                                     <div id="availability-panel" class="rounded-xl border border-ink/10 bg-paper p-3" aria-live="polite">
-                                        <p id="availability-status" class="text-xs leading-relaxed text-ink/55">
+                                        <p id="availability-status" class="text-xs leading-relaxed text-ink/70">
                                             @if($initialAvailability && $initialAvailability['message'])
                                                 {{ $initialAvailability['message'] }}
                                             @elseif($initialAvailability && $initialAvailability['is_open'])
@@ -252,7 +260,7 @@
                                             @endif
                                         </p>
                                         <div id="slot-grid" class="mt-3 grid grid-cols-3 gap-2" role="group" aria-label="Pilihan jam mulai"></div>
-                                        <div id="slot-legend" class="mt-3 items-center gap-3 text-[11px] text-ink/50" style="display: none;">
+                                        <div id="slot-legend" class="mt-3 items-center gap-3 text-[11px] text-ink/65" style="display: none;">
                                             <span class="inline-flex items-center gap-1">
                                                 <span class="size-2 rounded-sm bg-white ring-1 ring-ink/15" aria-hidden="true"></span>
                                                 Tersedia
@@ -264,7 +272,7 @@
                                         </div>
                                     </div>
 
-                                    <span id="time-helper" class="mt-1.5 block text-xs text-ink/55">Pilih tanggal lalu pilih salah satu jam mulai yang tersedia.</span>
+                                    <span id="time-helper" class="mt-1.5 block text-xs text-ink/70">Pilih tanggal lalu pilih salah satu jam mulai yang tersedia.</span>
                                 </div>
 
                                 <div>
@@ -282,7 +290,7 @@
                                 </button>
                             </form>
                         @else
-                            <p class="py-6 text-center text-sm text-ink/60">MUA ini belum membuka paket pemesanan.</p>
+                            <p class="py-6 text-center text-sm text-ink/70">MUA ini belum membuka paket pemesanan.</p>
                         @endif
                     @else
                         <div class="rounded-r-lg border-l-2 border-wheat-ink/50 bg-wheat/60 px-4 py-3 text-sm text-wheat-ink">
@@ -338,7 +346,7 @@
                 return 'flex flex-col items-center justify-center rounded-lg border border-ink/15 bg-white px-2 py-2 text-xs text-ink transition-colors hover:border-ink/40 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50';
             }
 
-            return 'flex flex-col items-center justify-center rounded-lg border border-transparent bg-ink/[0.05] px-2 py-2 text-xs text-ink/35 cursor-not-allowed';
+            return 'flex flex-col items-center justify-center rounded-lg border border-transparent bg-ink/[0.05] px-2 py-2 text-xs text-ink/65 cursor-not-allowed';
         }
 
         function updateSlotSelection() {
@@ -357,7 +365,7 @@
 
             if (!timeHelper) return;
 
-            timeHelper.className = 'mt-1.5 block text-xs text-ink/55';
+            timeHelper.className = 'mt-1.5 block text-xs text-ink/70';
 
             if (!currentAvailability) {
                 timeHelper.textContent = 'Pilih tanggal terlebih dahulu.';
@@ -407,7 +415,7 @@
             if (dateHelper) {
                 if (!data.is_open) {
                     dateHelper.textContent = `MUA libur pada hari ${data.day_label}. Silakan pilih tanggal lain.`;
-                    dateHelper.className = 'mt-1.5 block text-xs text-ink/60';
+                    dateHelper.className = 'mt-1.5 block text-xs text-ink/70';
                 } else {
                     dateHelper.textContent = `MUA buka pukul ${data.open_time}–${data.close_time} WIB pada hari ${data.day_label}.`;
                     dateHelper.className = 'mt-1.5 block text-xs font-medium text-leaf';
@@ -482,7 +490,7 @@
             if (timeInput) timeInput.value = '';
             if (dateHelper) {
                 dateHelper.textContent = 'Pilih tanggal untuk melihat jam yang tersedia.';
-                dateHelper.className = 'mt-1.5 block text-xs text-ink/55';
+                dateHelper.className = 'mt-1.5 block text-xs text-ink/70';
             }
 
             setStatus(message);
@@ -506,11 +514,11 @@
             if (timeInput) timeInput.value = '';
             if (dateHelper) {
                 dateHelper.textContent = 'Memeriksa ketersediaan jadwal...';
-                dateHelper.className = 'mt-1.5 block text-xs text-ink/55';
+                dateHelper.className = 'mt-1.5 block text-xs text-ink/70';
             }
             if (timeHelper) {
                 timeHelper.textContent = 'Memuat ketersediaan jam...';
-                timeHelper.className = 'mt-1.5 block text-xs text-ink/55';
+                timeHelper.className = 'mt-1.5 block text-xs text-ink/70';
             }
             setStatus('Memeriksa ketersediaan jadwal...');
             setSubmitState();

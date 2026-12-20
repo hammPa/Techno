@@ -34,7 +34,7 @@
                 <li><strong class="font-medium text-ink">{{ $account['bank'] ?? '-' }}:</strong> {{ $account['account'] ?? '-' }} (a/n {{ $account['holder'] ?? '-' }})</li>
             @endforeach
         </ul>
-        <p class="mt-2 text-xs leading-relaxed text-ink/50">Pilih bayar lunas (full) atau DP 50% untuk booking jadwal.</p>
+        <p class="mt-2 text-xs leading-relaxed text-ink/65">Pilih bayar lunas (full) atau DP 50% untuk booking jadwal.</p>
     </div>
 
     <form action="{{ route('payments.store', $b->id) }}" method="POST" enctype="multipart/form-data" class="space-y-4"
@@ -60,7 +60,7 @@
             <div>
                 <label for="pay-amount-{{ $b->id }}" class="field-label">Nominal ditransfer (Rp)</label>
                 <input id="pay-amount-{{ $b->id }}" type="number" name="amount" value="{{ (float) round($b->total_price, 2) }}" readonly class="field cursor-not-allowed bg-mist text-ink/75">
-                <p class="mt-1 text-xs text-ink/50">Nominal menyesuaikan jenis pembayaran dan tidak dapat diubah manual.</p>
+                <p class="mt-1 text-xs text-ink/65">Nominal menyesuaikan jenis pembayaran dan tidak dapat diubah manual.</p>
             </div>
         </div>
 

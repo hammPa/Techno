@@ -7,9 +7,9 @@
     <div class="mb-5 flex items-baseline justify-between gap-4">
         <div>
             <h2 class="font-display text-2xl font-normal tracking-tight">Foto portofolio</h2>
-            <p class="mt-1 text-sm leading-relaxed text-ink/60">Unggah hasil rias terbaik untuk menarik calon klien.</p>
+            <p class="mt-1 text-sm leading-relaxed text-ink/70">Unggah hasil rias terbaik untuk menarik calon klien.</p>
         </div>
-        <span class="shrink-0 text-sm text-ink/50">{{ $portfolios->count() }} foto</span>
+        <span class="shrink-0 text-sm text-ink/65">{{ $portfolios->count() }} foto</span>
     </div>
 
     <!-- Form upload -->
@@ -23,7 +23,7 @@
         <div>
             <label for="pf-image" class="field-label">File foto (maks. 3 MB)</label>
             <input id="pf-image" type="file" name="image" accept="image/*" required
-                class="block w-full cursor-pointer text-sm text-ink/60 file:mr-3 file:rounded-lg file:border-0 file:bg-ink file:px-3 file:py-2 file:text-sm file:font-medium file:text-paper hover:file:bg-berry">
+                class="block w-full cursor-pointer text-sm text-ink/70 file:mr-3 file:rounded-lg file:border-0 file:bg-ink file:px-3 file:py-2 file:text-sm file:font-medium file:text-paper hover:file:bg-berry">
         </div>
         <div class="sm:self-end">
             <button type="submit" class="btn-ink w-full">
@@ -43,7 +43,7 @@
                     <div class="aspect-[4/5] overflow-hidden rounded-xl bg-blush">
                         <img src="{{ $src }}" alt="{{ $p->title }}" loading="lazy" class="h-full w-full object-cover"
                             onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');">
-                        <div class="hidden h-full w-full items-center justify-center font-display text-2xl text-ink/35" aria-hidden="true">
+                        <div class="hidden h-full w-full items-center justify-center bg-gradient-to-br from-blush via-paper to-wheat/70 font-display text-2xl text-berry/70" aria-hidden="true">
                             {{ strtoupper(substr($p->title, 0, 1)) }}
                         </div>
                     </div>
@@ -66,7 +66,7 @@
         </div>
     @else
         <div class="rounded-xl border border-dashed border-ink/20 px-6 py-12 text-center">
-            <p class="text-sm text-ink/55">Belum ada foto portofolio. Unggah foto pertama lewat form di atas.</p>
+            <p class="text-sm text-ink/70">Belum ada foto portofolio. Unggah foto pertama lewat form di atas.</p>
         </div>
     @endif
 </section>

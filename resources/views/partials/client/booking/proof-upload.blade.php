@@ -4,7 +4,7 @@
     <div class="min-w-0 flex-1">
         <label for="proof-{{ $b->id }}" class="field-label">{{ $uploadLabel }}</label>
         <input id="proof-{{ $b->id }}" type="file" name="proof_image" accept="image/*" required
-            class="block w-full cursor-pointer text-sm text-ink/60 file:mr-3 file:rounded-lg file:border-0 file:bg-ink file:px-3.5 file:py-2 file:text-sm file:font-medium file:text-paper hover:file:bg-berry">
+            class="block w-full cursor-pointer text-sm text-ink/70 file:mr-3 file:rounded-lg file:border-0 file:bg-ink file:px-3.5 file:py-2 file:text-sm file:font-medium file:text-paper hover:file:bg-berry">
     </div>
     <button type="submit"
         class="btn-ink shrink-0 whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-50">

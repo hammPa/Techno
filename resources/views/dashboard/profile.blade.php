@@ -30,7 +30,7 @@
 
         <div class="mb-8">
             <h1 class="font-display text-3xl font-normal leading-tight tracking-tight lg:text-[2.5rem]">Edit profil</h1>
-            <p class="mt-2 max-w-xl text-sm leading-relaxed text-ink/60">Perbarui informasi akun dan kredensial Anda.</p>
+            <p class="mt-2 max-w-xl text-sm leading-relaxed text-ink/70">Perbarui informasi akun dan kredensial Anda.</p>
         </div>
 
         {{-- Flash message notifikasi sukses --}}
@@ -55,15 +55,15 @@
                 <div class="space-y-5 p-5 sm:p-6">
                     <dl class="space-y-3 text-sm">
                         <div class="flex items-baseline justify-between gap-3">
-                            <dt class="text-ink/50">Role</dt>
+                            <dt class="text-ink/65">Role</dt>
                             <dd class="font-medium">{{ ucfirst(auth()->user()->role) }}</dd>
                         </div>
                         <div class="flex items-baseline justify-between gap-3">
-                            <dt class="text-ink/50">Telepon</dt>
+                            <dt class="text-ink/65">Telepon</dt>
                             <dd class="text-right font-medium">{{ auth()->user()->phone ?: 'Belum diisi' }}</dd>
                         </div>
                         <div class="flex items-baseline justify-between gap-3">
-                            <dt class="text-ink/50">Verifikasi</dt>
+                            <dt class="text-ink/65">Verifikasi</dt>
                             <dd>
                                 @if (auth()->user()->email_verified_at)
                                     <span class="inline-block rounded-md bg-sage px-2 py-0.5 text-xs font-medium text-leaf">Terverifikasi</span>
@@ -74,10 +74,20 @@
                         </div>
                     </dl>
 
-                    <p class="border-t border-ink/10 pt-4 text-xs leading-relaxed text-ink/55">
+                    <p class="border-t border-ink/10 pt-4 text-xs leading-relaxed text-ink/70">
                         Pastikan alamat email dan nomor telepon aktif agar MUA atau admin TemuMUA mudah menghubungi Anda terkait reservasi.
                     </p>
                 </div>
+
+                <form action="{{ route('logout') }}" method="POST" class="border-t border-ink/10 px-5 py-4 sm:px-6">
+                    @csrf
+                    <button type="submit" class="inline-flex items-center gap-2 rounded-sm text-sm font-medium text-ink/70 transition-colors hover:text-berry focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50">
+                        <svg class="size-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                        </svg>
+                        Keluar dari akun
+                    </button>
+                </form>
             </aside>
 
             {{-- Form edit --}}
@@ -90,7 +100,7 @@
                     <section class="space-y-4">
                         <div class="border-b border-ink/10 pb-4">
                             <h2 class="font-display text-xl font-normal tracking-tight">Informasi akun</h2>
-                            <p class="mt-1 text-xs leading-relaxed text-ink/55">Nama dan kontak yang dipakai di seluruh layanan TemuMUA.</p>
+                            <p class="mt-1 text-xs leading-relaxed text-ink/70">Nama dan kontak yang dipakai di seluruh layanan TemuMUA.</p>
                         </div>
 
                         <!-- Nama -->
@@ -112,7 +122,7 @@
                                 @error('email')
                                     <p class="mt-1 text-xs text-berry">{{ $message }}</p>
                                 @else
-                                    <p class="mt-1.5 text-xs text-ink/50">Mengganti email akan mengatur ulang status verifikasi.</p>
+                                    <p class="mt-1.5 text-xs text-ink/65">Mengganti email akan mengatur ulang status verifikasi.</p>
                                 @enderror
                             </div>
 
@@ -145,10 +155,10 @@
                             <div>
                                 <div class="mb-1.5 flex items-center justify-between">
                                     <label for="role" class="block text-xs font-medium text-ink/65">Role</label>
-                                    <span class="rounded bg-ink/[0.06] px-2 py-0.5 text-xs text-ink/60">Hanya baca</span>
+                                    <span class="rounded bg-ink/[0.06] px-2 py-0.5 text-xs text-ink/70">Hanya baca</span>
                                 </div>
                                 <input type="text" id="role" value="{{ ucfirst(auth()->user()->role) }}" readonly tabindex="-1"
-                                    class="w-full cursor-not-allowed select-none rounded-lg border border-ink/10 bg-mist px-3.5 py-2.5 text-sm text-ink/55 focus:outline-none">
+                                    class="w-full cursor-not-allowed select-none rounded-lg border border-ink/10 bg-mist px-3.5 py-2.5 text-sm text-ink/70 focus:outline-none">
                             </div>
                         </div>
                     </section>
@@ -157,7 +167,7 @@
                     <section class="space-y-4 border-t border-ink/10 pt-6">
                         <div>
                             <h2 class="font-display text-xl font-normal tracking-tight">Keamanan akun</h2>
-                            <p class="mt-1 text-xs leading-relaxed text-ink/55">Kosongkan jika tidak ingin mengganti password saat ini. Password lama wajib diisi jika mengganti password.</p>
+                            <p class="mt-1 text-xs leading-relaxed text-ink/70">Kosongkan jika tidak ingin mengganti password saat ini. Password lama wajib diisi jika mengganti password.</p>
                         </div>
 
                         <div class="grid grid-cols-1 gap-4 md:grid-cols-2">

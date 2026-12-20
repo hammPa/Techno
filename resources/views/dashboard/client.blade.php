@@ -19,14 +19,14 @@
         <a href="{{ route('home') }}" class="self-start rounded-sm font-display text-2xl font-medium tracking-tight text-paper transition-opacity hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-paper/50">
             TemuMUA
         </a>
-        <p class="mt-1 text-xs text-paper/45">Ruang kerja klien</p>
+        <p class="mt-1 text-xs text-paper/65">Ruang kerja klien</p>
 
         <div class="mt-9 flex items-center gap-3 border-b border-paper/10 pb-6">
             <div class="flex size-10 shrink-0 items-center justify-center rounded-full border border-paper/15 bg-paper/10 text-sm font-medium uppercase">
                 {{ substr($user->name, 0, 2) }}
             </div>
             <div class="min-w-0 flex-1">
-                <span class="block text-xs text-paper/45">Masuk sebagai klien</span>
+                <span class="block text-xs text-paper/65">Masuk sebagai klien</span>
                 <span class="block truncate text-sm font-medium">{{ $user->name }}</span>
             </div>
         </div>
@@ -73,7 +73,7 @@
                 <h1 class="font-display text-3xl font-normal leading-tight tracking-tight lg:text-[2.5rem]">
                     Halo, {{ $user->name }}
                 </h1>
-                <p class="mt-2 max-w-xl text-sm leading-relaxed text-ink/60">
+                <p class="mt-2 max-w-xl text-sm leading-relaxed text-ink/70">
                     Pantau status reservasi, pembayaran, dan temukan makeup artist impianmu.
                 </p>
             </div>
@@ -124,15 +124,12 @@
             <span class="text-[11px]">Reservasi</span>
         </button>
 
-        <form action="{{ route('logout') }}" method="POST" class="flex flex-1">
-            @csrf
-            <button type="submit" class="mobile-tab">
-                <svg class="size-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
-                </svg>
-                <span class="text-[11px]">Keluar</span>
-            </button>
-        </form>
+        <a href="{{ route('profile.edit') }}" class="mobile-tab">
+            <svg class="size-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
+            </svg>
+            <span class="text-[11px]">Akun</span>
+        </a>
     </nav>
 
     <script>

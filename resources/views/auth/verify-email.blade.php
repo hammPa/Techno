@@ -15,7 +15,7 @@
 
         <div class="mt-8">
             <h1 class="font-display text-3xl font-normal tracking-tight">Verifikasi email Anda</h1>
-            <p class="mt-2.5 text-sm leading-relaxed text-ink/60">
+            <p class="mt-2.5 text-sm leading-relaxed text-ink/70">
                 Link verifikasi telah dikirim untuk akun <span class="font-medium text-ink">{{ auth()->user()->email }}</span>.<br>
                 @if(app()->environment('local'))
                     <span class="font-medium text-berry">(Mode Dev: Link ada di file storage/logs/laravel.log)</span>
@@ -39,7 +39,7 @@
 
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
-                <button type="submit" class="w-full rounded-lg py-2 text-sm font-medium text-ink/55 transition-colors hover:text-berry">
+                <button type="submit" class="w-full rounded-lg py-2 text-sm font-medium text-ink/70 transition-colors hover:text-berry">
                     Keluar / Ganti akun
                 </button>
             </form>

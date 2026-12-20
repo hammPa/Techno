@@ -5,7 +5,7 @@
     <div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
             <h2 class="font-display text-2xl font-normal leading-tight tracking-tight sm:text-[1.75rem]">Daftar reservasi masuk dan agenda</h2>
-            <p class="mt-1.5 text-sm leading-relaxed text-ink/60">
+            <p class="mt-1.5 text-sm leading-relaxed text-ink/70">
                 Konfirmasi jadwal dan verifikasi kode penyelesaian setelah merias.
                 <span class="font-medium text-ink">{{ $bookings->where('status', 'pending')->count() }} menunggu jawaban.</span>
             </p>
@@ -29,12 +29,12 @@
         @forelse($bookings as $bk)
             @include('partials.mua.single-reservation-card', ['bk' => $bk])
         @empty
-            <p class="rounded-xl border border-dashed border-ink/20 px-6 py-12 text-center text-sm text-ink/55">
+            <p class="rounded-xl border border-dashed border-ink/20 px-6 py-12 text-center text-sm text-ink/70">
                 Belum ada pesanan riasan yang masuk.
             </p>
         @endforelse
 
-        <p id="reservasi-filter-empty" class="hidden rounded-xl border border-dashed border-ink/20 px-6 py-12 text-center text-sm text-ink/55">
+        <p id="reservasi-filter-empty" class="hidden rounded-xl border border-dashed border-ink/20 px-6 py-12 text-center text-sm text-ink/70">
             Tidak ada reservasi dengan status ini.
         </p>
     </div>
