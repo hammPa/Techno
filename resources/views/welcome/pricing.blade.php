@@ -1,44 +1,44 @@
 @php
     $commissionRate = (float) config('commission.default_rate', 5);
 @endphp
-<section id="pricing" class="scroll-mt-24 border-y border-ink/10 bg-white py-20 sm:py-24">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+<section id="pricing" class="scroll-mt-28 border-y border-ink/15 bg-white py-20 sm:py-28">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8">
 
         {{-- Heading --}}
-        <div class="mb-12 grid gap-5 sm:mb-14 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
-            <h2 class="max-w-2xl text-balance font-display text-3xl font-normal leading-[1.1] tracking-tight text-ink sm:text-4xl">
+        <div class="mb-14 grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+            <h2 class="max-w-2xl text-balance font-display text-3xl font-normal leading-[1.02] tracking-[-0.025em] text-ink sm:text-5xl">
                 Sederhana, transparan, tanpa biaya tersembunyi.
             </h2>
-            <p class="max-w-md text-[15px] leading-relaxed text-ink/70">
+            <p class="max-w-md text-[15px] leading-7 text-ink/65">
                 Gratis untuk klien. Untuk MUA, tanpa biaya pendaftaran dan hanya
                 komisi {{ $commissionRate }}% saat booking selesai.
             </p>
         </div>
 
         {{-- Pricing Cards --}}
-        <div class="mx-auto grid max-w-4xl gap-5 lg:grid-cols-2 lg:items-stretch">
+        <div class="mx-auto grid max-w-5xl gap-6 lg:grid-cols-2 lg:items-stretch">
 
             {{-- Client --}}
-            <div class="flex flex-col rounded-2xl border border-ink/10 bg-paper p-7 sm:p-8">
+            <div class="flex flex-col border border-ink/15 bg-paper p-8 sm:p-10">
 
-                <div class="mb-6">
-                    <h3 class="font-display text-2xl font-normal tracking-tight text-ink">
+                <div class="mb-7">
+                    <h3 class="font-display text-3xl font-normal tracking-[-0.02em] text-ink">
                         Klien
                     </h3>
-                    <p class="mt-2 text-sm leading-6 text-ink/70">
+                    <p class="mt-3 text-sm leading-6 text-ink/65">
                         Untuk kamu yang ingin menemukan dan memesan jasa makeup artist.
                     </p>
                 </div>
 
-                <div class="mb-7 border-t border-ink/10 pt-6">
+                <div class="mb-8 border-t border-ink/15 pt-7">
                     <div class="flex items-baseline gap-2">
-                        <span class="font-display text-4xl font-normal tracking-tight text-ink">Gratis</span>
+                        <span class="font-display text-5xl font-normal leading-none tracking-[-0.03em] text-ink">Gratis</span>
                     </div>
-                    <p class="mt-1.5 text-xs text-ink/65">Selamanya, tanpa langganan.</p>
+                    <p class="mt-2 text-xs text-ink/50">Selamanya, tanpa langganan.</p>
                 </div>
 
-                <div class="mb-8 flex flex-1 flex-col gap-3">
-                    <p class="text-xs font-medium text-ink/65">
+                <div class="mb-10 flex flex-1 flex-col gap-3.5">
+                    <p class="text-xs font-medium tracking-wide text-ink/50">
                         Yang kamu dapatkan
                     </p>
 
@@ -50,8 +50,8 @@
                         'Pantau status booking',
                         'Berikan ulasan setelah layanan'
                     ] as $feature)
-                        <div class="flex items-start gap-2.5 text-sm text-ink/70">
-                            <svg class="mt-0.5 size-4 shrink-0 text-berry" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <div class="flex items-start gap-3 text-sm leading-6 text-ink/70">
+                            <svg class="mt-1 size-4 shrink-0 text-berry" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
                             </svg>
                             {{ $feature }}
@@ -60,43 +60,43 @@
                 </div>
 
                 <a href="{{ route('register') }}"
-                   class="block rounded-lg border border-ink/20 px-5 py-3 text-center text-sm font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50 focus-visible:ring-offset-2">
+                   class="block border border-ink/30 px-5 py-3.5 text-center text-sm font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50 focus-visible:ring-offset-2">
                     Mulai Sekarang
                 </a>
             </div>
 
 
             {{-- MUA --}}
-            <div class="flex flex-col rounded-2xl bg-ink p-7 text-paper sm:p-8">
+            <div class="flex flex-col bg-ink p-8 text-paper sm:p-10">
 
-                <div class="mb-6">
-                    <span class="mb-3 inline-block rounded-md bg-white/10 px-2 py-1 text-xs font-medium text-paper">
+                <div class="mb-7">
+                    <span class="mb-4 inline-block border border-paper/25 px-2.5 py-1 text-[11px] font-medium text-paper/80">
                         Untuk MUA
                     </span>
-                    <h3 class="font-display text-2xl font-normal tracking-tight text-paper">
+                    <h3 class="font-display text-3xl font-normal tracking-[-0.02em] text-paper">
                         MUA Mitra
                     </h3>
-                    <p class="mt-2 text-sm leading-6 text-paper/60">
+                    <p class="mt-3 text-sm leading-6 text-paper/60">
                         Mulai bangun bisnis makeup dan jangkau lebih banyak calon pelanggan.
                     </p>
                 </div>
 
-                <div class="mb-7 border-t border-paper/15 pt-6">
+                <div class="mb-8 border-t border-paper/15 pt-7">
                     <div class="flex items-baseline gap-2">
-                        <span class="font-display text-4xl font-normal tracking-tight text-paper">Gratis</span>
+                        <span class="font-display text-5xl font-normal leading-none tracking-[-0.03em] text-paper">Gratis</span>
                     </div>
-                    <p class="mt-1.5 text-xs text-paper/60">
+                    <p class="mt-2 text-xs text-paper/50">
                         Tanpa biaya pendaftaran maupun langganan bulanan.
                     </p>
 
-                    <div class="mt-5 rounded-xl border border-paper/10 bg-white/[0.05] p-4">
-                        <p class="text-xs text-paper/65">Komisi per booking selesai</p>
-                        <p class="mt-1 font-display text-2xl font-normal text-paper">{{ $commissionRate }}%</p>
+                    <div class="mt-6 border border-paper/15 p-5">
+                        <p class="text-xs text-paper/55">Komisi per booking selesai</p>
+                        <p class="mt-1.5 font-display text-4xl font-normal leading-none text-paper">{{ $commissionRate }}%</p>
                     </div>
                 </div>
 
-                <div class="mb-8 flex flex-1 flex-col gap-3">
-                    <p class="text-xs font-medium text-paper/65">
+                <div class="mb-10 flex flex-1 flex-col gap-3.5">
+                    <p class="text-xs font-medium tracking-wide text-paper/50">
                         Fitur untuk MUA
                     </p>
 
@@ -109,8 +109,8 @@
                         'Kelola status pesanan',
                         'Ajukan pencairan pendapatan'
                     ] as $feature)
-                        <div class="flex items-start gap-2.5 text-sm text-paper/75">
-                            <svg class="mt-0.5 size-4 shrink-0 text-paper/70" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <div class="flex items-start gap-3 text-sm leading-6 text-paper/75">
+                            <svg class="mt-1 size-4 shrink-0 text-paper/60" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
                             </svg>
                             {{ $feature }}
@@ -119,7 +119,7 @@
                 </div>
 
                 <a href="{{ route('register') }}"
-                   class="block rounded-lg bg-paper px-5 py-3 text-center text-sm font-medium text-ink transition-colors hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-paper focus-visible:ring-offset-2 focus-visible:ring-offset-ink">
+                   class="block bg-paper px-5 py-3.5 text-center text-sm font-medium text-ink transition-colors hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-paper focus-visible:ring-offset-2 focus-visible:ring-offset-ink">
                     Daftar sebagai MUA
                 </a>
             </div>
@@ -127,11 +127,11 @@
         </div>
 
         {{-- Additional Information --}}
-        <div class="mt-10 grid gap-4 border-t border-ink/10 pt-8 sm:grid-cols-[auto_1fr] sm:gap-6">
-            <h3 class="font-display text-lg font-medium tracking-tight text-ink">
+        <div class="mt-14 grid gap-5 border-t border-ink/15 pt-8 sm:grid-cols-[16rem_1fr] sm:gap-12">
+            <h3 class="font-display text-xl font-normal tracking-tight text-ink">
                 Bagaimana sistem komisi bekerja?
             </h3>
-            <p class="max-w-2xl text-sm leading-7 text-ink/70">
+            <p class="max-w-2xl text-sm leading-7 text-ink/65">
                 Komisi hanya dikenakan pada booking yang telah berhasil diselesaikan.
                 Tidak ada biaya pendaftaran, biaya bulanan, ataupun potongan ketika
                 MUA belum mendapatkan pesanan. Komisi yang berlaku saat ini adalah {{ $commissionRate }}%

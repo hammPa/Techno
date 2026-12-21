@@ -9,19 +9,26 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-paper px-4 py-6 font-sans text-ink antialiased sm:px-6 lg:px-10 lg:py-10">
-    <div class="mx-auto max-w-6xl">
+<body class="min-h-screen bg-paper font-sans text-ink antialiased">
 
-        <a href="{{ auth()->check() ? route('dashboard') : route('home') }}"
-            class="inline-flex items-center gap-2 rounded-sm text-sm text-ink/70 transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40">
-            <span aria-hidden="true">←</span>
-            {{ auth()->check() ? 'Kembali ke marketplace' : 'Kembali ke beranda' }}
-        </a>
+    {{-- Bilah atas editorial --}}
+    <header class="sticky top-0 z-30 border-b border-ink/15 bg-paper/90 backdrop-blur">
+        <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+            <a href="{{ route('home') }}" class="font-display text-2xl font-medium leading-none tracking-[-0.03em] text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50">TemuMUA</a>
+            <a href="{{ auth()->check() ? route('dashboard') : route('home') }}"
+                class="inline-flex items-center gap-2 text-[13px] font-medium text-ink/60 transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40">
+                <span aria-hidden="true">←</span>
+                {{ auth()->check() ? 'Kembali ke marketplace' : 'Kembali ke beranda' }}
+            </a>
+        </div>
+    </header>
+
+    <div class="mx-auto max-w-6xl px-5 py-8 sm:px-8 lg:py-12">
 
         @if($errors->any())
-            <div class="mt-5 rounded-r-lg border-l-2 border-berry bg-blush px-4 py-3 text-sm text-berry">
+            <div class="mb-6 border-l-2 border-berry bg-blush px-4 py-3.5 text-sm text-berry">
                 <span class="mb-1 block font-medium">Periksa data reservasi Anda:</span>
-                <ul class="list-disc space-y-0.5 pl-5 text-ink/80">
+                <ul class="list-disc space-y-0.5 pl-5 text-ink/75">
                     @foreach($errors->all() as $error)
                         <li>{{ $error }}</li>
                     @endforeach
@@ -30,69 +37,76 @@
         @endif
 
         <!-- Profil header -->
-        <header class="panel mt-5 flex flex-col justify-between gap-6 p-6 sm:flex-row sm:items-center sm:p-8">
-            <div class="flex min-w-0 items-center gap-5">
-                <div class="flex size-16 shrink-0 items-center justify-center rounded-full bg-ink text-xl font-medium uppercase text-paper sm:size-20 sm:text-2xl">
-                    {{ strtoupper(substr($mua->name, 0, 2)) }}
-                </div>
-                <div class="min-w-0">
-                    <h1 class="font-display text-3xl font-normal leading-tight tracking-tight sm:text-4xl">{{ $mua->muaProfile->studio_name ?? $mua->name }}</h1>
-                    <p class="mt-1 text-sm text-ink/70">{{ $mua->muaProfile->city ?? 'Padang' }} · Artisan: {{ $mua->name }}</p>
+        <header class="relative overflow-hidden border border-ink/15 bg-white">
+            <div class="grid lg:grid-cols-[1fr_auto]">
+                <div class="flex flex-col gap-6 p-6 sm:flex-row sm:items-start sm:p-9">
+                    <div class="flex size-20 shrink-0 items-center justify-center bg-ink font-display text-2xl uppercase text-paper sm:size-24 sm:text-3xl">
+                        {{ strtoupper(substr($mua->name, 0, 2)) }}
+                    </div>
+                    <div class="min-w-0">
+                        <span class="block text-[10px] font-medium uppercase tracking-[0.22em] text-berry">Profil makeup artist</span>
+                        <h1 class="mt-2 font-display text-[2.5rem] font-normal leading-[0.98] tracking-[-0.03em] sm:text-5xl">{{ $mua->muaProfile->studio_name ?? $mua->name }}</h1>
+                        <p class="mt-3 text-sm text-ink/55">{{ $mua->muaProfile->city ?? 'Padang' }} &middot; Artisan: {{ $mua->name }}</p>
 
-                    <!-- Rating ringkas -->
-                    <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm">
-                        <span class="inline-flex items-center gap-1.5">
-                            <span class="text-berry" aria-hidden="true">★</span>
-                            <span class="font-medium">{{ $averageRating > 0 ? $averageRating : 'Baru' }}</span>
-                            <span class="text-ink/65">({{ $totalReviews }} ulasan)</span>
-                        </span>
-                        @if(optional($mua->muaProfile)->verification_status === 'verified')
-                            <span class="inline-flex items-center gap-1 rounded-full bg-sage px-2 py-0.5 text-xs font-medium text-leaf">
-                                <svg class="size-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                                Terverifikasi
+                        <!-- Rating ringkas -->
+                        <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+                            <span class="inline-flex items-center gap-1.5">
+                                <span class="text-berry" aria-hidden="true">★</span>
+                                <span class="font-medium">{{ $averageRating > 0 ? $averageRating : 'Baru' }}</span>
+                                <span class="text-ink/50">({{ $totalReviews }} ulasan)</span>
                             </span>
+                            @if(optional($mua->muaProfile)->verification_status === 'verified')
+                                <span class="inline-flex items-center gap-1 bg-sage px-2.5 py-1 text-[11px] font-medium text-leaf">
+                                    <svg class="size-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                    Terverifikasi
+                                </span>
+                            @endif
+                        </div>
+
+                        @if($mua->muaProfile && $mua->muaProfile->instagram_username)
+                            <a href="https://instagram.com/{{ ltrim($mua->muaProfile->instagram_username, '@') }}" target="_blank" rel="noopener"
+                                class="mt-3 inline-block text-sm text-ink/60 underline decoration-ink/25 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40">
+                                Instagram @<span>{{ ltrim($mua->muaProfile->instagram_username, '@') }}</span>
+                            </a>
                         @endif
                     </div>
+                </div>
 
-                    @if($mua->muaProfile && $mua->muaProfile->instagram_username)
-                        <a href="https://instagram.com/{{ ltrim($mua->muaProfile->instagram_username, '@') }}" target="_blank" rel="noopener"
-                            class="mt-1.5 inline-block rounded-sm text-sm underline decoration-ink/30 underline-offset-4 hover:decoration-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40">
-                            Instagram @<span>{{ ltrim($mua->muaProfile->instagram_username, '@') }}</span>
-                        </a>
-                    @endif
+                @php
+                    $cleanPhone = preg_replace('/[^0-9]/', '', (string) $mua->phone);
+                    if (str_starts_with($cleanPhone, '0')) {
+                        $cleanPhone = '62' . substr($cleanPhone, 1);
+                    }
+                    $waText = urlencode("Halo {$mua->name}, saya melihat profil studio Anda di TemuMUA dan ingin bertanya jadwal/booking rias.");
+                    $categoryLabels = [
+                        'graduation' => 'Wisuda',
+                        'wedding'    => 'Wedding',
+                        'engagement' => 'Lamaran',
+                        'photoshoot' => 'Photoshoot',
+                        'other'      => 'Lainnya',
+                    ];
+                @endphp
+                <div class="flex items-end border-t border-ink/15 p-6 sm:p-9 lg:border-l lg:border-t-0">
+                    <a href="https://wa.me/{{ $cleanPhone }}?text={{ $waText }}" target="_blank" rel="noopener"
+                        class="inline-flex w-full shrink-0 items-center justify-center gap-2 bg-ink px-6 py-3.5 text-sm font-medium text-paper transition-colors hover:bg-berry focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto">
+                        Hubungi via WhatsApp
+                    </a>
                 </div>
             </div>
-
-            <!-- Tombol WhatsApp langsung -->
-            @php
-                $cleanPhone = preg_replace('/[^0-9]/', '', (string) $mua->phone);
-                if (str_starts_with($cleanPhone, '0')) {
-                    $cleanPhone = '62' . substr($cleanPhone, 1);
-                }
-                $waText = urlencode("Halo {$mua->name}, saya melihat profil studio Anda di TemuMUA dan ingin bertanya jadwal/booking rias.");
-                $categoryLabels = [
-                    'graduation' => 'Wisuda',
-                    'wedding'    => 'Wedding',
-                    'engagement' => 'Lamaran',
-                    'photoshoot' => 'Photoshoot',
-                    'other'      => 'Lainnya',
-                ];
-            @endphp
-            <a href="https://wa.me/{{ $cleanPhone }}?text={{ $waText }}" target="_blank" rel="noopener"
-                class="btn-ink shrink-0 px-5 py-3">
-                Hubungi via WhatsApp
-            </a>
         </header>
 
-        <div class="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-[1fr_24rem]">
+        <div class="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-[1fr_24rem]">
 
             <!-- Kolom utama -->
-            <div class="min-w-0 space-y-6">
+            <div class="min-w-0 space-y-8">
 
                 <!-- Jam operasional -->
-                <section class="panel p-6 sm:p-7">
-                    <h2 class="mb-5 font-display text-2xl font-normal tracking-tight">Jam operasional studio</h2>
-                    <div class="grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-7">
+                <section class="border border-ink/15 bg-white p-6 sm:p-8">
+                    <div class="mb-6 flex items-baseline gap-3 border-b border-ink/15 pb-4">
+                        <span class="font-display text-sm text-berry" aria-hidden="true">01</span>
+                        <h2 class="font-display text-2xl font-normal tracking-[-0.02em]">Jam operasional studio</h2>
+                    </div>
+                    <div class="grid grid-cols-2 gap-px border border-ink/10 bg-ink/10 sm:grid-cols-4 xl:grid-cols-7">
                         @php
                             $daysList = [
                                 1 => 'Senin',
@@ -112,12 +126,12 @@
                                 $sTime = $sch ? \Carbon\Carbon::parse($sch->start_time)->format('H:i') : '08:00';
                                 $eTime = $sch ? \Carbon\Carbon::parse($sch->end_time)->format('H:i') : '17:00';
                             @endphp
-                            <div class="rounded-lg border px-2 py-3 text-center {{ $isOpen ? 'border-ink/10 bg-paper' : 'border-transparent bg-ink/[0.05] text-ink/65' }}">
-                                <span class="block text-xs font-medium">{{ $dLabel }}</span>
+                            <div class="px-2 py-4 text-center {{ $isOpen ? 'bg-white' : 'bg-paper text-ink/45' }}">
+                                <span class="block text-[11px] font-medium uppercase tracking-[0.1em]">{{ $dLabel }}</span>
                                 @if($isOpen)
-                                    <span class="mt-1 block whitespace-nowrap text-xs text-ink/70">{{ $sTime }}–{{ $eTime }}</span>
+                                    <span class="mt-1.5 block whitespace-nowrap text-xs tabular-nums text-ink/60">{{ $sTime }}–{{ $eTime }}</span>
                                 @else
-                                    <span class="mt-1 block text-xs">Libur</span>
+                                    <span class="mt-1.5 block text-xs">Libur</span>
                                 @endif
                             </div>
                         @endforeach
@@ -125,26 +139,32 @@
                 </section>
 
                 <!-- Galeri portofolio -->
-                <section class="panel p-6 sm:p-7">
-                    <h2 class="mb-5 font-display text-2xl font-normal tracking-tight">Galeri portofolio hasil rias</h2>
+                <section class="border border-ink/15 bg-white p-6 sm:p-8">
+                    <div class="mb-6 flex items-baseline justify-between gap-4 border-b border-ink/15 pb-4">
+                        <div class="flex items-baseline gap-3">
+                            <span class="font-display text-sm text-berry" aria-hidden="true">02</span>
+                            <h2 class="font-display text-2xl font-normal tracking-[-0.02em]">Galeri portofolio hasil rias</h2>
+                        </div>
+                        <span class="hidden text-xs text-ink/45 sm:block">{{ $mua->portfolios->count() }} karya</span>
+                    </div>
                     <div class="grid grid-cols-2 gap-4 sm:grid-cols-3">
                         @forelse ($mua->portfolios as $porto)
                             @php
                                 $imgSrc = str_starts_with($porto->image_url, 'http') ? $porto->image_url : Storage::url($porto->image_url);
                             @endphp
                             <figure class="group">
-                                <div class="aspect-[4/5] overflow-hidden rounded-lg bg-blush">
+                                <div class="aspect-[4/5] overflow-hidden bg-blush">
                                     <img src="{{ $imgSrc }}" alt="{{ $porto->title }}" loading="lazy"
-                                        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                                        class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                                         onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');">
-                                    <div class="hidden h-full w-full items-center justify-center bg-gradient-to-br from-blush via-paper to-wheat/70 font-display text-3xl text-berry/70" aria-hidden="true">
+                                    <div class="hidden h-full w-full items-center justify-center bg-blush font-display text-3xl text-berry/70" aria-hidden="true">
                                         {{ strtoupper(substr($porto->title, 0, 1)) }}
                                     </div>
                                 </div>
-                                <figcaption class="mt-2 truncate text-xs text-ink/70">{{ $porto->title }}</figcaption>
+                                <figcaption class="mt-2.5 truncate text-xs text-ink/60">{{ $porto->title }}</figcaption>
                             </figure>
                         @empty
-                            <p class="col-span-full rounded-lg border border-dashed border-ink/20 py-10 text-center text-sm text-ink/70">
+                            <p class="col-span-full border border-dashed border-ink/20 py-12 text-center text-sm text-ink/50">
                                 MUA ini belum mengunggah foto portofolio.
                             </p>
                         @endforelse
@@ -152,67 +172,78 @@
                 </section>
 
                 <!-- Paket & tarif -->
-                <section class="panel p-6 sm:p-7">
-                    <h2 class="mb-2 font-display text-2xl font-normal tracking-tight">Pilihan paket &amp; tarif</h2>
+                <section class="border border-ink/15 bg-white p-6 sm:p-8">
+                    <div class="mb-2 flex items-baseline gap-3">
+                        <span class="font-display text-sm text-berry" aria-hidden="true">03</span>
+                        <h2 class="font-display text-2xl font-normal tracking-[-0.02em]">Pilihan paket &amp; tarif</h2>
+                    </div>
                     <div>
                         @forelse ($mua->services as $srv)
-                            <article class="flex flex-col justify-between gap-3 border-b border-ink/10 py-5 last:border-b-0 sm:flex-row sm:items-start">
+                            <article class="flex flex-col justify-between gap-4 border-b border-ink/15 py-6 last:border-b-0 last:pb-0 sm:flex-row sm:items-start">
                                 <div class="min-w-0">
-                                    <div class="flex flex-wrap items-center gap-2">
-                                        <h3 class="text-base font-medium">{{ $srv->title }}</h3>
-                                        <span class="rounded-md bg-ink/[0.06] px-2 py-0.5 text-xs font-medium text-ink/70">{{ $categoryLabels[$srv->category] ?? $srv->category }}</span>
+                                    <div class="flex flex-wrap items-center gap-2.5">
+                                        <h3 class="text-base font-medium tracking-tight">{{ $srv->title }}</h3>
+                                        <span class="bg-ink/[0.06] px-2 py-0.5 text-[11px] font-medium text-ink/60">{{ $categoryLabels[$srv->category] ?? $srv->category }}</span>
                                     </div>
-                                    <p class="mt-1.5 text-sm leading-relaxed text-ink/65">{{ $srv->description ?? 'Sudah termasuk hairdo/hijab do dan bulu mata.' }}</p>
-                                    <span class="mt-1.5 block text-xs text-ink/65">Durasi: {{ $srv->duration_minutes }} menit</span>
+                                    <p class="mt-2 text-sm leading-6 text-ink/60">{{ $srv->description ?? 'Sudah termasuk hairdo/hijab do dan bulu mata.' }}</p>
+                                    <span class="mt-2 block text-xs text-ink/45">Durasi {{ $srv->duration_minutes }} menit</span>
                                 </div>
                                 <div class="shrink-0 sm:text-right">
-                                    <span class="block font-display text-2xl leading-tight">Rp {{ number_format($srv->price, 0, ',', '.') }}</span>
+                                    <span class="block font-display text-[1.7rem] leading-none tracking-[-0.02em]">Rp {{ number_format($srv->price, 0, ',', '.') }}</span>
                                     <a href="#reservasi" data-service-id="{{ $srv->id }}"
-                                        class="js-pick-service mt-1.5 inline-block rounded-sm text-sm underline decoration-ink/30 underline-offset-4 hover:decoration-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40">
+                                        class="js-pick-service mt-2 inline-block text-[13px] font-medium text-ink/60 underline decoration-ink/25 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40">
                                         Atur tanggal booking →
                                     </a>
                                 </div>
                             </article>
                         @empty
-                            <p class="py-10 text-center text-sm text-ink/70">Belum ada paket tarif yang terdaftar.</p>
+                            <p class="py-10 text-center text-sm text-ink/50">Belum ada paket tarif yang terdaftar.</p>
                         @endforelse
                     </div>
                 </section>
 
                 <!-- Ulasan klien -->
-                <section class="panel p-6 sm:p-7">
-                    <div class="mb-2 flex items-baseline justify-between gap-4">
-                        <h2 class="font-display text-2xl font-normal tracking-tight">Ulasan dari klien</h2>
-                        <span class="text-sm text-ink/65">{{ $totalReviews }} ulasan</span>
+                <section class="border border-ink/15 bg-white p-6 sm:p-8">
+                    <div class="mb-2 flex items-baseline justify-between gap-4 border-b border-ink/15 pb-4">
+                        <div class="flex items-baseline gap-3">
+                            <span class="font-display text-sm text-berry" aria-hidden="true">04</span>
+                            <h2 class="font-display text-2xl font-normal tracking-[-0.02em]">Ulasan dari klien</h2>
+                        </div>
+                        <span class="text-xs text-ink/45">{{ $totalReviews }} ulasan</span>
                     </div>
 
                     @forelse ($mua->muaReviews as $rev)
-                        <article class="border-b border-ink/10 py-5 last:border-b-0">
+                        <article class="border-b border-ink/15 py-5 last:border-b-0 last:pb-0">
                             <div class="flex items-start justify-between gap-4">
                                 <h3 class="truncate text-sm font-medium">{{ $rev->client->name }}</h3>
                                 <div class="flex shrink-0 items-center gap-1 text-sm" aria-label="Rating {{ $rev->rating }} dari 5">
                                     @for($i = 1; $i <= 5; $i++)
-                                        <span class="{{ $i <= $rev->rating ? 'text-ink' : 'text-ink/20' }}">★</span>
+                                        <span class="{{ $i <= $rev->rating ? 'text-ink' : 'text-ink/15' }}">★</span>
                                     @endfor
-                                    <span class="ml-1 text-xs text-ink/70">{{ $rev->rating }}.0</span>
+                                    <span class="ml-1 text-xs tabular-nums text-ink/50">{{ $rev->rating }}.0</span>
                                 </div>
                             </div>
                             @if($rev->comment)
-                                <p class="mt-2 text-sm italic leading-relaxed text-ink/75">“{{ $rev->comment }}”</p>
+                                <p class="mt-2.5 text-sm italic leading-6 text-ink/65">“{{ $rev->comment }}”</p>
                             @endif
-                            <span class="mt-2 block text-xs text-ink/65">{{ $rev->created_at->diffForHumans() }}</span>
+                            <span class="mt-2 block text-xs text-ink/40">{{ $rev->created_at->diffForHumans() }}</span>
                         </article>
                     @empty
-                        <p class="py-10 text-center text-sm text-ink/70">Belum ada ulasan untuk MUA ini.</p>
+                        <p class="py-10 text-center text-sm text-ink/50">Belum ada ulasan untuk MUA ini.</p>
                     @endforelse
                 </section>
             </div>
 
             <!-- Form reservasi (menempel di desktop) -->
-            <aside id="reservasi" class="panel scroll-mt-6 p-6 sm:p-7 lg:sticky lg:top-6">
-                <h2 class="font-display text-2xl font-normal tracking-tight">Reservasi jadwal rias</h2>
-                <p class="mb-6 mt-1.5 text-sm leading-relaxed text-ink/70">Tentukan jadwal rias dan lokasi acara Anda.</p>
+            <aside id="reservasi" class="scroll-mt-24 border border-ink/15 bg-white lg:sticky lg:top-24">
+                <div class="relative overflow-hidden bg-ink px-6 py-6 text-paper sm:px-7">
+                    <span class="pointer-events-none absolute -right-10 -top-10 size-32 border border-paper/10" aria-hidden="true"></span>
+                    <span class="relative block text-[10px] font-medium uppercase tracking-[0.22em] text-paper/45">Form reservasi</span>
+                    <h2 class="relative mt-2 font-display text-[1.7rem] font-normal leading-[1.05] tracking-[-0.02em]">Reservasi jadwal rias</h2>
+                    <p class="relative mt-2 text-sm leading-6 text-paper/55">Tentukan jadwal rias dan lokasi acara Anda.</p>
+                </div>
 
+                <div class="p-6 sm:p-7">
                 @auth
                     @if(auth()->user()->role === 'client')
                         @if($mua->services->count() > 0)
@@ -221,8 +252,8 @@
                                 <input type="hidden" name="mua_id" value="{{ $mua->id }}">
 
                                 <div>
-                                    <label for="service_id" class="field-label">Pilih paket rias</label>
-                                    <select id="service_id" name="service_id" required class="field">
+                                    <label for="service_id" class="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.14em] text-ink/55">Pilih paket rias</label>
+                                    <select id="service_id" name="service_id" required class="w-full border border-ink/20 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink/35 transition-colors focus:border-ink focus:outline-none focus:ring-0">
                                         @foreach ($mua->services as $srv)
                                             <option value="{{ $srv->id }}" data-duration="{{ $srv->duration_minutes }}" @selected((string) old('service_id', $selectedServiceId) === (string) $srv->id)>
                                                 {{ $srv->title }} - Rp {{ number_format($srv->price, 0, ',', '.') }} ({{ $srv->duration_minutes }} menit)
@@ -232,9 +263,9 @@
                                 </div>
 
                                 <div>
-                                    <label for="booking_date" class="field-label">Tanggal acara</label>
-                                    <input type="date" name="booking_date" id="booking_date" min="{{ date('Y-m-d') }}" value="{{ $selectedDate }}" required class="field">
-                                    <span id="date-helper" class="mt-1.5 block text-xs {{ $initialAvailability && $initialAvailability['is_open'] ? 'font-medium text-leaf' : 'text-ink/70' }}">
+                                    <label for="booking_date" class="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.14em] text-ink/55">Tanggal acara</label>
+                                    <input type="date" name="booking_date" id="booking_date" min="{{ date('Y-m-d') }}" value="{{ $selectedDate }}" required class="w-full border border-ink/20 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink/35 transition-colors focus:border-ink focus:outline-none focus:ring-0">
+                                    <span id="date-helper" class="mt-1.5 block text-xs {{ $initialAvailability && $initialAvailability['is_open'] ? 'font-medium text-leaf' : 'text-ink/55' }}">
                                         @if($initialAvailability && $initialAvailability['is_open'])
                                             MUA buka pukul {{ $initialAvailability['open_time'] }}–{{ $initialAvailability['close_time'] }} WIB pada hari {{ $initialAvailability['day_label'] }}.
                                         @elseif($selectedDate !== '')
@@ -246,11 +277,11 @@
                                 </div>
 
                                 <div>
-                                    <span class="field-label">Waktu / jam mulai rias</span>
+                                    <span class="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.14em] text-ink/55">Waktu / jam mulai rias</span>
                                     <input type="hidden" name="booking_time" id="booking_time" value="{{ old('booking_time') }}">
 
-                                    <div id="availability-panel" class="rounded-xl border border-ink/10 bg-paper p-3" aria-live="polite">
-                                        <p id="availability-status" class="text-xs leading-relaxed text-ink/70">
+                                    <div id="availability-panel" class="border border-ink/15 bg-paper p-3.5" aria-live="polite">
+                                        <p id="availability-status" class="text-xs leading-relaxed text-ink/55">
                                             @if($initialAvailability && $initialAvailability['message'])
                                                 {{ $initialAvailability['message'] }}
                                             @elseif($initialAvailability && $initialAvailability['is_open'])
@@ -260,51 +291,52 @@
                                             @endif
                                         </p>
                                         <div id="slot-grid" class="mt-3 grid grid-cols-3 gap-2" role="group" aria-label="Pilihan jam mulai"></div>
-                                        <div id="slot-legend" class="mt-3 items-center gap-3 text-[11px] text-ink/65" style="display: none;">
-                                            <span class="inline-flex items-center gap-1">
-                                                <span class="size-2 rounded-sm bg-white ring-1 ring-ink/15" aria-hidden="true"></span>
+                                        <div id="slot-legend" class="mt-3 items-center gap-4 text-[11px] text-ink/50" style="display: none;">
+                                            <span class="inline-flex items-center gap-1.5">
+                                                <span class="size-2 bg-white ring-1 ring-ink/20" aria-hidden="true"></span>
                                                 Tersedia
                                             </span>
-                                            <span class="inline-flex items-center gap-1">
-                                                <span class="size-2 rounded-sm bg-ink/10" aria-hidden="true"></span>
+                                            <span class="inline-flex items-center gap-1.5">
+                                                <span class="size-2 bg-ink/15" aria-hidden="true"></span>
                                                 Terisi / lewat
                                             </span>
                                         </div>
                                     </div>
 
-                                    <span id="time-helper" class="mt-1.5 block text-xs text-ink/70">Pilih tanggal lalu pilih salah satu jam mulai yang tersedia.</span>
+                                    <span id="time-helper" class="mt-1.5 block text-xs text-ink/55">Pilih tanggal lalu pilih salah satu jam mulai yang tersedia.</span>
                                 </div>
 
                                 <div>
-                                    <label for="notes" class="field-label">Catatan tambahan (opsional)</label>
-                                    <input type="text" id="notes" name="notes" value="{{ old('notes') }}" placeholder="Misal: request look soft korean / bawa lighting sendiri" class="field">
+                                    <label for="notes" class="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.14em] text-ink/55">Catatan tambahan (opsional)</label>
+                                    <input type="text" id="notes" name="notes" value="{{ old('notes') }}" placeholder="Misal: request look soft korean / bawa lighting sendiri" class="w-full border border-ink/20 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink/35 transition-colors focus:border-ink focus:outline-none focus:ring-0">
                                 </div>
 
                                 <div>
-                                    <label for="location_address" class="field-label">Alamat lengkap lokasi janji rias</label>
-                                    <textarea id="location_address" name="location_address" rows="3" required placeholder="Tuliskan alamat lengkap lokasi janji temu (contoh: Jl. Hamka No. 12, Hotel Truntum Padang Lt. 3)" class="field">{{ old('location_address') }}</textarea>
+                                    <label for="location_address" class="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.14em] text-ink/55">Alamat lengkap lokasi janji rias</label>
+                                    <textarea id="location_address" name="location_address" rows="3" required placeholder="Tuliskan alamat lengkap lokasi janji temu (contoh: Jl. Hamka No. 12, Hotel Truntum Padang Lt. 3)" class="w-full border border-ink/20 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink/35 transition-colors focus:border-ink focus:outline-none focus:ring-0">{{ old('location_address') }}</textarea>
                                 </div>
 
-                                <button type="submit" id="btn-submit-booking" disabled class="btn-ink w-full py-3 disabled:cursor-not-allowed disabled:opacity-40">
+                                <button type="submit" id="btn-submit-booking" disabled class="inline-flex w-full items-center justify-center gap-2 bg-ink px-5 py-3.5 text-sm font-medium text-paper transition-colors hover:bg-berry focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:cursor-not-allowed disabled:opacity-40">
                                     Ajukan jadwal booking sekarang
                                 </button>
                             </form>
                         @else
-                            <p class="py-6 text-center text-sm text-ink/70">MUA ini belum membuka paket pemesanan.</p>
+                            <p class="py-6 text-center text-sm text-ink/50">MUA ini belum membuka paket pemesanan.</p>
                         @endif
                     @else
-                        <div class="rounded-r-lg border-l-2 border-wheat-ink/50 bg-wheat/60 px-4 py-3 text-sm text-wheat-ink">
+                        <div class="border-l-2 border-wheat-ink/50 bg-wheat/60 px-4 py-3 text-sm text-wheat-ink">
                             Anda masuk dengan akun MUA. Masuklah dengan akun Klien jika ingin mengajukan reservasi.
                         </div>
                     @endif
                 @else
-                    <div class="panel-soft space-y-3 p-5">
-                        <p class="text-sm leading-relaxed text-ink/70">Masuk terlebih dahulu untuk melakukan reservasi jadwal riasan dengan MUA ini.</p>
-                        <a href="{{ route('login') }}" class="btn-ink px-5 py-2.5">
+                    <div class="space-y-4">
+                        <p class="text-sm leading-6 text-ink/60">Masuk terlebih dahulu untuk melakukan reservasi jadwal riasan dengan MUA ini.</p>
+                        <a href="{{ route('login') }}" class="inline-flex items-center justify-center gap-2 bg-ink px-5 py-3 text-sm font-medium text-paper transition-colors hover:bg-berry focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:cursor-not-allowed disabled:opacity-40">
                             Masuk sekarang
                         </a>
                     </div>
                 @endauth
+                </div>
             </aside>
         </div>
     </div>
@@ -339,14 +371,14 @@
 
         function slotButtonClass(available, selected) {
             if (selected) {
-                return 'flex flex-col items-center justify-center rounded-lg border border-ink bg-ink px-2 py-2 text-xs text-paper transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50';
+                return 'flex flex-col items-center justify-center border border-ink bg-ink px-2 py-2 text-xs text-paper transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50';
             }
 
             if (available) {
-                return 'flex flex-col items-center justify-center rounded-lg border border-ink/15 bg-white px-2 py-2 text-xs text-ink transition-colors hover:border-ink/40 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50';
+                return 'flex flex-col items-center justify-center border border-ink/20 bg-white px-2 py-2 text-xs text-ink transition-colors hover:border-ink cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50';
             }
 
-            return 'flex flex-col items-center justify-center rounded-lg border border-transparent bg-ink/[0.05] px-2 py-2 text-xs text-ink/65 cursor-not-allowed';
+            return 'flex flex-col items-center justify-center border border-transparent bg-ink/[0.05] px-2 py-2 text-xs text-ink/45 cursor-not-allowed';
         }
 
         function updateSlotSelection() {
@@ -365,7 +397,7 @@
 
             if (!timeHelper) return;
 
-            timeHelper.className = 'mt-1.5 block text-xs text-ink/70';
+            timeHelper.className = 'mt-1.5 block text-xs text-ink/55';
 
             if (!currentAvailability) {
                 timeHelper.textContent = 'Pilih tanggal terlebih dahulu.';
@@ -415,7 +447,7 @@
             if (dateHelper) {
                 if (!data.is_open) {
                     dateHelper.textContent = `MUA libur pada hari ${data.day_label}. Silakan pilih tanggal lain.`;
-                    dateHelper.className = 'mt-1.5 block text-xs text-ink/70';
+                    dateHelper.className = 'mt-1.5 block text-xs text-ink/55';
                 } else {
                     dateHelper.textContent = `MUA buka pukul ${data.open_time}–${data.close_time} WIB pada hari ${data.day_label}.`;
                     dateHelper.className = 'mt-1.5 block text-xs font-medium text-leaf';
@@ -447,7 +479,7 @@
                                 : `Sudah terisi (${slot.time}–${slot.end_time} WIB)`);
 
                         const timeLabel = document.createElement('span');
-                        timeLabel.className = 'font-medium';
+                        timeLabel.className = 'font-medium tabular-nums';
                         timeLabel.textContent = slot.time;
 
                         const metaLabel = document.createElement('span');
@@ -490,7 +522,7 @@
             if (timeInput) timeInput.value = '';
             if (dateHelper) {
                 dateHelper.textContent = 'Pilih tanggal untuk melihat jam yang tersedia.';
-                dateHelper.className = 'mt-1.5 block text-xs text-ink/70';
+                dateHelper.className = 'mt-1.5 block text-xs text-ink/55';
             }
 
             setStatus(message);
@@ -514,11 +546,11 @@
             if (timeInput) timeInput.value = '';
             if (dateHelper) {
                 dateHelper.textContent = 'Memeriksa ketersediaan jadwal...';
-                dateHelper.className = 'mt-1.5 block text-xs text-ink/70';
+                dateHelper.className = 'mt-1.5 block text-xs text-ink/55';
             }
             if (timeHelper) {
                 timeHelper.textContent = 'Memuat ketersediaan jam...';
-                timeHelper.className = 'mt-1.5 block text-xs text-ink/70';
+                timeHelper.className = 'mt-1.5 block text-xs text-ink/55';
             }
             setStatus('Memeriksa ketersediaan jadwal...');
             setSubmitState();

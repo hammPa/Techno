@@ -13,17 +13,21 @@
 
     <!-- Sidebar Desktop -->
     <aside class="hidden w-64 shrink-0 flex-col overflow-y-auto bg-ink px-6 py-8 text-paper md:sticky md:top-0 md:flex md:h-screen">
-        <a href="{{ route('home') }}" class="self-start rounded-sm font-display text-2xl font-medium tracking-tight text-paper transition-opacity hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-paper/50">TemuMUA</a>
-        <p class="mt-1 text-xs text-paper/65">Ruang kerja MUA</p>
+        <div class="flex items-baseline justify-between gap-3">
+            <a href="{{ route('home') }}" class="self-start font-display text-2xl font-medium leading-none tracking-[-0.03em] text-paper transition-opacity hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-paper/50">TemuMUA</a>
+            <span class="text-[9px] font-medium uppercase tracking-[0.22em] text-paper/35">Mitra</span>
+        </div>
+        <p class="mt-2 text-[11px] uppercase tracking-[0.16em] text-paper/40">Ruang kerja MUA</p>
 
-        <div class="mt-8 border-b border-paper/10 pb-6">
-            <span class="block text-xs text-paper/65">Masuk sebagai mitra MUA</span>
-            <span class="mt-1 block truncate text-sm font-medium">{{ $user->name }}</span>
+        <div class="mt-8 border-y border-paper/10 py-6">
+            <span class="block text-[10px] uppercase tracking-[0.14em] text-paper/40">Masuk sebagai mitra MUA</span>
+            <span class="mt-1.5 block truncate text-sm font-medium">{{ $user->name }}</span>
         </div>
 
         <nav class="mt-6 flex-1 space-y-1" aria-label="Menu dashboard">
             <!-- Ringkasan -->
-            <button type="button" data-tab="ringkasan" onclick="switchTab('ringkasan')" aria-current="page" class="side-link">
+            <button type="button" data-tab="ringkasan" onclick="switchTab('ringkasan')" aria-current="page" class="flex w-full items-center gap-3 border-l-2 border-transparent px-4 py-3 text-left text-sm font-medium text-paper/60 transition-colors hover:border-paper/30 hover:bg-paper/5 hover:text-paper focus:outline-none focus-visible:ring-2 focus-visible:ring-paper/50 aria-[current=page]:border-paper aria-[current=page]:bg-paper aria-[current=page]:text-ink">
+                <span class="font-display text-[11px] opacity-50" aria-hidden="true">01</span>
                 <svg class="size-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
                 </svg>
@@ -31,7 +35,8 @@
             </button>
 
             <!-- Reservasi -->
-            <button type="button" data-tab="reservasi" onclick="switchTab('reservasi')" class="side-link">
+            <button type="button" data-tab="reservasi" onclick="switchTab('reservasi')" class="flex w-full items-center gap-3 border-l-2 border-transparent px-4 py-3 text-left text-sm font-medium text-paper/60 transition-colors hover:border-paper/30 hover:bg-paper/5 hover:text-paper focus:outline-none focus-visible:ring-2 focus-visible:ring-paper/50 aria-[current=page]:border-paper aria-[current=page]:bg-paper aria-[current=page]:text-ink">
+                <span class="font-display text-[11px] opacity-50" aria-hidden="true">02</span>
                 <svg class="size-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 3.75V16.5M12 3.75v16.5M7.5 3.75V16.5M3.75 6h16.5a1.5 1.5 0 011.5 1.5v9a1.5 1.5 0 01-1.5 1.5H3.75A1.5 1.5 0 012.25 16.5v-9A1.5 1.5 0 013.75 6z" />
                 </svg>
@@ -39,7 +44,8 @@
             </button>
 
             <!-- Jadwal -->
-            <button type="button" data-tab="jadwal" onclick="switchTab('jadwal')" class="side-link">
+            <button type="button" data-tab="jadwal" onclick="switchTab('jadwal')" class="flex w-full items-center gap-3 border-l-2 border-transparent px-4 py-3 text-left text-sm font-medium text-paper/60 transition-colors hover:border-paper/30 hover:bg-paper/5 hover:text-paper focus:outline-none focus-visible:ring-2 focus-visible:ring-paper/50 aria-[current=page]:border-paper aria-[current=page]:bg-paper aria-[current=page]:text-ink">
+                <span class="font-display text-[11px] opacity-50" aria-hidden="true">03</span>
                 <svg class="size-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
                 </svg>
@@ -47,7 +53,8 @@
             </button>
 
             <!-- Saldo / Payout -->
-            <button type="button" data-tab="saldo" onclick="switchTab('saldo')" class="side-link">
+            <button type="button" data-tab="saldo" onclick="switchTab('saldo')" class="flex w-full items-center gap-3 border-l-2 border-transparent px-4 py-3 text-left text-sm font-medium text-paper/60 transition-colors hover:border-paper/30 hover:bg-paper/5 hover:text-paper focus:outline-none focus-visible:ring-2 focus-visible:ring-paper/50 aria-[current=page]:border-paper aria-[current=page]:bg-paper aria-[current=page]:text-ink">
+                <span class="font-display text-[11px] opacity-50" aria-hidden="true">04</span>
                 <svg class="size-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5h16.5a1.5 1.5 0 011.5 1.5v9a1.5 1.5 0 01-1.5 1.5H3.75A1.5 1.5 0 012.25 15V6a1.5 1.5 0 011.5-1.5zm13.5 4.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z" />
                 </svg>
@@ -55,7 +62,8 @@
             </button>
 
             <!-- Layanan / Paket -->
-            <button type="button" data-tab="paket" onclick="switchTab('paket')" class="side-link">
+            <button type="button" data-tab="paket" onclick="switchTab('paket')" class="flex w-full items-center gap-3 border-l-2 border-transparent px-4 py-3 text-left text-sm font-medium text-paper/60 transition-colors hover:border-paper/30 hover:bg-paper/5 hover:text-paper focus:outline-none focus-visible:ring-2 focus-visible:ring-paper/50 aria-[current=page]:border-paper aria-[current=page]:bg-paper aria-[current=page]:text-ink">
+                <span class="font-display text-[11px] opacity-50" aria-hidden="true">05</span>
                 <svg class="size-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v1.287" />
                 </svg>
@@ -63,7 +71,8 @@
             </button>
 
             <!-- Profil MUA -->
-            <button type="button" data-tab="profil" onclick="switchTab('profil')" class="side-link">
+            <button type="button" data-tab="profil" onclick="switchTab('profil')" class="flex w-full items-center gap-3 border-l-2 border-transparent px-4 py-3 text-left text-sm font-medium text-paper/60 transition-colors hover:border-paper/30 hover:bg-paper/5 hover:text-paper focus:outline-none focus-visible:ring-2 focus-visible:ring-paper/50 aria-[current=page]:border-paper aria-[current=page]:bg-paper aria-[current=page]:text-ink">
+                <span class="font-display text-[11px] opacity-50" aria-hidden="true">06</span>
                 <svg class="size-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
                 </svg>
@@ -71,7 +80,7 @@
             </button>
         </nav>
 
-        <p class="mt-6 border-t border-paper/10 pt-5 text-xs leading-relaxed text-paper/65">
+        <p class="mt-6 border-t border-paper/10 pt-5 text-[11px] leading-relaxed text-paper/40">
             TemuMUA &mdash; direktori makeup artist Indonesia.
         </p>
     </aside>
@@ -80,29 +89,30 @@
     <main class="mx-auto w-full min-w-0 max-w-6xl flex-1 px-5 py-8 sm:px-8 lg:px-12 lg:py-12">
 
         <!-- Header -->
-        <header class="mb-10 flex items-start justify-between gap-4">
+        <header class="mb-10 flex flex-col justify-between gap-6 border-b border-ink/15 pb-8 sm:flex-row sm:items-end">
             <div class="min-w-0">
-                <h1 class="font-display text-3xl font-normal leading-tight tracking-tight lg:text-[2.5rem]">
+                <span class="block text-[10px] font-medium uppercase tracking-[0.22em] text-berry">Dashboard MUA</span>
+                <h1 class="mt-2.5 font-display text-[2.4rem] font-normal leading-[1.02] tracking-[-0.025em] lg:text-[3rem]">
                     Halo, {{ $user->name }}
                 </h1>
-                <p class="mt-2 max-w-xl text-sm leading-relaxed text-ink/70">
+                <p class="mt-3 max-w-xl text-sm leading-6 text-ink/60">
                     Kelola reservasi, selesaikan job dan kelola portofolio.
                 </p>
             </div>
             <a href="{{ route('profile.edit') }}" aria-label="Edit profil akun"
-                class="flex size-11 shrink-0 items-center justify-center rounded-full bg-ink text-sm font-medium uppercase text-paper transition-colors hover:bg-berry focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper">
+                class="flex size-12 shrink-0 items-center justify-center bg-ink text-sm font-medium uppercase text-paper transition-colors hover:bg-berry focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper">
                 {{ substr($user->name, 0, 2) }}
             </a>
         </header>
 
         @if(session('success'))
-            <div role="status" class="mb-6 rounded-r-lg border-l-2 border-leaf bg-sage px-4 py-3 text-sm text-leaf">
+            <div role="status" class="mb-6 border-l-2 border-leaf bg-sage px-4 py-3 text-sm text-leaf">
                 {{ session('success') }}
             </div>
         @endif
 
         @if($errors->any())
-            <div role="alert" class="mb-6 rounded-r-lg border-l-2 border-berry bg-blush px-4 py-3 text-sm text-berry">
+            <div role="alert" class="mb-6 border-l-2 border-berry bg-blush px-4 py-3 text-sm text-berry">
                 {{ $errors->first() }}
             </div>
         @endif
@@ -136,43 +146,43 @@
     </main>
 
     <!-- Navigasi Bawah (Mobile) -->
-    <nav class="fixed inset-x-0 bottom-0 z-50 flex items-center border-t border-ink/10 bg-paper/95 px-1 py-1 backdrop-blur md:hidden" aria-label="Menu dashboard">
-        <button type="button" data-tab="ringkasan" onclick="switchTab('ringkasan')" aria-current="page" class="mobile-tab">
+    <nav class="fixed inset-x-0 bottom-0 z-50 flex items-center border-t border-ink/15 bg-paper/95 px-1 py-1 backdrop-blur md:hidden" aria-label="Menu dashboard">
+        <button type="button" data-tab="ringkasan" onclick="switchTab('ringkasan')" aria-current="page" class="flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-1 border-t-2 border-transparent px-0.5 py-2 text-ink/50 transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40 aria-[current=page]:border-ink aria-[current=page]:text-ink">
             <svg class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
             </svg>
             <span class="text-[10px] leading-tight sm:text-[11px]">Ringkasan</span>
         </button>
 
-        <button type="button" data-tab="reservasi" onclick="switchTab('reservasi')" class="mobile-tab">
+        <button type="button" data-tab="reservasi" onclick="switchTab('reservasi')" class="flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-1 border-t-2 border-transparent px-0.5 py-2 text-ink/50 transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40 aria-[current=page]:border-ink aria-[current=page]:text-ink">
             <svg class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 3.75V16.5M12 3.75v16.5M7.5 3.75V16.5M3.75 6h16.5a1.5 1.5 0 011.5 1.5v9a1.5 1.5 0 01-1.5 1.5H3.75A1.5 1.5 0 012.25 16.5v-9A1.5 1.5 0 013.75 6z" />
             </svg>
             <span class="text-[10px] leading-tight sm:text-[11px]">Reservasi</span>
         </button>
 
-        <button type="button" data-tab="jadwal" onclick="switchTab('jadwal')" class="mobile-tab">
+        <button type="button" data-tab="jadwal" onclick="switchTab('jadwal')" class="flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-1 border-t-2 border-transparent px-0.5 py-2 text-ink/50 transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40 aria-[current=page]:border-ink aria-[current=page]:text-ink">
             <svg class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
             </svg>
             <span class="text-[10px] leading-tight sm:text-[11px]">Jadwal</span>
         </button>
 
-        <button type="button" data-tab="saldo" onclick="switchTab('saldo')" class="mobile-tab">
+        <button type="button" data-tab="saldo" onclick="switchTab('saldo')" class="flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-1 border-t-2 border-transparent px-0.5 py-2 text-ink/50 transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40 aria-[current=page]:border-ink aria-[current=page]:text-ink">
             <svg class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5h16.5a1.5 1.5 0 011.5 1.5v9a1.5 1.5 0 01-1.5 1.5H3.75A1.5 1.5 0 012.25 15V6a1.5 1.5 0 011.5-1.5zm13.5 4.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z" />
             </svg>
             <span class="text-[10px] leading-tight sm:text-[11px]">Saldo</span>
         </button>
 
-        <button type="button" data-tab="paket" onclick="switchTab('paket')" class="mobile-tab">
+        <button type="button" data-tab="paket" onclick="switchTab('paket')" class="flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-1 border-t-2 border-transparent px-0.5 py-2 text-ink/50 transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40 aria-[current=page]:border-ink aria-[current=page]:text-ink">
             <svg class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v1.287" />
             </svg>
             <span class="text-[10px] leading-tight sm:text-[11px]">Paket</span>
         </button>
 
-        <button type="button" data-tab="profil" onclick="switchTab('profil')" class="mobile-tab">
+        <button type="button" data-tab="profil" onclick="switchTab('profil')" class="flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-1 border-t-2 border-transparent px-0.5 py-2 text-ink/50 transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40 aria-[current=page]:border-ink aria-[current=page]:text-ink">
             <svg class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
             </svg>

@@ -7,37 +7,37 @@
     $initials    = strtoupper(substr($studioName, 0, 2));
 @endphp
 
-<article class="group flex h-full flex-col overflow-hidden rounded-2xl border border-ink/10 bg-white transition duration-200 hover:border-ink/30 hover:shadow-[0_20px_45px_-30px_rgba(44,26,36,0.4)]">
+<article class="group flex h-full flex-col">
     <!-- Visual portofolio -->
     <a href="{{ route('mua.detail', $mua->id) }}" tabindex="-1" aria-hidden="true"
-       class="relative block aspect-[4/3] overflow-hidden bg-blush">
+       class="relative block aspect-[4/5] overflow-hidden border border-ink/15 bg-blush">
         @if($imgSrc)
             <img src="{{ $imgSrc }}" alt="" loading="lazy"
-                 class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                 class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                  onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');">
-            <div class="hidden h-full w-full items-center justify-center bg-gradient-to-br from-blush via-paper to-wheat/70" aria-hidden="true">
-                <span class="font-display text-5xl text-berry/70">{{ $initials }}</span>
+            <div class="hidden h-full w-full items-center justify-center bg-blush" aria-hidden="true">
+                <span class="font-display text-6xl text-ink/25">{{ $initials }}</span>
             </div>
         @else
-            <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-blush via-paper to-wheat/70" aria-hidden="true">
-                <span class="font-display text-5xl text-berry/70">{{ $initials }}</span>
+            <div class="flex h-full w-full items-center justify-center bg-blush" aria-hidden="true">
+                <span class="font-display text-6xl text-ink/25">{{ $initials }}</span>
             </div>
         @endif
 
-        <span class="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-xs font-medium text-leaf backdrop-blur">
+        <span class="absolute left-3 top-3 inline-flex items-center gap-1 border border-ink/10 bg-paper/95 px-2 py-1 text-[11px] font-medium text-leaf backdrop-blur">
             <svg class="size-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
             Terverifikasi
         </span>
     </a>
 
-    <div class="flex flex-1 flex-col p-5">
+    <div class="flex flex-1 flex-col pt-4">
         <!-- Nama, kota, rating -->
-        <div class="flex items-start justify-between gap-3">
+        <div class="flex items-start justify-between gap-4">
             <div class="min-w-0">
-                <h3 class="truncate font-display text-xl font-normal leading-snug tracking-tight text-ink">
+                <h3 class="truncate font-display text-2xl font-normal leading-tight tracking-[-0.02em] text-ink">
                     {{ $studioName }}
                 </h3>
-                <p class="mt-0.5 text-sm font-medium text-ink/75">{{ $mua->muaProfile->city ?? 'Padang' }}</p>
+                <p class="mt-1 text-[13px] text-ink/55">{{ $mua->muaProfile->city ?? 'Padang' }}</p>
             </div>
 
             <div class="shrink-0 text-right text-sm">
@@ -45,35 +45,35 @@
                     <span class="inline-flex items-center gap-1 font-medium text-ink">
                         <span class="text-berry" aria-hidden="true">★</span> {{ $avgRating }}
                     </span>
-                    <span class="block text-xs text-ink/65">{{ $reviewCount }} ulasan</span>
+                    <span class="block text-[11px] text-ink/50">{{ $reviewCount }} ulasan</span>
                 @else
-                    <span class="text-xs text-ink/65">Baru bergabung</span>
+                    <span class="text-[11px] text-ink/50">Baru bergabung</span>
                 @endif
             </div>
         </div>
 
-        <p class="mt-2.5 line-clamp-2 text-sm leading-relaxed text-ink/70">
+        <p class="mt-3 line-clamp-2 text-sm leading-6 text-ink/65">
             {{ $mua->muaProfile->bio ?? 'Spesialisasi makeup' }}
         </p>
 
         <!-- Layanan -->
-        <div class="mt-3.5 flex flex-wrap items-center gap-1.5">
+        <div class="mt-4 flex flex-wrap items-center gap-1.5">
             @forelse($mua->services->take(2) as $service)
-                <span class="rounded-full border border-ink/10 bg-paper px-2.5 py-0.5 text-xs text-ink/75">{{ $service->title }}</span>
+                <span class="border border-ink/15 px-2 py-0.5 text-[11px] text-ink/65">{{ $service->title }}</span>
             @empty
-                <span class="text-xs text-ink/65">Konsultasi custom</span>
+                <span class="text-[11px] text-ink/50">Konsultasi custom</span>
             @endforelse
             @if($mua->services->count() > 2)
-                <span class="text-xs text-ink/65">+{{ $mua->services->count() - 2 }}</span>
+                <span class="text-[11px] text-ink/50">+{{ $mua->services->count() - 2 }}</span>
             @endif
         </div>
 
         <!-- Harga & aksi -->
-        <div class="mt-auto pt-5">
-            <div class="flex items-end justify-between gap-3 border-t border-ink/10 pt-4">
+        <div class="mt-auto pt-6">
+            <div class="flex items-end justify-between gap-4 border-t border-ink/15 pt-4">
                 <div>
-                    <span class="block text-xs text-ink/65">Mulai dari</span>
-                    <span class="mt-0.5 block font-display text-lg font-medium leading-tight text-ink">
+                    <span class="block text-[11px] text-ink/50">Mulai dari</span>
+                    <span class="mt-1 block font-display text-xl font-normal leading-none text-ink">
                         @if($mua->services->isNotEmpty())
                             Rp {{ number_format($mua->services->min('price'), 0, ',', '.') }}
                         @else
@@ -83,7 +83,7 @@
                 </div>
 
                 <a href="{{ route('mua.detail', $mua->id) }}"
-                   class="shrink-0 rounded-lg bg-ink px-4 py-2 text-sm font-medium text-paper transition-colors hover:bg-berry focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50 focus-visible:ring-offset-2">
+                   class="shrink-0 text-[13px] font-medium text-ink underline decoration-ink/30 underline-offset-4 transition-colors hover:text-berry hover:decoration-berry focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50">
                     Lihat portofolio
                 </a>
             </div>

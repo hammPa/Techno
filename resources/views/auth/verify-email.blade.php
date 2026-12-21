@@ -10,12 +10,13 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="flex min-h-screen items-center justify-center bg-paper p-4 font-sans text-ink antialiased sm:p-6">
-    <div class="js-auth-card w-full max-w-md rounded-2xl border border-ink/10 bg-white p-8 sm:p-10">
-        <a href="{{ route('home') }}" class="font-display text-2xl font-medium tracking-tight">TemuMUA</a>
+    <div class="js-auth-card w-full max-w-md border border-ink/15 bg-white p-8 sm:p-10">
+        <a href="{{ route('home') }}" class="inline-block font-display text-2xl font-medium leading-none tracking-[-0.03em]">TemuMUA</a>
 
-        <div class="mt-8">
-            <h1 class="font-display text-3xl font-normal tracking-tight">Verifikasi email Anda</h1>
-            <p class="mt-2.5 text-sm leading-relaxed text-ink/70">
+        <div class="mt-9 border-t-2 border-ink pt-5">
+            <span class="block text-[10px] font-medium uppercase tracking-[0.22em] text-berry">Verifikasi akun</span>
+            <h1 class="mt-2.5 font-display text-[2.1rem] font-normal leading-[1.04] tracking-[-0.025em]">Verifikasi email Anda.</h1>
+            <p class="mt-3 text-sm leading-6 text-ink/60">
                 Link verifikasi telah dikirim untuk akun <span class="font-medium text-ink">{{ auth()->user()->email }}</span>.<br>
                 @if(app()->environment('local'))
                     <span class="font-medium text-berry">(Mode Dev: Link ada di file storage/logs/laravel.log)</span>
@@ -24,7 +25,7 @@
         </div>
 
         @if (session('message'))
-            <div role="status" class="mt-4 rounded-lg border border-leaf/25 bg-sage p-3 text-sm text-leaf">
+            <div role="status" class="mt-5 border-l-2 border-leaf bg-sage p-3.5 text-sm text-leaf">
                 {{ session('message') }}
             </div>
         @endif
@@ -32,14 +33,14 @@
         <div class="mt-7 space-y-3">
             <form method="POST" action="{{ route('verification.send') }}">
                 @csrf
-                <button type="submit" class="w-full rounded-lg bg-ink px-4 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-berry focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50 focus-visible:ring-offset-2">
+                <button type="submit" class="w-full bg-ink px-4 py-3.5 text-sm font-medium text-paper transition-colors hover:bg-berry focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50 focus-visible:ring-offset-2">
                     Kirim ulang link verifikasi
                 </button>
             </form>
 
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
-                <button type="submit" class="w-full rounded-lg py-2 text-sm font-medium text-ink/70 transition-colors hover:text-berry">
+                <button type="submit" class="w-full border border-ink/20 py-3 text-sm font-medium text-ink/65 transition-colors hover:border-ink hover:text-ink">
                     Keluar / Ganti akun
                 </button>
             </form>

@@ -1,54 +1,56 @@
 <div id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle"
-    class="fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto bg-ink/50 p-4">
-    <div class="w-full max-w-md rounded-2xl border border-ink/10 bg-white p-6 sm:p-7">
+    class="fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto bg-ink/60 p-4">
+    <div class="w-full max-w-md border border-ink/15 bg-white">
 
-        <div class="mb-5 flex items-start justify-between gap-4">
+        <div class="flex items-start justify-between gap-4 border-t-2 border-ink p-6 sm:p-7">
             <div class="min-w-0">
-                <h3 id="reviewModalTitle" class="font-display text-2xl font-normal tracking-tight">Beri ulasan</h3>
-                <p id="reviewSubtitle" class="mt-1 truncate text-sm text-ink/70"></p>
+                <span class="block text-[10px] font-medium uppercase tracking-[0.22em] text-berry">Ulasan klien</span>
+                <h3 id="reviewModalTitle" class="mt-2 font-display text-[1.8rem] font-normal leading-tight tracking-[-0.025em]">Beri ulasan</h3>
+                <p id="reviewSubtitle" class="mt-1.5 truncate text-sm text-ink/60"></p>
             </div>
             <button type="button" onclick="closeReviewModal()" aria-label="Tutup"
-                class="shrink-0 rounded-lg p-1 text-ink/65 transition-colors hover:bg-ink/[0.05] hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40">
+                class="shrink-0 p-1 text-ink/50 transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40">
                 <svg class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                 </svg>
             </button>
         </div>
 
-        <form id="reviewBookingForm" method="POST" class="space-y-5">
+        <form id="reviewBookingForm" method="POST" class="space-y-5 p-6 pt-0 sm:p-7 sm:pt-0">
             @csrf
 
             <!-- Rating -->
-            <fieldset>
-                <legend class="mb-2 w-full text-center text-sm font-medium text-ink/75">Berapa bintang untuk MUA ini?</legend>
+            <fieldset class="border-y border-ink/15 py-5">
+                <legend class="sr-only">Berapa bintang untuk MUA ini?</legend>
+                <p class="mb-2 w-full text-center text-[11px] uppercase tracking-[0.14em] text-ink/50">Berapa bintang untuk MUA ini?</p>
                 <div class="flex items-center justify-center gap-1" id="starContainer">
                     @for($i = 1; $i <= 5; $i++)
                         <button type="button" onclick="setRating({{ $i }})" data-val="{{ $i }}"
                             aria-label="{{ $i }} bintang"
-                            class="star-btn rounded-lg p-1 text-3xl leading-none text-ink/25 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40">
+                            class="star-btn p-1 text-3xl leading-none text-ink/25 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40">
                             ★
                         </button>
                     @endfor
                 </div>
                 <input type="hidden" name="rating" id="selectedRating" value="5" required>
-                <p id="ratingLabel" class="mt-1 text-center text-sm text-ink/65" aria-live="polite">Sangat memuaskan</p>
+                <p id="ratingLabel" class="mt-1 text-center text-sm text-ink/60" aria-live="polite">Sangat memuaskan</p>
             </fieldset>
 
             <!-- Komentar -->
             <div>
-                <label for="comment" class="field-label">
-                    Ceritakan pengalaman Anda <span class="font-normal text-ink/65">(opsional)</span>
+                <label for="comment" class="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.14em] text-ink/55">
+                    Ceritakan pengalaman Anda <span class="font-normal normal-case tracking-normal text-ink/40">(opsional)</span>
                 </label>
                 <textarea name="comment" id="comment" rows="3"
                     placeholder="Hasil makeup tahan lama, MUA ramah dan tepat waktu"
-                    class="field resize-none"></textarea>
+                    class="w-full resize-none border border-ink/20 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink/35 transition-colors focus:border-ink focus:outline-none focus:ring-0"></textarea>
             </div>
 
-            <div class="flex items-center justify-end gap-2 border-t border-ink/10 pt-5">
-                <button type="button" onclick="closeReviewModal()" class="btn-quiet">
+            <div class="flex items-center justify-end gap-2 border-t border-ink/15 pt-5">
+                <button type="button" onclick="closeReviewModal()" class="inline-flex items-center justify-center px-4 py-2.5 text-sm font-medium text-ink/60 transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40 focus-visible:ring-offset-2 focus-visible:ring-offset-white">
                     Batal
                 </button>
-                <button type="submit" class="btn-ink">
+                <button type="submit" class="inline-flex items-center justify-center bg-ink px-5 py-3 text-sm font-medium text-paper transition-colors hover:bg-berry focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50 focus-visible:ring-offset-2 focus-visible:ring-offset-white">
                     Kirim ulasan
                 </button>
             </div>

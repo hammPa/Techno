@@ -33,33 +33,33 @@
     ];
 @endphp
 
-<section id="kenapa" class="scroll-mt-24 bg-paper py-20 sm:py-24">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
-            <div>
-                <h2 class="text-balance font-display text-3xl font-normal leading-tight tracking-tight text-ink sm:text-4xl">
+<section id="kenapa" class="scroll-mt-28 bg-paper py-20 sm:py-28">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
+            <div class="lg:sticky lg:top-28 lg:self-start">
+                <h2 class="text-balance font-display text-3xl font-normal leading-[1.02] tracking-[-0.025em] text-ink sm:text-5xl">
                     Kenapa pilih TemuMUA?
                 </h2>
-                <p class="mt-3 max-w-xs text-[15px] leading-relaxed text-ink/70">
+                <p class="mt-5 max-w-xs text-[15px] leading-7 text-ink/65">
                     Cari makeup artist jadi lebih mudah, jelas, dan aman.
                 </p>
             </div>
 
-            <div class="grid gap-x-10 sm:grid-cols-2">
+            <div class="grid gap-x-12 sm:grid-cols-2">
                 @foreach ($reasons as $r)
-                    <div class="border-t border-ink/10 py-6">
-                        <div class="flex items-center gap-3">
-                            <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-blush text-berry" aria-hidden="true">
+                    <div class="border-t border-ink/20 py-7">
+                        <div class="flex items-baseline gap-3">
+                            <span class="shrink-0 text-berry" aria-hidden="true">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                                     stroke="currentColor" class="size-[18px] shrink-0">
+                                     stroke="currentColor" class="size-5 shrink-0">
                                     @foreach ($r['paths'] as $d)
                                         <path stroke-linecap="round" stroke-linejoin="round" d="{{ $d }}" />
                                     @endforeach
                                 </svg>
                             </span>
-                            <h3 class="text-[15px] font-semibold tracking-tight text-ink">{{ $r['title'] }}</h3>
+                            <h3 class="text-base font-medium tracking-tight text-ink">{{ $r['title'] }}</h3>
                         </div>
-                        <p class="mt-2.5 max-w-sm text-sm leading-relaxed text-ink/70">{{ $r['desc'] }}</p>
+                        <p class="mt-3 max-w-sm text-sm leading-6 text-ink/65">{{ $r['desc'] }}</p>
                     </div>
                 @endforeach
             </div>
