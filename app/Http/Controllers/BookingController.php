@@ -7,6 +7,7 @@ use App\Models\Service;
 use App\Models\User;
 use App\Services\MuaAvailability;
 use App\Services\PaymentDeadline;
+use App\Services\TransactionalNotifier;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -17,6 +18,10 @@ use App\Models\Setting;
 
 class BookingController extends Controller
 {
+    public function __construct(private TransactionalNotifier $notifier)
+    {
+    }
+
     /**
      * Menyimpan pengajuan booking baru dari akun Klien.
      */
@@ -109,7 +114,8 @@ class BookingController extends Controller
 
         // Validasi bentrok + simpan dalam satu transaksi agar dua klien tidak
         // bisa memesan slot yang sama secara bersamaan (race condition).
-        $conflict = DB::transaction(function () use ($mua, $validated, $bookingDate, $service, $newStart, $newEnd, $availability) {
+        $createdBooking = null;
+        $conflict = DB::transaction(function () use ($mua, $validated, $bookingDate, $service, $newStart, $newEnd, $availability, &$createdBooking) {
             // Kunci baris MUA untuk menyerialkan pengajuan booking pada MUA yang sama.
             User::whereKey($mua->id)->lockForUpdate()->first();
 
@@ -123,7 +129,7 @@ class BookingController extends Controller
                 }
             }
 
-            Booking::create([
+            $createdBooking = Booking::create([
                 'client_id' => auth()->id(),
                 'mua_id' => $mua->id,
                 'service_id' => $service->id,
@@ -145,6 +151,10 @@ class BookingController extends Controller
             return back()->withInput()->withErrors([
                 'booking_time' => "Jadwal bentrok! MUA sudah memiliki agenda pada pukul {$occupiedFrom} - {$occupiedTo} WIB. Silakan pilih jam lain.",
             ]);
+        }
+
+        if ($createdBooking) {
+            $this->notifier->bookingSubmitted($createdBooking);
         }
 
         return redirect()
@@ -187,6 +197,12 @@ class BookingController extends Controller
 
         $booking->update($updateData);
 
+        if ($validated['status'] === 'waiting_payment') {
+            $this->notifier->bookingAccepted($booking);
+        } elseif ($validated['status'] === 'cancelled') {
+            $this->notifier->bookingCancelled($booking, auth()->user());
+        }
+
         return back()->with('success', 'Status pesanan berhasil diperbarui!');
     }
     
@@ -221,11 +237,11 @@ class BookingController extends Controller
         $platformFee = round($totalPrice * $commissionRate / 100, 2);
         $muaEarning = round($totalPrice - $platformFee, 2);
 
-        DB::transaction(function () use ($booking, $commissionRate, $platformFee, $muaEarning) {
+        $completed = DB::transaction(function () use ($booking, $commissionRate, $platformFee, $muaEarning) {
             $locked = Booking::whereKey($booking->id)->lockForUpdate()->firstOrFail();
 
             if ($locked->status !== 'confirmed' || $locked->payment_status !== 'fully_paid') {
-                return;
+                return false;
             }
 
             $locked->update([
@@ -236,7 +252,13 @@ class BookingController extends Controller
                 'mua_earning' => $muaEarning,
                 'completed_at' => now(),
             ]);
+
+            return true;
         });
+
+        if ($completed) {
+            $this->notifier->bookingCompleted($booking->fresh(['client', 'mua', 'service']));
+        }
 
         return back()->with('success', 'Pekerjaan selesai terverifikasi! Pendapatan bersih Rp '
             .number_format($muaEarning, 0, ',', '.').' (setelah komisi platform '
@@ -274,6 +296,8 @@ class BookingController extends Controller
             'cancelled_by' => $user->id,
             'cancelled_at' => now(),
         ]);
+
+        $this->notifier->bookingCancelled($booking, $user, $request->cancellation_reason);
 
         return back()->with('success', 'Pesanan berhasil dibatalkan.');
     }

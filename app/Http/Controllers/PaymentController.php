@@ -6,13 +6,16 @@ use App\Models\Booking;
 use App\Models\Payment;
 use App\Services\PaymentDeadline;
 use App\Services\SensitiveFileStorage;
+use App\Services\TransactionalNotifier;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class PaymentController extends Controller
 {
-    public function __construct(private SensitiveFileStorage $files)
-    {
+    public function __construct(
+        private SensitiveFileStorage $files,
+        private TransactionalNotifier $notifier,
+    ) {
     }
 
     /**
@@ -75,7 +78,8 @@ class PaymentController extends Controller
 
         $path = $this->files->store($request->file('proof_image'), 'payment_proofs');
 
-        $error = DB::transaction(function () use ($booking, $validated, $path, $expectedAmount) {
+        $createdPayment = null;
+        $error = DB::transaction(function () use ($booking, $validated, $path, $expectedAmount, &$createdPayment) {
             $lockedBooking = Booking::whereKey($booking->id)->lockForUpdate()->first();
 
             if (! $lockedBooking || ! $lockedBooking->isPayable()) {
@@ -88,7 +92,7 @@ class PaymentController extends Controller
                 return 'Bukti pembayaran sedang diproses oleh admin. Mohon tunggu verifikasi.';
             }
 
-            Payment::create([
+            $createdPayment = Payment::create([
                 'booking_id' => $lockedBooking->id,
                 'user_id' => auth()->id(),
                 'type' => $validated['type'],
@@ -110,6 +114,10 @@ class PaymentController extends Controller
             $this->files->delete($path);
 
             return back()->withInput()->withErrors(['payment' => $error]);
+        }
+
+        if ($createdPayment) {
+            $this->notifier->paymentProofSubmitted($createdPayment);
         }
 
         return back()->with('success', 'Bukti transfer berhasil dikirim. Menunggu verifikasi admin!');
@@ -189,6 +197,10 @@ class PaymentController extends Controller
             return back()->withErrors(['error' => $error]);
         }
 
+        $this->notifier->paymentVerified(
+            $payment->fresh(['booking.client', 'booking.mua', 'booking.service'])
+        );
+
         if ($payment->type === 'dp') {
             return back()->with('success', 'Pembayaran DP berhasil diverifikasi. Klien perlu melunasi sisa tagihan untuk mendapatkan kode penyelesaian.');
         }
@@ -264,6 +276,11 @@ class PaymentController extends Controller
         if ($proofToDelete) {
             $this->files->delete($proofToDelete);
         }
+
+        $this->notifier->paymentRejected(
+            $payment->fresh(['booking.client', 'booking.mua', 'booking.service']),
+            $bookingInactive
+        );
 
         if ($bookingInactive) {
             return back()->with('success', 'Pembayaran ditolak. Status booking tidak diubah karena pesanan sudah tidak aktif.');

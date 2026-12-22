@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-paper font-sans text-ink antialiased">
+<body class="min-h-screen bg-[#f3ede2] font-sans text-[#221a16] antialiased">
     @php
         $operator = config('legal.operator_name');
         $legalEmail = config('legal.contact_email');
@@ -17,23 +17,23 @@
         $emailIsValid = filter_var($legalEmail, FILTER_VALIDATE_EMAIL) !== false;
     @endphp
 
-    <header class="sticky top-0 z-30 border-b border-ink/15 bg-paper/90 backdrop-blur">
+    <header class="sticky top-0 z-30 border-b border-[#221a16]/15 bg-[#f3ede2]/90 backdrop-blur">
         <div class="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
             <div class="flex items-baseline gap-3">
-                <a href="{{ route('home') }}" class="font-display text-2xl font-medium leading-none tracking-[-0.03em] focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50">TemuMUA</a>
-                <span class="hidden border border-ink/15 px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.18em] text-ink/50 sm:inline-block">Dokumen hukum</span>
+                <a href="{{ route('home') }}" class="font-display text-2xl font-medium leading-none tracking-[-0.03em] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8c3d26]/50">TemuMUA</a>
+                <span class="hidden border border-[#221a16]/15 px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.18em] text-[#221a16]/50 sm:inline-block">Dokumen hukum</span>
             </div>
-            <a href="{{ route('home') }}" class="inline-flex items-center gap-2 text-[13px] text-ink/60 transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40">
+            <a href="{{ route('home') }}" class="inline-flex items-center gap-2 text-[13px] text-[#221a16]/60 transition-colors hover:text-[#221a16] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#221a16]/40">
                 <span aria-hidden="true">←</span> Kembali ke beranda
             </a>
         </div>
     </header>
 
     <main class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div class="border-b-2 border-ink pb-8">
-            <span class="block text-[10px] font-medium uppercase tracking-[0.22em] text-berry">Legal &mdash; TemuMUA</span>
+        <div class="border-b-2 border-[#221a16] pb-8">
+            <span class="block text-[10px] font-medium uppercase tracking-[0.22em] text-[#8c3d26]">Legal &mdash; TemuMUA</span>
             <h1 class="mt-3 font-display text-[2.8rem] font-normal leading-[0.98] tracking-[-0.03em] sm:text-[3.6rem]">Kebijakan Privasi</h1>
-            <p class="mt-4 text-sm text-ink/55">
+            <p class="mt-4 text-sm text-[#221a16]/55">
                 Terakhir diperbarui {{ config('legal.effective_date') }}, Versi {{ config('legal.version') }}.
             </p>
         </div>
@@ -41,39 +41,39 @@
         <div class="mt-10 grid grid-cols-1 items-start gap-10 lg:grid-cols-[14rem_1fr]">
 
             <nav class="hidden lg:sticky lg:top-24 lg:block" aria-label="Daftar isi">
-                <span class="block text-[10px] font-medium uppercase tracking-[0.22em] text-ink/40">Daftar isi</span>
-                <ol class="mt-4 space-y-2 border-l border-ink/15 pl-4 text-[13px] leading-snug text-ink/55">
-                    <li><a href="#bagian-1" class="transition-colors hover:text-ink">1. Pengendali data pribadi</a></li>
-                    <li><a href="#bagian-2" class="transition-colors hover:text-ink">2. Data yang dikumpulkan</a></li>
-                    <li><a href="#bagian-3" class="transition-colors hover:text-ink">3. Tujuan pemrosesan</a></li>
-                    <li><a href="#bagian-4" class="transition-colors hover:text-ink">4. Masa retensi data</a></li>
-                    <li><a href="#bagian-5" class="transition-colors hover:text-ink">5. Berbagi data</a></li>
-                    <li><a href="#bagian-6" class="transition-colors hover:text-ink">6. Transfer lintas negara</a></li>
-                    <li><a href="#bagian-7" class="transition-colors hover:text-ink">7. Keamanan data</a></li>
-                    <li><a href="#bagian-8" class="transition-colors hover:text-ink">8. Hak subjek data</a></li>
-                    <li><a href="#bagian-9" class="transition-colors hover:text-ink">9. Cookie</a></li>
-                    <li><a href="#bagian-10" class="transition-colors hover:text-ink">10. Data anak</a></li>
-                    <li><a href="#bagian-11" class="transition-colors hover:text-ink">11. Perubahan kebijakan</a></li>
-                    <li><a href="#bagian-12" class="transition-colors hover:text-ink">12. Kontak</a></li>
+                <span class="block text-[10px] font-medium uppercase tracking-[0.22em] text-[#221a16]/40">Daftar isi</span>
+                <ol class="mt-4 space-y-2 border-l border-[#221a16]/15 pl-4 text-[13px] leading-snug text-[#221a16]/55">
+                    <li><a href="#bagian-1" class="transition-colors hover:text-[#221a16]">1. Pengendali data pribadi</a></li>
+                    <li><a href="#bagian-2" class="transition-colors hover:text-[#221a16]">2. Data yang dikumpulkan</a></li>
+                    <li><a href="#bagian-3" class="transition-colors hover:text-[#221a16]">3. Tujuan pemrosesan</a></li>
+                    <li><a href="#bagian-4" class="transition-colors hover:text-[#221a16]">4. Masa retensi data</a></li>
+                    <li><a href="#bagian-5" class="transition-colors hover:text-[#221a16]">5. Berbagi data</a></li>
+                    <li><a href="#bagian-6" class="transition-colors hover:text-[#221a16]">6. Transfer lintas negara</a></li>
+                    <li><a href="#bagian-7" class="transition-colors hover:text-[#221a16]">7. Keamanan data</a></li>
+                    <li><a href="#bagian-8" class="transition-colors hover:text-[#221a16]">8. Hak subjek data</a></li>
+                    <li><a href="#bagian-9" class="transition-colors hover:text-[#221a16]">9. Cookie</a></li>
+                    <li><a href="#bagian-10" class="transition-colors hover:text-[#221a16]">10. Data anak</a></li>
+                    <li><a href="#bagian-11" class="transition-colors hover:text-[#221a16]">11. Perubahan kebijakan</a></li>
+                    <li><a href="#bagian-12" class="transition-colors hover:text-[#221a16]">12. Kontak</a></li>
                 </ol>
             </nav>
 
-            <div class="min-w-0 space-y-10 text-sm leading-7 text-ink/70">
-                <p class="border-l-2 border-ink pl-5 font-display text-lg leading-8 tracking-[-0.01em] text-ink/80">
+            <div class="min-w-0 space-y-10 text-sm leading-7 text-[#221a16]/70">
+                <p class="border-l-2 border-[#221a16] pl-5 font-display text-lg leading-8 tracking-[-0.01em] text-[#221a16]/80">
                     Kebijakan Privasi ini menjelaskan bagaimana TemuMUA mengumpulkan, menggunakan, menyimpan,
                     melindungi, dan membagikan data pribadi pengguna sesuai dengan Undang-Undang Nomor 27 Tahun 2022
                     tentang Perlindungan Data Pribadi (“UU PDP”). Dengan menggunakan layanan TemuMUA, Anda menyetujui
                     praktik yang dijelaskan dalam kebijakan ini.
                 </p>
 
-                <section id="bagian-1" class="scroll-mt-24 border-t border-ink/15 pt-8">
-                    <span class="block font-display text-sm text-berry" aria-hidden="true">01</span>
-                    <h2 class="mt-2 font-display text-[1.7rem] font-normal leading-tight tracking-[-0.02em] text-ink">Pengendali data pribadi dan kontak</h2>
+                <section id="bagian-1" class="scroll-mt-24 border-t border-[#221a16]/15 pt-8">
+                    <span class="block font-display text-sm text-[#8c3d26]" aria-hidden="true">01</span>
+                    <h2 class="mt-2 font-display text-[1.7rem] font-normal leading-tight tracking-[-0.02em] text-[#221a16]">Pengendali data pribadi dan kontak</h2>
                     <ul class="mt-4 list-disc space-y-2 pl-5">
                         <li>Data pribadi pengguna diproses oleh {{ $operator }} sebagai pengelola platform TemuMUA.</li>
                         <li>Pertanyaan, permintaan hak subjek data, atau keluhan terkait data pribadi dapat disampaikan melalui email
                             @if($emailIsValid)
-                                <a href="mailto:{{ $legalEmail }}" class="underline decoration-ink/25 underline-offset-4 hover:text-ink">{{ $legalEmail }}</a>
+                                <a href="mailto:{{ $legalEmail }}" class="underline decoration-[#221a16]/25 underline-offset-4 hover:text-[#221a16]">{{ $legalEmail }}</a>
                             @else
                                 {{ $legalEmail }}
                             @endif
@@ -82,33 +82,33 @@
                     </ul>
                 </section>
 
-                <section id="bagian-2" class="scroll-mt-24 border-t border-ink/15 pt-8">
-                    <span class="block font-display text-sm text-berry" aria-hidden="true">02</span>
-                    <h2 class="mt-2 font-display text-[1.7rem] font-normal leading-tight tracking-[-0.02em] text-ink">Data pribadi yang kami kumpulkan</h2>
+                <section id="bagian-2" class="scroll-mt-24 border-t border-[#221a16]/15 pt-8">
+                    <span class="block font-display text-sm text-[#8c3d26]" aria-hidden="true">02</span>
+                    <h2 class="mt-2 font-display text-[1.7rem] font-normal leading-tight tracking-[-0.02em] text-[#221a16]">Data pribadi yang kami kumpulkan</h2>
                     <ul class="mt-4 list-disc space-y-2 pl-5">
-                        <li><strong class="font-medium text-ink">Data akun:</strong> nama lengkap, alamat email, nomor WhatsApp/telepon, peran akun (klien/MUA/admin), waktu persetujuan syarat dan kebijakan, serta password yang disimpan dalam bentuk hash.</li>
-                        <li><strong class="font-medium text-ink">Data profil MUA:</strong> nama studio, kota domisili, bio, username Instagram, foto portofolio, jadwal operasional, serta foto KTP untuk keperluan verifikasi identitas.</li>
-                        <li><strong class="font-medium text-ink">Data transaksi:</strong> paket layanan, tanggal dan jam acara, alamat lokasi janji rias, catatan pesanan, nominal pembayaran, nama pengirim, bank/e-wallet, bukti transfer, kode penyelesaian, data rekening pencairan, dan riwayat ulasan.</li>
-                        <li><strong class="font-medium text-ink">Data komunikasi:</strong> korespondensi dengan admin atau informasi yang Anda kirimkan melalui layanan dukungan.</li>
-                        <li><strong class="font-medium text-ink">Data teknis:</strong> alamat IP, jenis perangkat/browser, log akses, dan cookie sesi yang diperlukan untuk keamanan dan operasional layanan.</li>
+                        <li><strong class="font-medium text-[#221a16]">Data akun:</strong> nama lengkap, alamat email, nomor WhatsApp/telepon, peran akun (klien/MUA/admin), waktu persetujuan syarat dan kebijakan, serta password yang disimpan dalam bentuk hash.</li>
+                        <li><strong class="font-medium text-[#221a16]">Data profil MUA:</strong> nama studio, kota domisili, bio, username Instagram, foto portofolio, jadwal operasional, serta foto KTP untuk keperluan verifikasi identitas.</li>
+                        <li><strong class="font-medium text-[#221a16]">Data transaksi:</strong> paket layanan, tanggal dan jam acara, alamat lokasi janji rias, catatan pesanan, nominal pembayaran, nama pengirim, bank/e-wallet, bukti transfer, kode penyelesaian, data rekening pencairan, dan riwayat ulasan.</li>
+                        <li><strong class="font-medium text-[#221a16]">Data komunikasi:</strong> korespondensi dengan admin atau informasi yang Anda kirimkan melalui layanan dukungan.</li>
+                        <li><strong class="font-medium text-[#221a16]">Data teknis:</strong> alamat IP, jenis perangkat/browser, log akses, dan cookie sesi yang diperlukan untuk keamanan dan operasional layanan.</li>
                     </ul>
                 </section>
 
-                <section id="bagian-3" class="scroll-mt-24 border-t border-ink/15 pt-8">
-                    <span class="block font-display text-sm text-berry" aria-hidden="true">03</span>
-                    <h2 class="mt-2 font-display text-[1.7rem] font-normal leading-tight tracking-[-0.02em] text-ink">Tujuan dan dasar hukum pemrosesan</h2>
+                <section id="bagian-3" class="scroll-mt-24 border-t border-[#221a16]/15 pt-8">
+                    <span class="block font-display text-sm text-[#8c3d26]" aria-hidden="true">03</span>
+                    <h2 class="mt-2 font-display text-[1.7rem] font-normal leading-tight tracking-[-0.02em] text-[#221a16]">Tujuan dan dasar hukum pemrosesan</h2>
                     <ul class="mt-4 list-disc space-y-2 pl-5">
-                        <li><strong class="font-medium text-ink">Persetujuan:</strong> pemrosesan data akun dan penggunaan layanan berdasarkan persetujuan yang diberikan saat mendaftar dan mencentang Syarat &amp; Ketentuan.</li>
-                        <li><strong class="font-medium text-ink">Pelaksanaan perjanjian:</strong> memproses reservasi, memverifikasi pembayaran, menghitung komisi, memproses pencairan dana, dan menghubungkan klien dengan MUA terkait.</li>
-                        <li><strong class="font-medium text-ink">Kewajiban hukum:</strong> memenuhi ketentuan perpajakan, akuntansi, perlindungan konsumen, serta permintaan aparat penegak hukum yang berwenang.</li>
-                        <li><strong class="font-medium text-ink">Kepentingan sah:</strong> mencegah penipuan, penyalahgunaan, menjaga keamanan sistem, dan meningkatkan kualitas layanan dengan tetap memperhatikan hak dan kebebasan pengguna.</li>
+                        <li><strong class="font-medium text-[#221a16]">Persetujuan:</strong> pemrosesan data akun dan penggunaan layanan berdasarkan persetujuan yang diberikan saat mendaftar dan mencentang Syarat &amp; Ketentuan.</li>
+                        <li><strong class="font-medium text-[#221a16]">Pelaksanaan perjanjian:</strong> memproses reservasi, memverifikasi pembayaran, menghitung komisi, memproses pencairan dana, dan menghubungkan klien dengan MUA terkait.</li>
+                        <li><strong class="font-medium text-[#221a16]">Kewajiban hukum:</strong> memenuhi ketentuan perpajakan, akuntansi, perlindungan konsumen, serta permintaan aparat penegak hukum yang berwenang.</li>
+                        <li><strong class="font-medium text-[#221a16]">Kepentingan sah:</strong> mencegah penipuan, penyalahgunaan, menjaga keamanan sistem, dan meningkatkan kualitas layanan dengan tetap memperhatikan hak dan kebebasan pengguna.</li>
                         <li>Data KTP dan bukti transfer hanya diakses oleh admin yang berwenang untuk verifikasi dan tidak ditampilkan secara publik.</li>
                     </ul>
                 </section>
 
-                <section id="bagian-4" class="scroll-mt-24 border-t border-ink/15 pt-8">
-                    <span class="block font-display text-sm text-berry" aria-hidden="true">04</span>
-                    <h2 class="mt-2 font-display text-[1.7rem] font-normal leading-tight tracking-[-0.02em] text-ink">Masa retensi data</h2>
+                <section id="bagian-4" class="scroll-mt-24 border-t border-[#221a16]/15 pt-8">
+                    <span class="block font-display text-sm text-[#8c3d26]" aria-hidden="true">04</span>
+                    <h2 class="mt-2 font-display text-[1.7rem] font-normal leading-tight tracking-[-0.02em] text-[#221a16]">Masa retensi data</h2>
                     <ul class="mt-4 list-disc space-y-2 pl-5">
                         <li>Data akun disimpan selama akun pengguna aktif dan selama diperlukan untuk penyediaan layanan.</li>
                         <li>Foto KTP dan data verifikasi disimpan selama masa kemitraan MUA dan untuk jangka waktu yang diperlukan guna memenuhi kewajiban hukum atau penyelesaian sengketa.</li>
@@ -117,9 +117,9 @@
                     </ul>
                 </section>
 
-                <section id="bagian-5" class="scroll-mt-24 border-t border-ink/15 pt-8">
-                    <span class="block font-display text-sm text-berry" aria-hidden="true">05</span>
-                    <h2 class="mt-2 font-display text-[1.7rem] font-normal leading-tight tracking-[-0.02em] text-ink">Berbagi data dengan pihak lain</h2>
+                <section id="bagian-5" class="scroll-mt-24 border-t border-[#221a16]/15 pt-8">
+                    <span class="block font-display text-sm text-[#8c3d26]" aria-hidden="true">05</span>
+                    <h2 class="mt-2 font-display text-[1.7rem] font-normal leading-tight tracking-[-0.02em] text-[#221a16]">Berbagi data dengan pihak lain</h2>
                     <p class="mt-4">Kami tidak menjual data pribadi pengguna. Data dapat dibagikan secara terbatas kepada:</p>
                     <ul class="mt-3 list-disc space-y-2 pl-5">
                         <li>MUA atau klien terkait sejauh diperlukan untuk pelaksanaan reservasi, misalnya nama, nomor WhatsApp, jadwal, dan alamat acara.</li>
@@ -130,9 +130,9 @@
                     </ul>
                 </section>
 
-                <section id="bagian-6" class="scroll-mt-24 border-t border-ink/15 pt-8">
-                    <span class="block font-display text-sm text-berry" aria-hidden="true">06</span>
-                    <h2 class="mt-2 font-display text-[1.7rem] font-normal leading-tight tracking-[-0.02em] text-ink">Transfer data ke luar wilayah Indonesia</h2>
+                <section id="bagian-6" class="scroll-mt-24 border-t border-[#221a16]/15 pt-8">
+                    <span class="block font-display text-sm text-[#8c3d26]" aria-hidden="true">06</span>
+                    <h2 class="mt-2 font-display text-[1.7rem] font-normal leading-tight tracking-[-0.02em] text-[#221a16]">Transfer data ke luar wilayah Indonesia</h2>
                     <p class="mt-4">
                         Sebagian penyedia layanan teknologi kami, termasuk penyimpanan berkas cloud, dapat memproses atau
                         menyimpan data di luar wilayah Indonesia. Dalam hal terjadi transfer lintas negara, kami akan
@@ -141,9 +141,9 @@
                     </p>
                 </section>
 
-                <section id="bagian-7" class="scroll-mt-24 border-t border-ink/15 pt-8">
-                    <span class="block font-display text-sm text-berry" aria-hidden="true">07</span>
-                    <h2 class="mt-2 font-display text-[1.7rem] font-normal leading-tight tracking-[-0.02em] text-ink">Keamanan data pribadi</h2>
+                <section id="bagian-7" class="scroll-mt-24 border-t border-[#221a16]/15 pt-8">
+                    <span class="block font-display text-sm text-[#8c3d26]" aria-hidden="true">07</span>
+                    <h2 class="mt-2 font-display text-[1.7rem] font-normal leading-tight tracking-[-0.02em] text-[#221a16]">Keamanan data pribadi</h2>
                     <ul class="mt-4 list-disc space-y-2 pl-5">
                         <li>Kami menerapkan langkah teknis dan organisasi yang wajar, termasuk hashing password, verifikasi email, pembatasan akses berbasis peran, koneksi terenkripsi (HTTPS), serta pemantauan akses dan pembaruan sistem secara berkala.</li>
                         <li>Akses terhadap data sensitif seperti KTP dan bukti transfer dibatasi hanya untuk admin yang membutuhkan.</li>
@@ -152,9 +152,9 @@
                     </ul>
                 </section>
 
-                <section id="bagian-8" class="scroll-mt-24 border-t border-ink/15 pt-8">
-                    <span class="block font-display text-sm text-berry" aria-hidden="true">08</span>
-                    <h2 class="mt-2 font-display text-[1.7rem] font-normal leading-tight tracking-[-0.02em] text-ink">Hak pengguna sebagai subjek data</h2>
+                <section id="bagian-8" class="scroll-mt-24 border-t border-[#221a16]/15 pt-8">
+                    <span class="block font-display text-sm text-[#8c3d26]" aria-hidden="true">08</span>
+                    <h2 class="mt-2 font-display text-[1.7rem] font-normal leading-tight tracking-[-0.02em] text-[#221a16]">Hak pengguna sebagai subjek data</h2>
                     <p class="mt-4">Sesuai UU PDP, pengguna berhak untuk:</p>
                     <ul class="mt-3 list-disc space-y-2 pl-5">
                         <li>Memperoleh informasi dan mengakses data pribadinya yang kami simpan.</li>
@@ -173,9 +173,9 @@
                     </p>
                 </section>
 
-                <section id="bagian-9" class="scroll-mt-24 border-t border-ink/15 pt-8">
-                    <span class="block font-display text-sm text-berry" aria-hidden="true">09</span>
-                    <h2 class="mt-2 font-display text-[1.7rem] font-normal leading-tight tracking-[-0.02em] text-ink">Cookie dan teknologi serupa</h2>
+                <section id="bagian-9" class="scroll-mt-24 border-t border-[#221a16]/15 pt-8">
+                    <span class="block font-display text-sm text-[#8c3d26]" aria-hidden="true">09</span>
+                    <h2 class="mt-2 font-display text-[1.7rem] font-normal leading-tight tracking-[-0.02em] text-[#221a16]">Cookie dan teknologi serupa</h2>
                     <p class="mt-4">
                         Platform menggunakan cookie sesi yang diperlukan agar pengguna tetap masuk, melindungi formulir dari
                         serangan lintas situs, dan menjaga situs berfungsi dengan aman. Saat ini kami tidak menggunakan
@@ -184,9 +184,9 @@
                     </p>
                 </section>
 
-                <section id="bagian-10" class="scroll-mt-24 border-t border-ink/15 pt-8">
-                    <span class="block font-display text-sm text-berry" aria-hidden="true">10</span>
-                    <h2 class="mt-2 font-display text-[1.7rem] font-normal leading-tight tracking-[-0.02em] text-ink">Data anak</h2>
+                <section id="bagian-10" class="scroll-mt-24 border-t border-[#221a16]/15 pt-8">
+                    <span class="block font-display text-sm text-[#8c3d26]" aria-hidden="true">10</span>
+                    <h2 class="mt-2 font-display text-[1.7rem] font-normal leading-tight tracking-[-0.02em] text-[#221a16]">Data anak</h2>
                     <p class="mt-4">
                         Layanan TemuMUA tidak ditujukan untuk anak di bawah usia 18 tahun tanpa persetujuan orang tua atau
                         wali yang sah. Apabila kami mengetahui adanya data anak yang dikumpulkan tanpa dasar yang sah, kami
@@ -194,9 +194,9 @@
                     </p>
                 </section>
 
-                <section id="bagian-11" class="scroll-mt-24 border-t border-ink/15 pt-8">
-                    <span class="block font-display text-sm text-berry" aria-hidden="true">11</span>
-                    <h2 class="mt-2 font-display text-[1.7rem] font-normal leading-tight tracking-[-0.02em] text-ink">Perubahan kebijakan privasi</h2>
+                <section id="bagian-11" class="scroll-mt-24 border-t border-[#221a16]/15 pt-8">
+                    <span class="block font-display text-sm text-[#8c3d26]" aria-hidden="true">11</span>
+                    <h2 class="mt-2 font-display text-[1.7rem] font-normal leading-tight tracking-[-0.02em] text-[#221a16]">Perubahan kebijakan privasi</h2>
                     <p class="mt-4">
                         Kebijakan Privasi ini dapat diperbarui sesuai perkembangan layanan atau ketentuan hukum. Versi
                         terbaru selalu tersedia pada halaman ini dengan keterangan tanggal pembaruan. Perubahan material
@@ -204,15 +204,15 @@
                     </p>
                 </section>
 
-                <section id="bagian-12" class="scroll-mt-24 border-t border-ink/15 pt-8">
-                    <span class="block font-display text-sm text-berry" aria-hidden="true">12</span>
-                    <h2 class="mt-2 font-display text-[1.7rem] font-normal leading-tight tracking-[-0.02em] text-ink">Kontak</h2>
+                <section id="bagian-12" class="scroll-mt-24 border-t border-[#221a16]/15 pt-8">
+                    <span class="block font-display text-sm text-[#8c3d26]" aria-hidden="true">12</span>
+                    <h2 class="mt-2 font-display text-[1.7rem] font-normal leading-tight tracking-[-0.02em] text-[#221a16]">Kontak</h2>
                     <p class="mt-4">Pertanyaan atau permintaan terkait data pribadi dapat disampaikan kepada:</p>
                     <ul class="mt-3 list-disc space-y-2 pl-5">
                         <li>Pengelola: {{ $operator }}</li>
                         <li>Email:
                             @if($emailIsValid)
-                                <a href="mailto:{{ $legalEmail }}" class="underline decoration-ink/25 underline-offset-4 hover:text-ink">{{ $legalEmail }}</a>
+                                <a href="mailto:{{ $legalEmail }}" class="underline decoration-[#221a16]/25 underline-offset-4 hover:text-[#221a16]">{{ $legalEmail }}</a>
                             @else
                                 {{ $legalEmail }}
                             @endif
@@ -224,12 +224,12 @@
         </div>
     </main>
 
-    <footer class="mt-16 border-t border-ink/15 px-4 py-8 sm:px-6 lg:px-8">
-        <div class="mx-auto flex max-w-5xl flex-col justify-between gap-3 text-xs text-ink/45 sm:flex-row sm:items-center">
+    <footer class="mt-16 border-t border-[#221a16]/15 px-4 py-8 sm:px-6 lg:px-8">
+        <div class="mx-auto flex max-w-5xl flex-col justify-between gap-3 text-xs text-[#221a16]/45 sm:flex-row sm:items-center">
             <span>&copy; 2026 TemuMUA &mdash; {{ $operator }}</span>
             <div class="flex items-center gap-5">
-                <a href="{{ route('legal.terms') }}" class="underline decoration-ink/25 underline-offset-4 hover:text-ink">Syarat &amp; Ketentuan</a>
-                <a href="{{ route('legal.privacy') }}" class="underline decoration-ink/25 underline-offset-4 hover:text-ink">Kebijakan Privasi</a>
+                <a href="{{ route('legal.terms') }}" class="underline decoration-[#221a16]/25 underline-offset-4 hover:text-[#221a16]">Syarat &amp; Ketentuan</a>
+                <a href="{{ route('legal.privacy') }}" class="underline decoration-[#221a16]/25 underline-offset-4 hover:text-[#221a16]">Kebijakan Privasi</a>
             </div>
         </div>
     </footer>

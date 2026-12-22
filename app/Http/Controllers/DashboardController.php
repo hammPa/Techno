@@ -11,9 +11,11 @@ use App\Models\Payment;
 use App\Models\Setting;
 use App\Services\MuaAvailability;
 use App\Services\SensitiveFileStorage;
+use App\Services\TransactionalNotifier;
 use Carbon\Carbon;
 use DateTimeImmutable;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 
 use Illuminate\Support\Facades\Hash;
@@ -22,8 +24,10 @@ use Illuminate\Validation\Rules\Password;
 
 class DashboardController extends Controller
 {
-    public function __construct(private SensitiveFileStorage $files)
-    {
+    public function __construct(
+        private SensitiveFileStorage $files,
+        private TransactionalNotifier $notifier,
+    ) {
     }
 
     public function index(Request $request)
@@ -335,8 +339,10 @@ class DashboardController extends Controller
             'current_password.current_password' => 'Password saat ini tidak sesuai.',
         ]);
 
+        $emailChanged = $validated['email'] !== $user->email;
+
         // Reset verifikasi email jika alamat email diganti
-        if ($validated['email'] !== $user->email) {
+        if ($emailChanged) {
             $user->email_verified_at = null;
         }
 
@@ -350,6 +356,21 @@ class DashboardController extends Controller
         }
 
         $user->save();
+
+        if ($emailChanged) {
+            try {
+                $user->sendEmailVerificationNotification();
+            } catch (\Throwable $e) {
+                Log::error('Gagal mengirim email verifikasi ke alamat email baru.', [
+                    'user_id' => $user->id,
+                    'email' => $user->email,
+                    'error' => $e->getMessage(),
+                ]);
+            }
+
+            return redirect()->route('verification.notice')
+                ->with('message', 'Email berhasil diperbarui. Silakan verifikasi alamat email baru Anda.');
+        }
 
         return redirect()->route('dashboard')->with('success', 'Profil dan kredensial akun berhasil diperbarui!');
     }
@@ -400,6 +421,8 @@ class DashboardController extends Controller
             'rejection_reason' => null,
         ]);
 
+        $this->notifier->muaVerificationResult($muaProfile, true);
+
         return back()->with('success', 'MUA berhasil diverifikasi!');
     }
 
@@ -416,6 +439,8 @@ class DashboardController extends Controller
             'verification_status' => 'rejected',
             'rejection_reason' => $validated['rejection_reason'],
         ]);
+
+        $this->notifier->muaVerificationResult($muaProfile, false);
 
         return back()->with('success', 'Verifikasi MUA ditolak.');
     }

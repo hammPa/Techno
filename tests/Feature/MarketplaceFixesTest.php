@@ -10,6 +10,7 @@ use App\Models\Service;
 use App\Models\Setting;
 use App\Models\User;
 use Carbon\Carbon;
+use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Hash;
@@ -439,5 +440,48 @@ class MarketplaceFixesTest extends TestCase
             ->put(route('profile.update'), $base + ['current_password' => 'password'])
             ->assertSessionHasNoErrors();
         $this->assertTrue(Hash::check('newpassword123', $user->fresh()->password));
+    }
+
+    public function test_admin_can_open_profile_from_dashboard_and_change_email(): void
+    {
+        Notification::fake();
+
+        $admin = User::factory()->create([
+            'role' => 'admin',
+            'name' => 'Admin TemuMUA',
+            'email' => 'admin-lama@example.com',
+            'email_verified_at' => now(),
+        ]);
+
+        $this->actingAs($admin)
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertSee(route('profile.edit'), false);
+
+        $this->actingAs($admin)
+            ->get(route('profile.edit'))
+            ->assertOk()
+            ->assertSee('Edit profil')
+            ->assertSee('Admin')
+            ->assertSee('admin-lama@example.com');
+
+        $this->actingAs($admin)
+            ->put(route('profile.update'), [
+                'name' => 'Admin Baru',
+                'email' => 'admin-baru@example.com',
+                'phone' => '081299998888',
+            ])
+            ->assertRedirect(route('verification.notice'))
+            ->assertSessionHas('message');
+
+        $admin->refresh();
+
+        $this->assertSame('Admin Baru', $admin->name);
+        $this->assertSame('admin-baru@example.com', $admin->email);
+        $this->assertSame('081299998888', $admin->phone);
+        $this->assertSame('admin', $admin->role);
+        $this->assertNull($admin->email_verified_at);
+
+        Notification::assertSentTo($admin, VerifyEmail::class);
     }
 }

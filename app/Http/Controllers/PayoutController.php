@@ -5,13 +5,16 @@ namespace App\Http\Controllers;
 use App\Models\Payout;
 use App\Models\User;
 use App\Services\SensitiveFileStorage;
+use App\Services\TransactionalNotifier;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class PayoutController extends Controller
 {
-    public function __construct(private SensitiveFileStorage $files)
-    {
+    public function __construct(
+        private SensitiveFileStorage $files,
+        private TransactionalNotifier $notifier,
+    ) {
     }
 
     // MUA mengajukan penarikan saldo
@@ -34,7 +37,8 @@ class PayoutController extends Controller
             'amount.min' => 'Batas minimal penarikan adalah Rp '.number_format($minPayout, 0, ',', '.').'.',
         ]);
 
-        $result = DB::transaction(function () use ($user, $validated, $minPayout) {
+        $createdPayout = null;
+        $result = DB::transaction(function () use ($user, $validated, $minPayout, &$createdPayout) {
             // Kunci baris user agar dua pengajuan bersamaan tidak bisa melebihi saldo.
             $lockedUser = User::whereKey($user->id)->lockForUpdate()->firstOrFail();
             $availableBalance = $lockedUser->available_balance;
@@ -49,7 +53,7 @@ class PayoutController extends Controller
                     . number_format($availableBalance, 0, ',', '.') . ').';
             }
 
-            $lockedUser->payouts()->create([
+            $createdPayout = $lockedUser->payouts()->create([
                 'amount' => $validated['amount'],
                 'bank_name' => $validated['bank_name'],
                 'account_number' => $validated['account_number'],
@@ -62,6 +66,10 @@ class PayoutController extends Controller
 
         if ($result !== null) {
             return back()->withErrors(['amount' => $result]);
+        }
+
+        if ($createdPayout) {
+            $this->notifier->payoutSubmitted($createdPayout);
         }
 
         return back()->with('success', 'Permintaan penarikan saldo berhasil diajukan! Menunggu transfer dari admin.');
@@ -101,6 +109,8 @@ class PayoutController extends Controller
             return back()->withErrors(['error' => 'Permintaan penarikan ini sudah diproses sebelumnya.']);
         }
 
+        $this->notifier->payoutApproved($payout->fresh('user'));
+
         return back()->with('success', 'Pencairan dana MUA berhasil dikonfirmasi!');
     }
 
@@ -126,6 +136,8 @@ class PayoutController extends Controller
         if (! $updated) {
             return back()->withErrors(['error' => 'Permintaan penarikan ini sudah diproses sebelumnya.']);
         }
+
+        $this->notifier->payoutRejected($payout->fresh('user'));
 
         return back()->with('success', 'Permintaan penarikan dana berhasil ditolak. Saldo dikembalikan ke akun MUA.');
     }

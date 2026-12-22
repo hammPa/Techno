@@ -1,15 +1,15 @@
 <div id="cancelModal" role="dialog" aria-modal="true" aria-labelledby="cancelModalTitle"
-    class="fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto bg-ink/60 p-4">
-    <div class="w-full max-w-md border border-ink/15 bg-white">
+    class="fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto bg-[#221a16]/60 p-4">
+    <div class="w-full max-w-md border border-[#221a16]/15 bg-white">
 
-        <div class="flex items-start justify-between gap-4 border-t-2 border-ink p-6 sm:p-7">
+        <div class="flex items-start justify-between gap-4 border-t-2 border-[#221a16] p-6 sm:p-7">
             <div>
-                <span class="block text-[10px] font-medium uppercase tracking-[0.22em] text-berry">Pembatalan</span>
+                <span class="block text-[10px] font-medium uppercase tracking-[0.22em] text-[#8c3d26]">Pembatalan</span>
                 <h3 id="cancelModalTitle" class="mt-2 font-display text-[1.8rem] font-normal leading-tight tracking-[-0.025em]">Batalkan reservasi</h3>
-                <p class="mt-2 text-sm leading-6 text-ink/60">Alasan ini dicatat di riwayat reservasi.</p>
+                <p class="mt-2 text-sm leading-6 text-[#221a16]/60">Alasan ini dicatat di riwayat reservasi.</p>
             </div>
             <button type="button" onclick="closeCancelModal()" aria-label="Tutup"
-                class="shrink-0 p-1 text-ink/50 transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40">
+                class="shrink-0 p-1 text-[#221a16]/50 transition-colors hover:text-[#221a16] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#221a16]/40">
                 <svg class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                 </svg>
@@ -21,20 +21,20 @@
             @method('PATCH')
 
             <div>
-                <label for="cancellation_reason" class="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.14em] text-ink/55">
+                <label for="cancellation_reason" class="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.14em] text-[#221a16]/55">
                     Alasan pembatalan
                 </label>
                 <textarea name="cancellation_reason" id="cancellation_reason" rows="3" required
                     placeholder="Tulis alasan pembatalan pesanan"
-                    class="w-full resize-none border border-ink/20 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink/35 transition-colors focus:border-ink focus:outline-none focus:ring-0"></textarea>
+                    class="w-full resize-none border border-[#221a16]/20 bg-white px-3.5 py-2.5 text-sm text-[#221a16] placeholder:text-[#221a16]/35 transition-colors focus:border-[#221a16] focus:outline-none focus:ring-0"></textarea>
             </div>
 
-            <div class="flex items-center justify-end gap-2 border-t border-ink/15 pt-5">
-                <button type="button" onclick="closeCancelModal()" class="inline-flex items-center justify-center px-4 py-2.5 text-sm font-medium text-ink/60 transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40 focus-visible:ring-offset-2 focus-visible:ring-offset-white">
+            <div class="flex items-center justify-end gap-2 border-t border-[#221a16]/15 pt-5">
+                <button type="button" onclick="closeCancelModal()" class="inline-flex items-center justify-center px-4 py-2.5 text-sm font-medium text-[#221a16]/60 transition-colors hover:text-[#221a16] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#221a16]/40 focus-visible:ring-offset-2 focus-visible:ring-offset-white">
                     Kembali
                 </button>
                 <button type="submit"
-                    class="inline-flex items-center justify-center bg-berry px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/50 focus-visible:ring-offset-2 focus-visible:ring-offset-white">
+                    class="inline-flex items-center justify-center bg-[#8c3d26] px-5 py-2.5 text-sm font-medium text-[#f3ede2] transition-colors hover:bg-[#221a16] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8c3d26]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-white">
                     Batalkan reservasi
                 </button>
             </div>

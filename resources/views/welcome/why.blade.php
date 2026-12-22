@@ -33,23 +33,23 @@
     ];
 @endphp
 
-<section id="kenapa" class="scroll-mt-28 bg-paper py-20 sm:py-28">
+<section id="kenapa" class="scroll-mt-28 bg-[#f3ede2] py-20 sm:py-28">
     <div class="mx-auto max-w-6xl px-5 sm:px-8">
         <div class="grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
             <div class="lg:sticky lg:top-28 lg:self-start">
-                <h2 class="text-balance font-display text-3xl font-normal leading-[1.02] tracking-[-0.025em] text-ink sm:text-5xl">
+                <h2 class="text-balance font-display text-3xl font-normal leading-[1.02] tracking-[-0.025em] text-[#221a16] sm:text-5xl">
                     Kenapa pilih TemuMUA?
                 </h2>
-                <p class="mt-5 max-w-xs text-[15px] leading-7 text-ink/65">
+                <p class="mt-5 max-w-xs text-[15px] leading-7 text-[#221a16]/65">
                     Cari makeup artist jadi lebih mudah, jelas, dan aman.
                 </p>
             </div>
 
             <div class="grid gap-x-12 sm:grid-cols-2">
                 @foreach ($reasons as $r)
-                    <div class="border-t border-ink/20 py-7">
+                    <div class="border-t border-[#221a16]/20 py-7">
                         <div class="flex items-baseline gap-3">
-                            <span class="shrink-0 text-berry" aria-hidden="true">
+                            <span class="shrink-0 text-[#8c3d26]" aria-hidden="true">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                                      stroke="currentColor" class="size-5 shrink-0">
                                     @foreach ($r['paths'] as $d)
@@ -57,9 +57,9 @@
                                     @endforeach
                                 </svg>
                             </span>
-                            <h3 class="text-base font-medium tracking-tight text-ink">{{ $r['title'] }}</h3>
+                            <h3 class="text-base font-medium tracking-tight text-[#221a16]">{{ $r['title'] }}</h3>
                         </div>
-                        <p class="mt-3 max-w-sm text-sm leading-6 text-ink/65">{{ $r['desc'] }}</p>
+                        <p class="mt-3 max-w-sm text-sm leading-6 text-[#221a16]/65">{{ $r['desc'] }}</p>
                     </div>
                 @endforeach
             </div>
