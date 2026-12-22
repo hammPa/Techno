@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @include('partials.analytics')
 </head>
 <body class="min-h-screen bg-[#f3ede2] pb-24 font-sans text-[#221a16] antialiased md:flex md:pb-0">
 
@@ -194,7 +195,7 @@
     <script>
         const validTabs = ['ringkasan', 'reservasi', 'jadwal', 'saldo', 'paket', 'profil'];
 
-        function switchTab(tab) {
+        function switchTab(tab, trackPageView = true) {
             if (!validTabs.includes(tab)) tab = 'ringkasan';
 
             // Tampilkan konten tab yang dipilih saja
@@ -213,6 +214,18 @@
 
             // Sinkronisasi hash URL
             history.replaceState(null, null, `#${tab}`);
+
+            if (trackPageView && typeof window.temuPageView === 'function') {
+                const tabTitles = {
+                    ringkasan: 'Ringkasan',
+                    reservasi: 'Reservasi Masuk',
+                    jadwal: 'Jadwal Kerja',
+                    saldo: 'Saldo & Pencairan',
+                    paket: 'Paket Layanan',
+                    profil: 'Profil Studio'
+                };
+                window.temuPageView(`Dashboard MUA: ${tabTitles[tab] || tab}`, tab);
+            }
         }
 
         window.addEventListener('hashchange', () => {
@@ -223,11 +236,12 @@
         document.addEventListener('DOMContentLoaded', () => {
             const initialHash = window.location.hash.replace('#', '');
             if (validTabs.includes(initialHash)) {
-                switchTab(initialHash);
+                switchTab(initialHash, false);
             }
         });
     </script>
 
     @include('partials.modal-cancel-booking')
+    @include('partials.cookie-consent')
 </body>
 </html>

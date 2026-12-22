@@ -120,7 +120,16 @@ class PaymentController extends Controller
             $this->notifier->paymentProofSubmitted($createdPayment);
         }
 
-        return back()->with('success', 'Bukti transfer berhasil dikirim. Menunggu verifikasi admin!');
+        return back()->with('success', 'Bukti transfer berhasil dikirim. Menunggu verifikasi admin!')
+            ->with('ga_event', [
+                'name' => 'payment_proof_uploaded',
+                'params' => [
+                    'currency' => 'IDR',
+                    'value' => (float) $createdPayment->amount,
+                    'payment_type' => $createdPayment->type,
+                    'booking_id' => $createdPayment->booking_id,
+                ],
+            ]);
     }
 
     /**
@@ -201,11 +210,23 @@ class PaymentController extends Controller
             $payment->fresh(['booking.client', 'booking.mua', 'booking.service'])
         );
 
+        $gaEvent = [
+            'name' => 'purchase',
+            'params' => [
+                'transaction_id' => 'GM-' . $payment->booking_id . '-' . $payment->type . '-' . $payment->id,
+                'value' => (float) $payment->amount,
+                'currency' => 'IDR',
+                'payment_type' => $payment->type,
+            ],
+        ];
+
         if ($payment->type === 'dp') {
-            return back()->with('success', 'Pembayaran DP berhasil diverifikasi. Klien perlu melunasi sisa tagihan untuk mendapatkan kode penyelesaian.');
+            return back()->with('success', 'Pembayaran DP berhasil diverifikasi. Klien perlu melunasi sisa tagihan untuk mendapatkan kode penyelesaian.')
+                ->with('ga_event', $gaEvent);
         }
 
-        return back()->with('success', 'Pembayaran lunas berhasil diverifikasi. Kode 4 digit telah dirilis ke Klien.');
+        return back()->with('success', 'Pembayaran lunas berhasil diverifikasi. Kode 4 digit telah dirilis ke Klien.')
+            ->with('ga_event', $gaEvent);
     }
 
     public function reject(Request $request, Payment $payment, PaymentDeadline $deadlines)

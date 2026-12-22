@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @include('partials.analytics')
 </head>
 <body class="flex min-h-screen items-center justify-center bg-[#f3ede2] p-4 font-sans text-[#221a16] antialiased sm:p-6">
     <div class="js-auth-card w-full max-w-md border border-[#221a16]/15 bg-white p-8 sm:p-10">
@@ -46,5 +47,6 @@
             </form>
         </div>
     </div>
+    @include('partials.cookie-consent')
 </body>
 </html>

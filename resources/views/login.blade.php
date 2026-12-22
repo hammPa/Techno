@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @include('partials.analytics')
 </head>
 <body class="flex min-h-screen items-center justify-center bg-[#f3ede2] p-4 font-sans text-[#221a16] antialiased sm:p-6 lg:p-10">
     <div class="js-auth-card mx-auto grid w-full max-w-md border border-[#221a16]/15 bg-white md:max-w-[58rem] md:min-h-[620px] md:grid-cols-[1.05fr_1fr] lg:max-w-[70rem] lg:min-h-[680px]">
@@ -127,5 +128,6 @@
             });
         })();
     </script>
+    @include('partials.cookie-consent')
 </body>
 </html>

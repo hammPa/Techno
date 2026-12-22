@@ -157,9 +157,24 @@ class BookingController extends Controller
             $this->notifier->bookingSubmitted($createdBooking);
         }
 
-        return redirect()
+        $redirect = redirect()
             ->route('dashboard', ['tab' => 'bookings'])
             ->with('success', 'Reservasi rias berhasil diajukan! Pantau statusnya di tab Reservasi saya.');
+
+        if ($createdBooking) {
+            $redirect->with('ga_event', [
+                'name' => 'booking_created',
+                'params' => [
+                    'currency' => 'IDR',
+                    'value' => (float) $createdBooking->total_price,
+                    'booking_id' => $createdBooking->id,
+                    'mua_id' => $createdBooking->mua_id,
+                    'service_id' => $createdBooking->service_id,
+                ],
+            ]);
+        }
+
+        return $redirect;
     }
 
     /**
@@ -260,10 +275,23 @@ class BookingController extends Controller
             $this->notifier->bookingCompleted($booking->fresh(['client', 'mua', 'service']));
         }
 
-        return back()->with('success', 'Pekerjaan selesai terverifikasi! Pendapatan bersih Rp '
+        $redirect = back()->with('success', 'Pekerjaan selesai terverifikasi! Pendapatan bersih Rp '
             .number_format($muaEarning, 0, ',', '.').' (setelah komisi platform '
             .rtrim(rtrim(number_format($commissionRate, 2, ',', '.'), '0'), ',')
             .'%) telah masuk ke saldo MUA Anda.');
+
+        if ($completed) {
+            $redirect->with('ga_event', [
+                'name' => 'booking_completed',
+                'params' => [
+                    'currency' => 'IDR',
+                    'value' => (float) $booking->total_price,
+                    'booking_id' => $booking->id,
+                ],
+            ]);
+        }
+
+        return $redirect;
     }
 
     public function cancel(Request $request, Booking $booking)
@@ -336,7 +364,15 @@ class BookingController extends Controller
             'comment' => $request->comment,
         ]);
 
-        return back()->with('success', 'Terima kasih! Ulasan Anda berhasil disimpan.');
+        return back()->with('success', 'Terima kasih! Ulasan Anda berhasil disimpan.')
+            ->with('ga_event', [
+                'name' => 'review_submitted',
+                'params' => [
+                    'rating' => (int) $request->rating,
+                    'booking_id' => $booking->id,
+                    'mua_id' => $booking->mua_id,
+                ],
+            ]);
     }
 
 

@@ -423,7 +423,11 @@ class DashboardController extends Controller
 
         $this->notifier->muaVerificationResult($muaProfile, true);
 
-        return back()->with('success', 'MUA berhasil diverifikasi!');
+        return back()->with('success', 'MUA berhasil diverifikasi!')
+            ->with('ga_event', [
+                'name' => 'mua_verified',
+                'params' => ['mua_profile_id' => $muaProfile->id],
+            ]);
     }
 
     /**

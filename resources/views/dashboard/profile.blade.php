@@ -9,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @include('partials.analytics')
 </head>
 <body class="min-h-screen bg-[#f3ede2] font-sans text-[#221a16] antialiased">
 
@@ -213,5 +214,6 @@
         </div>
     </main>
 
+    @include('partials.cookie-consent')
 </body>
 </html>

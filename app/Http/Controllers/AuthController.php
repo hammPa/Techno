@@ -45,7 +45,10 @@ class AuthController extends Controller
 
         Auth::login($user);
 
-        return redirect()->route('verification.notice');
+        return redirect()->route('verification.notice')->with('ga_event', [
+            'name' => 'sign_up',
+            'params' => ['method' => 'email', 'role' => $validated['role']],
+        ]);
     }
 
     // Login
@@ -66,10 +69,16 @@ class AuthController extends Controller
 
             // jika blm verif
             if (! $request->user()->hasVerifiedEmail()) {
-                return redirect()->route('verification.notice');
+                return redirect()->route('verification.notice')->with('ga_event', [
+                    'name' => 'login',
+                    'params' => ['method' => 'email', 'role' => $request->user()->role],
+                ]);
             }
 
-            return redirect()->intended(route('dashboard'));
+            return redirect()->intended(route('dashboard'))->with('ga_event', [
+                'name' => 'login',
+                'params' => ['method' => 'email', 'role' => $request->user()->role],
+            ]);
         }
 
         return back()->withErrors([
@@ -96,7 +105,7 @@ class AuthController extends Controller
     public function verifyEmail(EmailVerificationRequest $request)
     {
         $request->fulfill();
-        return redirect()->route('dashboard');
+        return redirect()->route('dashboard')->with('ga_event', ['name' => 'email_verified']);
     }
 
     public function resendVerification(Request $request)

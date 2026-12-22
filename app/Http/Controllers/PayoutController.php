@@ -72,7 +72,15 @@ class PayoutController extends Controller
             $this->notifier->payoutSubmitted($createdPayout);
         }
 
-        return back()->with('success', 'Permintaan penarikan saldo berhasil diajukan! Menunggu transfer dari admin.');
+        return back()->with('success', 'Permintaan penarikan saldo berhasil diajukan! Menunggu transfer dari admin.')
+            ->with('ga_event', [
+                'name' => 'payout_requested',
+                'params' => [
+                    'currency' => 'IDR',
+                    'value' => (float) $createdPayout->amount,
+                    'payout_id' => $createdPayout->id,
+                ],
+            ]);
     }
 
     // Admin menyetujui penarikan & upload bukti transfer keluar
