@@ -8,5 +8,5 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-// Jalankan pengecekan setiap 10 menit
-Schedule::command('bookings:cancel-expired')->everyTenMinutes();
+// Jalankan pengecekan setiap 15 menit
+Schedule::command('bookings:cancel-expired')->everyFifteenMinutes();
